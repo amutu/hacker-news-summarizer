@@ -1,242 +1,242 @@
 [
   {
-    "id": "50906571",
-    "title": "Researcher releases iOS zero-day after no response from Apple",
-    "url": "https://github.com/lostfnm/hotd0g",
-    "summary": "摘要：研究者发布名为 Hotd0g 的 iOS 越狱沙箱漏洞，影响 iOS 15.0 至 27.3（RC）。漏洞核心在 siriactionsd 暴露的 XPC 接口 VCVoiceShortcutManagerXPCInterface：其 resolveBookmarkData:completion: 方法直接解析调用者传入的书签数据并返回 FPSandboxingURLWrapper，却遗漏了其他方法都会执行的 allowFileBookmarksAccess 权限校验；同时它只验证书签中的 HMAC blob，而不校验 provider 与 item，因此可保留合法 blob、任意替换提供者和路径项。攻击者将 provider 换为 PhotosFileProvider，利用其目录穿越缺陷（item 设为 ../../../../Data/Application），即可读写其他应用容器；配合 LocalStorage 以 inode 号解析文件，可访问 /private/var/mobile/Library。最终获得 /private/var/mobile 下 Containers、Media、Library 等目录的读写能力。作者称于 2026 年 7 月 24 日上报苹果，五个月无进展、修复时间估计被撤除，且漏洞已至少外泄给两人，故放弃等待赏金而以零日公开，并批评苹果的奖励与署名机制。",
-    "chinese_title": "因苹果未作回应，研究人员公开 iOS 零日漏洞",
-    "chinese_summary": "摘要：研究者发布名为 Hotd0g 的 iOS 越狱沙箱漏洞，影响 iOS 15.0 至 27.3（RC）。漏洞核心在 siriactionsd 暴露的 XPC 接口 VCVoiceShortcutManagerXPCInterface：其 resolveBookmarkData:completion: 方法直接解析调用者传入的书签数据并返回 FPSandboxingURLWrapper，却遗漏了其他方法都会执行的 allowFileBookmarksAccess 权限校验；同时它只验证书签中的 HMAC blob，而不校验 provider 与 item，因此可保留合法 blob、任意替换提供者和路径项。攻击者将 provider 换为 PhotosFileProvider，利用其目录穿越缺陷（item 设为 ../../../../Data/Application），即可读写其他应用容器；配合 LocalStorage 以 inode 号解析文件，可访问 /private/var/mobile/Library。最终获得 /private/var/mobile 下 Containers、Media、Library 等目录的读写能力。作者称于 2026 年 7 月 24 日上报苹果，五个月无进展、修复时间估计被撤除，且漏洞已至少外泄给两人，故放弃等待赏金而以零日公开，并批评苹果的奖励与署名机制。"
-  },
-  {
-    "id": "50910525",
-    "title": "CVS's Mandatory Prescription App Trains AI/sells ads based on your health info",
-    "url": "https://www.health100.com/phr_privacy_policy",
-    "summary": "摘要：文章聚焦美国连锁药妆巨头 CVS 的处方药服务：患者若要在线管理处方、查看药量、续方或领取优惠，往往被要求下载并使用其官方 App，实际上构成了“强制使用”。问题在于，这类应用在收集处方记录、用药历史、门店消费与健康偏好等敏感个人信息的同时，还会将数据用于训练人工智能模型，并据此向用户推送定向广告与营销内容。作者质疑的是两点：一是用户在“同意隐私条款”时并未真正拥有选择权，因为服务已被设为唯一入口；二是健康数据一旦进入广告与算法训练流程，其用途便可能远超最初声明的范围，带来隐私泄露、数据被二次共享以及算法偏倚等风险。文中也指出，多数用户并未细读冗长的隐私政策，难以知晓数据流向。文章呼吁企业在推出医疗相关数字服务时提供更明确的告知、可撤回的授权选项与非 App 的替代渠道，并对健康数据的商业化使用加以限制，同时建议监管机构关注零售医疗平台在数据治理上的合规性。",
-    "chinese_title": "CVS 强制使用的处方药 App 以用户健康信息训练 AI 并投放广告",
-    "chinese_summary": "摘要：文章聚焦美国连锁药妆巨头 CVS 的处方药服务：患者若要在线管理处方、查看药量、续方或领取优惠，往往被要求下载并使用其官方 App，实际上构成了“强制使用”。问题在于，这类应用在收集处方记录、用药历史、门店消费与健康偏好等敏感个人信息的同时，还会将数据用于训练人工智能模型，并据此向用户推送定向广告与营销内容。作者质疑的是两点：一是用户在“同意隐私条款”时并未真正拥有选择权，因为服务已被设为唯一入口；二是健康数据一旦进入广告与算法训练流程，其用途便可能远超最初声明的范围，带来隐私泄露、数据被二次共享以及算法偏倚等风险。文中也指出，多数用户并未细读冗长的隐私政策，难以知晓数据流向。文章呼吁企业在推出医疗相关数字服务时提供更明确的告知、可撤回的授权选项与非 App 的替代渠道，并对健康数据的商业化使用加以限制，同时建议监管机构关注零售医疗平台在数据治理上的合规性。"
-  },
-  {
-    "id": "50909348",
-    "title": "OpenPilot 1.0",
-    "url": "https://blog.comma.ai/openpilot1.0/",
-    "summary": "摘要：openpilot 1.0 的驾驶能力来自“看人开车”：训练中只问一个问题——“看这段视频，人类会如何转向和加速？”没有人工编写红灯停车、车道居中、弯道减速等规则，全靠 1000 万分钟真实人类驾驶数据自行习得。在驾驶员保持专注的前提下，系统可连续行驶数小时不脱离；其基于视觉的驾驶员监测可在需要时提醒注意力，1.0 新增“始终开启”的睡眠检测，即使未启用 openpilot 也在工作，相当于“针对犯困的前碰撞预警”。硬件层面，它无需更换车辆，已支持丰田、现代、福特、Rivian 等 26 个品牌的 335 款车型，如同 CarPlay 升级导航与音乐一样升级原车巡航控制，搭配 comma four 约 5 分钟即可装好。openpilot 自始坚持开放，研究、数据集与代码全部公开，可自由使用、修改和量产；它是首个落地到真实用户的端到端驾驶策略（2021 年转向、2022 年加速度测试版，如今二者在 1.0 中兼备），在 NVIDIA 的驾驶基准测试上，性能领先 NVIDIA Alpamayo、Qwen-Drive 等开源驾驶模型。",
-    "chinese_title": "OpenPilot 1.0",
-    "chinese_summary": "摘要：openpilot 1.0 的驾驶能力来自“看人开车”：训练中只问一个问题——“看这段视频，人类会如何转向和加速？”没有人工编写红灯停车、车道居中、弯道减速等规则，全靠 1000 万分钟真实人类驾驶数据自行习得。在驾驶员保持专注的前提下，系统可连续行驶数小时不脱离；其基于视觉的驾驶员监测可在需要时提醒注意力，1.0 新增“始终开启”的睡眠检测，即使未启用 openpilot 也在工作，相当于“针对犯困的前碰撞预警”。硬件层面，它无需更换车辆，已支持丰田、现代、福特、Rivian 等 26 个品牌的 335 款车型，如同 CarPlay 升级导航与音乐一样升级原车巡航控制，搭配 comma four 约 5 分钟即可装好。openpilot 自始坚持开放，研究、数据集与代码全部公开，可自由使用、修改和量产；它是首个落地到真实用户的端到端驾驶策略（2021 年转向、2022 年加速度测试版，如今二者在 1.0 中兼备），在 NVIDIA 的驾驶基准测试上，性能领先 NVIDIA Alpamayo、Qwen-Drive 等开源驾驶模型。"
-  },
-  {
-    "id": "50907779",
-    "title": "Fibmalloc, the new fastest general-purpose memory allocator",
-    "url": "https://github.com/rfgplk/fibmalloc",
-    "summary": "fibmalloc 是面向游戏引擎、服务器与计算线程的头文件式 C++23 内存分配器，基于 micron 库，兼容 abcmalloc 的 abc C++ 接口、弱 C 符号与 __boot_abcmalloc 启动钩子。小对象按每工作线程的固定步长尺寸类别运行与空闲缓存分配（25 类，各缓存 48 槽），页级大块用斐波那契伙伴分配器，超大请求走独立按需分页映射。每线程拥有独立竞技场，跨线程释放经 64 项 owner inbox 与位图溢出；窗口写预触发，可按字节预算或类别需求预置容量。提供守卫页、带外元数据、launder/retire/freeze 等时间性分配与窗口保护，并输出只读 ELF 堆检查描述符；支持 amd64、i386、ARMv7、AArch64 的 freestanding 构建。安装用 scripts/standalone.py（依赖 micron 1.10.2），可仅装头文件；也可用 LD_PRELOAD 替换 libc，但不提供 malloc_usable_size。",
-    "chinese_title": "fibmalloc：新一代最快的通用内存分配器",
-    "chinese_summary": "fibmalloc 是面向游戏引擎、服务器与计算线程的头文件式 C++23 内存分配器，基于 micron 库，兼容 abcmalloc 的 abc C++ 接口、弱 C 符号与 __boot_abcmalloc 启动钩子。小对象按每工作线程的固定步长尺寸类别运行与空闲缓存分配（25 类，各缓存 48 槽），页级大块用斐波那契伙伴分配器，超大请求走独立按需分页映射。每线程拥有独立竞技场，跨线程释放经 64 项 owner inbox 与位图溢出；窗口写预触发，可按字节预算或类别需求预置容量。提供守卫页、带外元数据、launder/retire/freeze 等时间性分配与窗口保护，并输出只读 ELF 堆检查描述符；支持 amd64、i386、ARMv7、AArch64 的 freestanding 构建。安装用 scripts/standalone.py（依赖 micron 1.10.2），可仅装头文件；也可用 LD_PRELOAD 替换 libc，但不提供 malloc_usable_size。"
-  },
-  {
-    "id": "50905666",
-    "title": "Go Contributions in the LLM Era",
-    "url": "https://go.dev/blog/llm-era",
-    "summary": "Go 团队 2026 年 12 月指出，LLM 与智能体已具备专家级编码能力，但也让开源维护者负担剧增：近三个月 Go 的 CL 数量同比翻倍且仍在加速，\"随意型\"贡献增至三倍，成功合入率却腰斩至 30%。贡献门槛降低后，价值从\"做什么\"转向\"为什么值得做\"，判断力更为关键。文章强调，Go 是银行、医疗、工控等高风险领域的基础软件，必须坚持人类评审，以维护简洁性、可读性与长期可维护性，并保留工程经验积累与代码示范价值；把未经评审的机器输出转嫁给维护者，破坏了开源赖以运转的相互尊重与社会契约。新政策要求：提交前须自我评审并真正理解全部内容、符合 Go 的代码与文档风格、能逐行解释改动、不得将 AI 列为共同作者（仅人类可承担问责并签署 CLA）、须说明 bug 的实际影响与重要性、CL 描述顶部应有手写的简要概述。未达标者维护者可直接关闭不予评审，屡次违规者可能被禁止贡献。Go 团队还在探索 AGENTS.md、新贡献者自证声明等机制，并称将随技术发展适时修订该政策。",
-    "chinese_title": "LLM 时代的 Go 代码贡献",
-    "chinese_summary": "Go 团队 2026 年 12 月指出，LLM 与智能体已具备专家级编码能力，但也让开源维护者负担剧增：近三个月 Go 的 CL 数量同比翻倍且仍在加速，\"随意型\"贡献增至三倍，成功合入率却腰斩至 30%。贡献门槛降低后，价值从\"做什么\"转向\"为什么值得做\"，判断力更为关键。文章强调，Go 是银行、医疗、工控等高风险领域的基础软件，必须坚持人类评审，以维护简洁性、可读性与长期可维护性，并保留工程经验积累与代码示范价值；把未经评审的机器输出转嫁给维护者，破坏了开源赖以运转的相互尊重与社会契约。新政策要求：提交前须自我评审并真正理解全部内容、符合 Go 的代码与文档风格、能逐行解释改动、不得将 AI 列为共同作者（仅人类可承担问责并签署 CLA）、须说明 bug 的实际影响与重要性、CL 描述顶部应有手写的简要概述。未达标者维护者可直接关闭不予评审，屡次违规者可能被禁止贡献。Go 团队还在探索 AGENTS.md、新贡献者自证声明等机制，并称将随技术发展适时修订该政策。"
-  },
-  {
-    "id": "50906767",
-    "title": "The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB",
-    "url": "https://jo3-l.dev/posts/chonky-sdk/",
-    "summary": "作者的小型 Go 项目引入 Anthropic 与 OpenAI SDK 后，编译出的二进制膨胀到 100 MB 以上，其中 75 MB 来自这两个 SDK。他吐槽 Anthropic SDK 构建需 2 GB 内存、仓库根目录文件多到难以浏览，认为这些资源雄厚的大厂理应做得更好。原因有两方面：一是 Go 链接器的长期限制——项目中只要任何地方出现反射式 MethodByName 调用，链接器就会保守地全局禁用导出方法的死代码消除；作者并未直接使用 reflect，但 html/template 模板库大量依赖反射，导致约 500 个 OpenAI/Anthropic 服务方法被链接进来（实际只调用一个）。移除 html/template 后，Anthropic 由 25 MB 降至 8 MB，OpenAI 由 51 MB 降至 25 MB。二是 SDK 自身的设计选择：带判别标签的联合类型通过 func init 调用 apijson.RegisterUnion 在运行时注册判别符与变体，使从未被使用的类型也始终被引用。作者认为 SDK 方有义务绕开这些已知名题，并指出 AI 本可用于提升代码质量而非单纯堆代码。他后来在 HN 发帖后改为直接发 HTTP 请求，构建恢复正常，但仍坚持认为两家厂商应让 SDK 瘦身。",
-    "chinese_title": "Anthropic 和 OpenAI 的 SDK 让我的 Go 二进制文件膨胀了 75 MB",
-    "chinese_summary": "作者的小型 Go 项目引入 Anthropic 与 OpenAI SDK 后，编译出的二进制膨胀到 100 MB 以上，其中 75 MB 来自这两个 SDK。他吐槽 Anthropic SDK 构建需 2 GB 内存、仓库根目录文件多到难以浏览，认为这些资源雄厚的大厂理应做得更好。原因有两方面：一是 Go 链接器的长期限制——项目中只要任何地方出现反射式 MethodByName 调用，链接器就会保守地全局禁用导出方法的死代码消除；作者并未直接使用 reflect，但 html/template 模板库大量依赖反射，导致约 500 个 OpenAI/Anthropic 服务方法被链接进来（实际只调用一个）。移除 html/template 后，Anthropic 由 25 MB 降至 8 MB，OpenAI 由 51 MB 降至 25 MB。二是 SDK 自身的设计选择：带判别标签的联合类型通过 func init 调用 apijson.RegisterUnion 在运行时注册判别符与变体，使从未被使用的类型也始终被引用。作者认为 SDK 方有义务绕开这些已知名题，并指出 AI 本可用于提升代码质量而非单纯堆代码。他后来在 HN 发帖后改为直接发 HTTP 请求，构建恢复正常，但仍坚持认为两家厂商应让 SDK 瘦身。"
-  },
-  {
-    "id": "50909809",
-    "title": "Pwned Rewind",
-    "url": "https://rewind.haveibeenpwned.com/",
+    "id": "50924202",
+    "title": "The end of Anna's Archive",
+    "url": "https://annas-archive.gl/",
     "summary": "无法访问该文章链接",
-    "chinese_title": "Pwned Rewind（数据泄露年度回顾）",
+    "chinese_title": "《安娜档案的终结》",
     "chinese_summary": "无法访问该文章链接"
   },
   {
-    "id": "50906148",
-    "title": "ZRuby: A Ruby Implementation in Zig",
-    "url": "https://github.com/tenderlove/zruby",
-    "summary": "摘要：ZRuby 是一个以 Zig 语言编写的 Ruby 实现，目标对标 Ruby master（4.1），基于 Prism 解析器与 MMTk 垃圾回收器，内部结构与 CRuby 相似，虚拟机采用寄存器与寄存器传输语言。其编译器为优化编译器，将 Prism AST 转为带类型格的 SSA HIR，经常量折叠、Wimmer 线性扫描寄存器分配后降级为 LIR 与固定宽度 64 位字节码。作者最初为演练编译技术（用于 ZJIT）而写，现追求“以语言特性换速度与实现简易度”，不追求 100% 兼容，但对常见代码与惯用法高度兼容。当前已支持两套移动 GC、带非阻塞 IO 的绿线程、Ractors、强制 RBS 类型注解、实验性 C 扩展、内置格式化器与采样性能分析器，btest 仅剩 7 项已知失败，ruby/spec 约 2970/3790 文件通过。路线图分四阶段：提升大型应用兼容性、完善优化编译器、大编译单元与 AOT 及推测式 JIT、生态与运行时完善。主要不兼容点包括禁止别名调用 eval/binding、仅支持二进制与 UTF-8 字符串、字符串与 Time 默认冻结、移除 ruby2_keywords 与 trace 系列、强制 RBS 注解、核心方法不可重定义、zlib 输出字节不同。",
-    "chinese_title": "ZRuby：用 Zig 编写的 Ruby 实现",
-    "chinese_summary": "摘要：ZRuby 是一个以 Zig 语言编写的 Ruby 实现，目标对标 Ruby master（4.1），基于 Prism 解析器与 MMTk 垃圾回收器，内部结构与 CRuby 相似，虚拟机采用寄存器与寄存器传输语言。其编译器为优化编译器，将 Prism AST 转为带类型格的 SSA HIR，经常量折叠、Wimmer 线性扫描寄存器分配后降级为 LIR 与固定宽度 64 位字节码。作者最初为演练编译技术（用于 ZJIT）而写，现追求“以语言特性换速度与实现简易度”，不追求 100% 兼容，但对常见代码与惯用法高度兼容。当前已支持两套移动 GC、带非阻塞 IO 的绿线程、Ractors、强制 RBS 类型注解、实验性 C 扩展、内置格式化器与采样性能分析器，btest 仅剩 7 项已知失败，ruby/spec 约 2970/3790 文件通过。路线图分四阶段：提升大型应用兼容性、完善优化编译器、大编译单元与 AOT 及推测式 JIT、生态与运行时完善。主要不兼容点包括禁止别名调用 eval/binding、仅支持二进制与 UTF-8 字符串、字符串与 Time 默认冻结、移除 ruby2_keywords 与 trace 系列、强制 RBS 注解、核心方法不可重定义、zlib 输出字节不同。"
+    "id": "50925154",
+    "title": "Own Your Phone Initiative",
+    "url": "https://www.ownyourphone.org/",
+    "summary": "摘要：该倡议主张用户应真正拥有并掌控自己的手机设备。其核心内容包括：在所有硬件上无条件开放引导加载程序（bootloader）的解锁与重新上锁功能，并支持用户使用自定义密钥完成这一过程；同时明确，进行此类操作无需获得手机制造商的许可，也不会因此导致设备保修失效。这意味着消费者可以自由选择刷入第三方系统、修改设备软件，或在需要时将设备恢复到原始状态，而不会失去厂商提供的保修权益。该倡议强调，设备的所有权应归属于购买者而非厂商，用户有权决定运行在自有硬件上的软件，从而推动移动设备在软件层面的开放性与用户自主权。",
+    "chinese_title": "掌控自己的手机倡议",
+    "chinese_summary": "摘要：该倡议主张用户应真正拥有并掌控自己的手机设备。其核心内容包括：在所有硬件上无条件开放引导加载程序（bootloader）的解锁与重新上锁功能，并支持用户使用自定义密钥完成这一过程；同时明确，进行此类操作无需获得手机制造商的许可，也不会因此导致设备保修失效。这意味着消费者可以自由选择刷入第三方系统、修改设备软件，或在需要时将设备恢复到原始状态，而不会失去厂商提供的保修权益。该倡议强调，设备的所有权应归属于购买者而非厂商，用户有权决定运行在自有硬件上的软件，从而推动移动设备在软件层面的开放性与用户自主权。"
   },
   {
-    "id": "50870960",
-    "title": "Historic England's Vanishing Archive",
-    "url": "https://www.sarsen.org/2026/09/historic-englands-photos-didnt-vanish.html",
-    "summary": "摘要：2026年9月初，因第三方图床服务商SmartFrame Technologies破产清算（8月26日任命管理人，资产约230万英镑、负债170万英镑），英格兰历史古迹保护署（Historic England）的档案图片全部无法显示，包括档案记录图、航拍照片浏览器、以及英国国家历史名录中的“英格兰图片”照片。该服务仅提供防下载的数字版权保护，并未存储底片。官方预计10月2日前恢复400×400缩略图，长期方案需数月，名录照片暂不替换。作者指出，保护署为此累计支付逾10万英镑许可费（2020/21至2023/24净额65,830英镑，覆盖逾百万张图片），却把纳税人已出资的图片锁住，与伦敦美术馆图像授权亏损的教训如出一辙。此外，9月16日新版Heritage Gateway上线却未对旧有永久链接作跳转，导致志愿者网站及该署自有的航拍考古地图浏览器中数千条链接失效，违背其自身HIAS原则。作者呼吁公开无版权图片、只收文件费而非浏览费，并强调改URL必须做跳转。（9月29日更新：链接问题似已修复。）",
-    "chinese_title": "英格兰历史古迹保护署“消失”的档案",
-    "chinese_summary": "摘要：2026年9月初，因第三方图床服务商SmartFrame Technologies破产清算（8月26日任命管理人，资产约230万英镑、负债170万英镑），英格兰历史古迹保护署（Historic England）的档案图片全部无法显示，包括档案记录图、航拍照片浏览器、以及英国国家历史名录中的“英格兰图片”照片。该服务仅提供防下载的数字版权保护，并未存储底片。官方预计10月2日前恢复400×400缩略图，长期方案需数月，名录照片暂不替换。作者指出，保护署为此累计支付逾10万英镑许可费（2020/21至2023/24净额65,830英镑，覆盖逾百万张图片），却把纳税人已出资的图片锁住，与伦敦美术馆图像授权亏损的教训如出一辙。此外，9月16日新版Heritage Gateway上线却未对旧有永久链接作跳转，导致志愿者网站及该署自有的航拍考古地图浏览器中数千条链接失效，违背其自身HIAS原则。作者呼吁公开无版权图片、只收文件费而非浏览费，并强调改URL必须做跳转。（9月29日更新：链接问题似已修复。）"
+    "id": "50925298",
+    "title": "Gemini Live 1 and Gemini Live Duplex 1",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+    "summary": "谷歌推出两款实时语音对话模型。Gemini Live Duplex 1 是首个全双工模型，可同时看、听、说：它能边说边持续观察摄像头与屏幕画面，主动发出“嗯哼”等倾听反馈，也能中途插话纠错、辩论或提出不同意见，让用户无需等待轮流发言即可自然协作。该模型以英语为主，支持2000多种音色。Gemini Live 1 面向规模化生产级语音智能体，覆盖70多种语言与2000多种音色，在多语言任务完成、边思考边多步工具调用时的流畅叙述方面显著提升，Tau-Bench 3.0 Voice 任务完成率由79.2%升至88.0%。\n\n两款模型均升级自 Gemini 4 Live，语音更温暖自然，并支持隐式上下文缓存（缓存输入令牌折扣95%）。评测方面，Duplex 1 在 Artificial Analysis 语音转语音指数排名第一，Live 1 排名第三，两者均在 Hume VoiceEQ 榜单领先；Duplex 1 在 Full-Duplex-Bench v1.5 平均得分88.4%。谷歌还发布新基准 LiveAV-Bench，用于评估实时音视频对话能力。安全上，所有音频流均嵌入 SynthID 水印。现已在 Google AI Studio、Gemini API 及 Gemini 应用移动端推出。",
+    "chinese_title": "Gemini Live 1 与 Gemini Live Duplex 1",
+    "chinese_summary": "谷歌推出两款实时语音对话模型。Gemini Live Duplex 1 是首个全双工模型，可同时看、听、说：它能边说边持续观察摄像头与屏幕画面，主动发出“嗯哼”等倾听反馈，也能中途插话纠错、辩论或提出不同意见，让用户无需等待轮流发言即可自然协作。该模型以英语为主，支持2000多种音色。Gemini Live 1 面向规模化生产级语音智能体，覆盖70多种语言与2000多种音色，在多语言任务完成、边思考边多步工具调用时的流畅叙述方面显著提升，Tau-Bench 3.0 Voice 任务完成率由79.2%升至88.0%。\n\n两款模型均升级自 Gemini 4 Live，语音更温暖自然，并支持隐式上下文缓存（缓存输入令牌折扣95%）。评测方面，Duplex 1 在 Artificial Analysis 语音转语音指数排名第一，Live 1 排名第三，两者均在 Hume VoiceEQ 榜单领先；Duplex 1 在 Full-Duplex-Bench v1.5 平均得分88.4%。谷歌还发布新基准 LiveAV-Bench，用于评估实时音视频对话能力。安全上，所有音频流均嵌入 SynthID 水印。现已在 Google AI Studio、Gemini API 及 Gemini 应用移动端推出。"
   },
   {
-    "id": "50910359",
-    "title": "Cornell-born detector that sees atoms now on the market",
-    "url": "https://news.cornell.edu/stories/2026/11/cornell-born-detector-sees-atoms-now-market",
-    "summary": "摘要：康奈尔大学研发的第二代电子显微镜像素阵列探测器 EMPAD-G2 已由 Thermo Fisher Scientific 商业化上市，9月初在英国利物浦国际显微大会首发即获订单。该探测器如同电子的高速相机，每秒记录1万帧图像，对30至300千伏电子束实现单电子灵敏度，可同时捕捉强弱信号而无光晕效应。相较第一代，速度提升至多20倍，可承受的电子流从每秒1000万提高到60亿。研发者为 David Muller 与 Sol Gruner，最初 EMPAD 是为X射线设计，2016年发现可用于电子显微镜，2017年一代版授权给 FEI（后被 Thermo Fisher 收购）。其高速与高精度支撑4D-STEM与电子叠层成像技术，实现电子束扫描下原子级结构重建。应用涵盖半导体（检测仅10个原子宽的三维晶体管结构是否平整至原子级）、材料失效与器件寿命中原子迁移研究，以及细胞成像——被称为“细胞的MRI”，曾对厚达800纳米的完整细菌细胞成像。探测器售价数十万美元，配套电镜为200万至2000万美元。团队正研发下一代更快、像素更少的版本，目标是发现材料中“缺失的原子”。",
-    "chinese_title": "康奈尔研发、能“看见原子”的探测器正式 commercially 上市—— EMPAD-G2 电子探测器面市",
-    "chinese_summary": "摘要：康奈尔大学研发的第二代电子显微镜像素阵列探测器 EMPAD-G2 已由 Thermo Fisher Scientific 商业化上市，9月初在英国利物浦国际显微大会首发即获订单。该探测器如同电子的高速相机，每秒记录1万帧图像，对30至300千伏电子束实现单电子灵敏度，可同时捕捉强弱信号而无光晕效应。相较第一代，速度提升至多20倍，可承受的电子流从每秒1000万提高到60亿。研发者为 David Muller 与 Sol Gruner，最初 EMPAD 是为X射线设计，2016年发现可用于电子显微镜，2017年一代版授权给 FEI（后被 Thermo Fisher 收购）。其高速与高精度支撑4D-STEM与电子叠层成像技术，实现电子束扫描下原子级结构重建。应用涵盖半导体（检测仅10个原子宽的三维晶体管结构是否平整至原子级）、材料失效与器件寿命中原子迁移研究，以及细胞成像——被称为“细胞的MRI”，曾对厚达800纳米的完整细菌细胞成像。探测器售价数十万美元，配套电镜为200万至2000万美元。团队正研发下一代更快、像素更少的版本，目标是发现材料中“缺失的原子”。"
+    "id": "50924548",
+    "title": "Tapping Don't Allow did not stop an app from accessing camera in iOS",
+    "url": "https://dbg.re/posts/cve-2026-86990-cmcapture-camera-permission-bypass/",
+    "summary": "摘要：本文披露 CVE-2026-86990：一个沙盒 PoC 应用无任何特殊权限，相机权限被用户拒绝且始终显示 denied，却能持续收到实时画面。原因是相机守护进程的全局源列表保存着所有应用（含苹果自家应用）的源，而按 sourceToken 查找源的函数只比对 token，从不校验发送方是否为该源的所有者；权限判定结果在应用申请源时被写入源对象，激活源时据此决定画面是否变黑。由于相机、麦克风与 ProprietaryDefaults（类型 4）源的 sourceToken 取自同一自增计数器，应用可先申请一个无需权限的类型 4 源读出计数值 A，打开“测量”App 后再读出 B，遍历其间的 token，命中“测量”的源即可按其已授权状态拿到非黑帧，绿色指示灯也不亮。应用还能重写 AVFoundation 会话中的 sourceToken 绕过进程内授权检查。苹果已在 iOS/iPadOS 27.2、26.7.2、18.7.11、macOS 27.2/26.7.2 与 visionOS 27.2 修复：查找时增加 audit token 比对，他人 token 视同不存在。8 月 15 日报告，10 月 26 日修复，获 2 万美元赏金，12 月 15 日公开。",
+    "chinese_title": "iOS 中点击“不允许”未能阻止应用访问摄像头",
+    "chinese_summary": "摘要：本文披露 CVE-2026-86990：一个沙盒 PoC 应用无任何特殊权限，相机权限被用户拒绝且始终显示 denied，却能持续收到实时画面。原因是相机守护进程的全局源列表保存着所有应用（含苹果自家应用）的源，而按 sourceToken 查找源的函数只比对 token，从不校验发送方是否为该源的所有者；权限判定结果在应用申请源时被写入源对象，激活源时据此决定画面是否变黑。由于相机、麦克风与 ProprietaryDefaults（类型 4）源的 sourceToken 取自同一自增计数器，应用可先申请一个无需权限的类型 4 源读出计数值 A，打开“测量”App 后再读出 B，遍历其间的 token，命中“测量”的源即可按其已授权状态拿到非黑帧，绿色指示灯也不亮。应用还能重写 AVFoundation 会话中的 sourceToken 绕过进程内授权检查。苹果已在 iOS/iPadOS 27.2、26.7.2、18.7.11、macOS 27.2/26.7.2 与 visionOS 27.2 修复：查找时增加 audit token 比对，他人 token 视同不存在。8 月 15 日报告，10 月 26 日修复，获 2 万美元赏金，12 月 15 日公开。"
   },
   {
-    "id": "50877143",
-    "title": "I found a bird in Gaussian primes",
-    "url": "https://garyrobinson.net/2026/12/09/gaussian-primes-and-the-moat-problem/",
-    "summary": "摘要：受OpenAI近期关于高斯素数“护城河问题”结论的启发——在高斯素数格点上行走且不重复访问，步长终将任意大——作者声称找到了最长已知的相关实例。在“非平凡”的最短步长（√2的“棋盘移动”）下，他以16,658,629,816,256,936,467为中心找到含27个高斯素数的簇，其中有一条贯穿25个素数、共24次√2步且从不重访的路径。该形状是1976年论文《高斯素数的局部分布》所述“大鸟”图案的一部分（可戏称为“中鸟”）；《高斯动物园》一文给出52种理论上可能的形状，据此推断最长的棋盘步行走可达40步、经41个点，但现实中是否存在尚属未知。作者让AI编写搜索程序，代码在M4 MacBook Pro上数分钟即出结果，并经另一程序独立验证，代码已发布于GitHub，他仍在运行以寻找更长的序列。作者回忆48年前的大学数学毕业课题正是相关研究，当年在IBM共享计算机上用APL语言补全了前人未找到的某些形状实例；已发表成果中最大的棋盘步簇仅含16个素数。",
-    "chinese_title": "我在高斯素数中发现了一只“大鸟”",
-    "chinese_summary": "摘要：受OpenAI近期关于高斯素数“护城河问题”结论的启发——在高斯素数格点上行走且不重复访问，步长终将任意大——作者声称找到了最长已知的相关实例。在“非平凡”的最短步长（√2的“棋盘移动”）下，他以16,658,629,816,256,936,467为中心找到含27个高斯素数的簇，其中有一条贯穿25个素数、共24次√2步且从不重访的路径。该形状是1976年论文《高斯素数的局部分布》所述“大鸟”图案的一部分（可戏称为“中鸟”）；《高斯动物园》一文给出52种理论上可能的形状，据此推断最长的棋盘步行走可达40步、经41个点，但现实中是否存在尚属未知。作者让AI编写搜索程序，代码在M4 MacBook Pro上数分钟即出结果，并经另一程序独立验证，代码已发布于GitHub，他仍在运行以寻找更长的序列。作者回忆48年前的大学数学毕业课题正是相关研究，当年在IBM共享计算机上用APL语言补全了前人未找到的某些形状实例；已发表成果中最大的棋盘步簇仅含16个素数。"
+    "id": "50923985",
+    "title": "Redis confirms breach: 8.4 MB of backups from 26 customer databases taken",
+    "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
+    "summary": "摘要：12月13日，攻击者入侵Redis用于管理软件测试结果的第三方服务，14日利用窃取的访问密钥读取存储凭据，并向公开及内部Redis仓库植入恶意GitHub Actions工作流，在构建与测试系统上运行未授权代码，泄露少量凭据。攻击者还从第三方服务的Redis托管存储中取走26个入门级数据库共8.4MB备份数据，未波及其他层级，Redis已逐一通知相关用户。Redis已于14日吊销GitHub令牌，在208个仓库禁用Actions，其中9个公开仓库（含Redis Search、RedisJSON、Redis TimeSeries）受影响。经核查，暂未发现Redis软件包或容器镜像（Docker Hub记录截至15日04:55 UTC）被篡改，发布审查仍在进行；Terraform Provider 2.21.0未被推送恶意工作流。Redis已轮换Open Source签名密钥，为APT与RPM分别设新钥并将签名迁至AWS KMS，重新签名packages.redis.io上的APT元数据与RPM包，用户须在下次安装前替换旧密钥；官方客户端库均未受影响。此外已更换三个GitHub App密钥，并扩大审查云密钥、AI凭据及jsonpath_rs的crates.io发布令牌。建议保持APT签名校验开启，升级与备份核查请联系Redis支持。",
+    "chinese_title": "Redis确认数据泄露：26个客户数据库共8.4MB备份被窃取",
+    "chinese_summary": "摘要：12月13日，攻击者入侵Redis用于管理软件测试结果的第三方服务，14日利用窃取的访问密钥读取存储凭据，并向公开及内部Redis仓库植入恶意GitHub Actions工作流，在构建与测试系统上运行未授权代码，泄露少量凭据。攻击者还从第三方服务的Redis托管存储中取走26个入门级数据库共8.4MB备份数据，未波及其他层级，Redis已逐一通知相关用户。Redis已于14日吊销GitHub令牌，在208个仓库禁用Actions，其中9个公开仓库（含Redis Search、RedisJSON、Redis TimeSeries）受影响。经核查，暂未发现Redis软件包或容器镜像（Docker Hub记录截至15日04:55 UTC）被篡改，发布审查仍在进行；Terraform Provider 2.21.0未被推送恶意工作流。Redis已轮换Open Source签名密钥，为APT与RPM分别设新钥并将签名迁至AWS KMS，重新签名packages.redis.io上的APT元数据与RPM包，用户须在下次安装前替换旧密钥；官方客户端库均未受影响。此外已更换三个GitHub App密钥，并扩大审查云密钥、AI凭据及jsonpath_rs的crates.io发布令牌。建议保持APT签名校验开启，升级与备份核查请联系Redis支持。"
   },
   {
-    "id": "50908817",
-    "title": "Lyria 4: Evolving music generation into co-production",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
-    "summary": "摘要：谷歌DeepMind于2026年12月15日发布最新音乐模型Lyria 4，定位为“录音室里的协作伙伴”。它先理解音乐再生成：可解析音频的时间戳分段、乐器、转场、节奏（BPM）、风格与歌词，并在生成前规划出从主歌、副歌、桥段到结尾的完整结构，支持45秒至5分钟的作品。用户可上传自有录音作为起点，如单轨鼓点、吉他循环、哼唱旋律或5至20秒风格片段，由其扩展为完整编曲。编辑能力成为模型原生功能：支持按时间段“内部修补”重写某段歌词或器乐段落，通过提示词控制进行音色分轨（stem）的抽取、替换与再编排，制作保留人声的翻唱版本，或将整首曲子转换为新曲风（如海岛流行转为R&B）。 lyrics支持英、西、法、意、葡、日等多语翻译并保留音色与律动，输出为48kHz音频。该模型已在Google Flow Music、Gemini API、AI Studio及Gemini应用（AI Ultra订阅者预览）推出，并将在YouTube Dream Track中使用。所有产出均嵌入SynthID水印，训练素材合法合规，艺术家姓名仅作宽泛启发，同时坦承密集混音微调、复杂拍号转换等仍存在局限。",
-    "chinese_title": "Lyria 4：从音乐生成迈向协同创作",
-    "chinese_summary": "摘要：谷歌DeepMind于2026年12月15日发布最新音乐模型Lyria 4，定位为“录音室里的协作伙伴”。它先理解音乐再生成：可解析音频的时间戳分段、乐器、转场、节奏（BPM）、风格与歌词，并在生成前规划出从主歌、副歌、桥段到结尾的完整结构，支持45秒至5分钟的作品。用户可上传自有录音作为起点，如单轨鼓点、吉他循环、哼唱旋律或5至20秒风格片段，由其扩展为完整编曲。编辑能力成为模型原生功能：支持按时间段“内部修补”重写某段歌词或器乐段落，通过提示词控制进行音色分轨（stem）的抽取、替换与再编排，制作保留人声的翻唱版本，或将整首曲子转换为新曲风（如海岛流行转为R&B）。 lyrics支持英、西、法、意、葡、日等多语翻译并保留音色与律动，输出为48kHz音频。该模型已在Google Flow Music、Gemini API、AI Studio及Gemini应用（AI Ultra订阅者预览）推出，并将在YouTube Dream Track中使用。所有产出均嵌入SynthID水印，训练素材合法合规，艺术家姓名仅作宽泛启发，同时坦承密集混音微调、复杂拍号转换等仍存在局限。"
+    "id": "50924467",
+    "title": "Further theorems beyond the 41 dropped by Alpöge–Anon–Claude",
+    "url": "https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html",
+    "summary": "本文核查某 Lean 仓库中未被作者列为公布成果的“更多定理”：README 列出 62 条，其中 60 条已为本版配好仅依赖 Mathlib 的独立陈述（19–210 行）、待证 challenge，以及不含数学、仅证定义等价并导出结论的 bridge；陈述内容与命名由本版选定。另 2 条为两条 Artin L 函数定理的条件形式。核查显示：陈述可对 Mathlib 编译，bridge 可编译，#print axioms 仅含 Lean 三条标准公理；对 challenge 与 solution 各执行八项检查（con-leche、con-ron、默认内核、paranoid 内核、nanoda、lake comparator 等），480 项全部通过。nanoda 因工作线程栈固定，多线程会栈溢出，改单线程后通过，三条定理曾复跑。整闭包重放未重复，AbcConjecture 除外。表格列出动力高度下界、椭圆挠点界、Büchi 问题、渐近费马、有理距离集、abc 显式推论等定理及行数与结果。",
+    "chinese_title": "Alpöge–匿名者–Claude 所发表 41 条定理之外的更多定理",
+    "chinese_summary": "本文核查某 Lean 仓库中未被作者列为公布成果的“更多定理”：README 列出 62 条，其中 60 条已为本版配好仅依赖 Mathlib 的独立陈述（19–210 行）、待证 challenge，以及不含数学、仅证定义等价并导出结论的 bridge；陈述内容与命名由本版选定。另 2 条为两条 Artin L 函数定理的条件形式。核查显示：陈述可对 Mathlib 编译，bridge 可编译，#print axioms 仅含 Lean 三条标准公理；对 challenge 与 solution 各执行八项检查（con-leche、con-ron、默认内核、paranoid 内核、nanoda、lake comparator 等），480 项全部通过。nanoda 因工作线程栈固定，多线程会栈溢出，改单线程后通过，三条定理曾复跑。整闭包重放未重复，AbcConjecture 除外。表格列出动力高度下界、椭圆挠点界、Büchi 问题、渐近费马、有理距离集、abc 显式推论等定理及行数与结果。"
   },
   {
-    "id": "50857466",
-    "title": "Why Devs Shouldn't Concatenate Translated Strings",
-    "url": "https://ivylocalization.com/articles/why-devs-shouldnt-concatenate-translated-strings",
-    "summary": "摘要：文章指出，主语、谓语、宾语、状语、修饰语等成分在不同语言中的排列顺序各不相同，甚至同一语言的同一含义也可有多种表达方式。很多代码把句子拆成片段再拼接，例如把\"继续操作即表示您同意我们的\"与\"隐私政策\"分成两个语言键，在模板中用代码串起来。这种做法虽然出于工程考虑（键可复用、链接地址可灵活替换），却强制所有内容沿用英语结构，译者面对残缺片段无法准确翻译。正确做法是：凡呈现给用户的完整句子，就作为一个完整句子翻译，把变量以占位符（如 Laravel 的 :url）嵌入句中，并对变量做转义输出。这样既保留链接灵活性，又让译者能按目标语言的语序自由重组成分，从而真正实现跨语言的准确本地化。",
-    "chinese_title": "为什么开发者不应拼接翻译好的字符串",
-    "chinese_summary": "摘要：文章指出，主语、谓语、宾语、状语、修饰语等成分在不同语言中的排列顺序各不相同，甚至同一语言的同一含义也可有多种表达方式。很多代码把句子拆成片段再拼接，例如把\"继续操作即表示您同意我们的\"与\"隐私政策\"分成两个语言键，在模板中用代码串起来。这种做法虽然出于工程考虑（键可复用、链接地址可灵活替换），却强制所有内容沿用英语结构，译者面对残缺片段无法准确翻译。正确做法是：凡呈现给用户的完整句子，就作为一个完整句子翻译，把变量以占位符（如 Laravel 的 :url）嵌入句中，并对变量做转义输出。这样既保留链接灵活性，又让译者能按目标语言的语序自由重组成分，从而真正实现跨语言的准确本地化。"
+    "id": "50925118",
+    "title": "Xorg-Server 26.1.0",
+    "url": "https://lists.x.org/archives/xorg-announce/2026-December/003775.html",
+    "summary": "摘要：Alan Coopersmith 宣布发布 X.Org Xservers 26.1.0，包含除 Xwayland 外的全部服务器，如 Xorg、Xephyr、Xnest、Xvfb、Xwin（Windows）与 Xquartz（macOS）。本版仅列出相对 11 月发布的候选版本 RC4（26.0.99.904）之后的改动。官方建议构建 Xorg 时搭配 2026 年 3 月发布的 libpciaccess 0.19 或更新版本，因为至少一项修复依赖该版本引入的新 API，且仅在 meson 检测到时才会调用。主要变更集中于 XQuartz 与 rootless：修复窗口哈希中帧记录的释放后使用、修复帧尺寸调整与绘制流程、限制无框窗口裁剪、修正 Glyphs 损伤区域坐标；新增 AppleWM FrameDrawWithIcon 请求、可访问性支持（向辅助功能客户端报告并操作 X11 窗口、移动与调整窗口）、Dock 图标弹跳、强制退出提示、合并显示变更事件、实时跟踪 Dock 变化；XQuartz 仅接受 8 与 24 位深度并移除多项旧设置。DIX 与输入方面修复首个客户端被拒后的重置、精灵光标初始化及 libX11 Xkb 符号冲突。安全公告明确非合规硬件、服务器崩溃与 DoS 不计为安全问题；另新增并完善 checked-math 溢出检查工具与测试。",
+    "chinese_title": "Xorg 服务器 26.1.0 版本发布",
+    "chinese_summary": "摘要：Alan Coopersmith 宣布发布 X.Org Xservers 26.1.0，包含除 Xwayland 外的全部服务器，如 Xorg、Xephyr、Xnest、Xvfb、Xwin（Windows）与 Xquartz（macOS）。本版仅列出相对 11 月发布的候选版本 RC4（26.0.99.904）之后的改动。官方建议构建 Xorg 时搭配 2026 年 3 月发布的 libpciaccess 0.19 或更新版本，因为至少一项修复依赖该版本引入的新 API，且仅在 meson 检测到时才会调用。主要变更集中于 XQuartz 与 rootless：修复窗口哈希中帧记录的释放后使用、修复帧尺寸调整与绘制流程、限制无框窗口裁剪、修正 Glyphs 损伤区域坐标；新增 AppleWM FrameDrawWithIcon 请求、可访问性支持（向辅助功能客户端报告并操作 X11 窗口、移动与调整窗口）、Dock 图标弹跳、强制退出提示、合并显示变更事件、实时跟踪 Dock 变化；XQuartz 仅接受 8 与 24 位深度并移除多项旧设置。DIX 与输入方面修复首个客户端被拒后的重置、精灵光标初始化及 libX11 Xkb 符号冲突。安全公告明确非合规硬件、服务器崩溃与 DoS 不计为安全问题；另新增并完善 checked-math 溢出检查工具与测试。"
   },
   {
-    "id": "50865383",
-    "title": "The Five Boxing Wizards Jump Quickly (open source AI writing detection)",
-    "url": "https://www.argmin.net/p/the-five-boxing-wizards-jump-quickly",
-    "summary": "作者Ben Recht指出，人们既厌恶又喜爱AI写作，使AI文本检测争议不休。他拆解商业检测器Pangram的原理：先收集2022年11月前的人类文本，再据其元数据编写提示生成对应AI文本，最后训练二分类器。他花约36.71美元调用Together AI的开源权重模型，用75万份文档构建约7万个样本，微调1.5亿参数的BERT，推出开源检测器Wizard Boxer。在2026年闭源模型上误报率0.110%、召回率96%–99%；若把阈值调至0.01%误报率，召回降至92%–96%。附带的词袋逻辑回归模型仅39MB，CPU上秒级运行，误报0.324%、召回89%–96%。他公开代码与数据，一是方便他人检视批评、讨论公平性问题（如是否不公平地针对全球南方写作者），二是借此探讨检测为何争议不断，三是质疑高校向Pangram支付每月65美元的高价合同。他欢迎他人改进、补充非英文文本和闭源模型样本，并称无需5000万美元的风投资金。",
-    "chinese_title": "拳击手们迅速跳跃（开源AI写作检测）",
-    "chinese_summary": "作者Ben Recht指出，人们既厌恶又喜爱AI写作，使AI文本检测争议不休。他拆解商业检测器Pangram的原理：先收集2022年11月前的人类文本，再据其元数据编写提示生成对应AI文本，最后训练二分类器。他花约36.71美元调用Together AI的开源权重模型，用75万份文档构建约7万个样本，微调1.5亿参数的BERT，推出开源检测器Wizard Boxer。在2026年闭源模型上误报率0.110%、召回率96%–99%；若把阈值调至0.01%误报率，召回降至92%–96%。附带的词袋逻辑回归模型仅39MB，CPU上秒级运行，误报0.324%、召回89%–96%。他公开代码与数据，一是方便他人检视批评、讨论公平性问题（如是否不公平地针对全球南方写作者），二是借此探讨检测为何争议不断，三是质疑高校向Pangram支付每月65美元的高价合同。他欢迎他人改进、补充非英文文本和闭源模型样本，并称无需5000万美元的风投资金。"
+    "id": "50921804",
+    "title": "AI undermines decades of research on effective problem solving",
+    "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/",
+    "summary": "作者基于其在 NeurIPS 2026 教育分会的演讲指出：半个多世纪的研究表明，难题的关键往往不在求解，而在先找到并定义正确的问题。Getzels 与 Csikszentmihalyi 在芝加哥艺术学院的实验发现，花更多时间探索、更换方案再动笔的\"问题发现者\"作品更受评委青睐，五年后艺术事业更成功；急于动笔者最易放弃该行业。分子生物学的研究区分\"寻找证据\"与\"寻找假设\"；工业设计研究显示问题空间与解决方案空间相互共同演化。然而当前大模型被训练为对边界清晰的问题直接给出答案，恰恰忽略了最难的部分。Almeida 称\"最苦的教训\"是：选对任务比数据、算力与算法更重要。Narayanan 提出应区分\"自动化代理\"与\"协作代理\"，二者在训练、评估与失效模式上应不同，而业界几乎只押注自动化。Acemoglu 提醒要追问\"谁的利益、哪些人的利益\"。作者主张发展协作式工具（如 SolveIt），并期待更多元的价值观参与塑造 AI 的未来路径。",
+    "chinese_title": "AI 正在背离数十年来关于有效解决问题的研究",
+    "chinese_summary": "作者基于其在 NeurIPS 2026 教育分会的演讲指出：半个多世纪的研究表明，难题的关键往往不在求解，而在先找到并定义正确的问题。Getzels 与 Csikszentmihalyi 在芝加哥艺术学院的实验发现，花更多时间探索、更换方案再动笔的\"问题发现者\"作品更受评委青睐，五年后艺术事业更成功；急于动笔者最易放弃该行业。分子生物学的研究区分\"寻找证据\"与\"寻找假设\"；工业设计研究显示问题空间与解决方案空间相互共同演化。然而当前大模型被训练为对边界清晰的问题直接给出答案，恰恰忽略了最难的部分。Almeida 称\"最苦的教训\"是：选对任务比数据、算力与算法更重要。Narayanan 提出应区分\"自动化代理\"与\"协作代理\"，二者在训练、评估与失效模式上应不同，而业界几乎只押注自动化。Acemoglu 提醒要追问\"谁的利益、哪些人的利益\"。作者主张发展协作式工具（如 SolveIt），并期待更多元的价值观参与塑造 AI 的未来路径。"
   },
   {
-    "id": "50910904",
-    "title": "Statement on Blacklight Findings",
-    "url": "https://www.ipd.uw.edu/2026/12/statement-on-this-weeks-blacklight-findings/",
-    "summary": "摘要：2026年12月12日，David Baker发表声明，对某篇论文中电子显微镜粒径分布与共聚焦成像荧光强度数据出现的异常表示高度关切，称正在彻底调查，将在评估完成后提交详细报告说明错误成因，并就数据质量问题向读者和期刊致歉，同时感谢Blacklight指出这些问题。12月14日的更新称，仍在追查NumPy生成的数值如何被引入论文的过程；同时针对图2D的数据作出更新：研究团队从67张电子显微图中对各纳米颗粒设计的粒径分布进行了人工重新测量，标注后的显微图已公开供独立复核与再分析。图1展示了用ImageJ从nsEM显微图人工测量的颗粒直径分布，以字母值箱线图形式按锥角（8°至40°）绘制，中线为中位数，向外各级箱体分别代表中间50%、75%、87.5%和93.75%的数据，40、20、13、10、8°目标锥角对应的样本量分别为857、223、439、428和422，离群值以菱形标出。完整报告及荧光强度数据的独立调查仍在进行中。",
-    "chinese_title": "关于Blacklight调查结果的声明",
-    "chinese_summary": "摘要：2026年12月12日，David Baker发表声明，对某篇论文中电子显微镜粒径分布与共聚焦成像荧光强度数据出现的异常表示高度关切，称正在彻底调查，将在评估完成后提交详细报告说明错误成因，并就数据质量问题向读者和期刊致歉，同时感谢Blacklight指出这些问题。12月14日的更新称，仍在追查NumPy生成的数值如何被引入论文的过程；同时针对图2D的数据作出更新：研究团队从67张电子显微图中对各纳米颗粒设计的粒径分布进行了人工重新测量，标注后的显微图已公开供独立复核与再分析。图1展示了用ImageJ从nsEM显微图人工测量的颗粒直径分布，以字母值箱线图形式按锥角（8°至40°）绘制，中线为中位数，向外各级箱体分别代表中间50%、75%、87.5%和93.75%的数据，40、20、13、10、8°目标锥角对应的样本量分别为857、223、439、428和422，离群值以菱形标出。完整报告及荧光强度数据的独立调查仍在进行中。"
+    "id": "50920167",
+    "title": "Micron and Apple expand partnership with American-made memory",
+    "url": "https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/",
+    "summary": "美光科技与苹果12月16日宣布达成多项战略协议，扩大双方长期合作。核心是为苹果自研5G基带芯片开发集成内存方案，产品将在美光位于弗吉尼亚州马纳萨斯的工厂制造，涉及约85亿美元直接采购承诺。该内存采用美光1α工艺，将是美国首次量产LPDDR5X，也是美国本土制造的最先进低功耗DRAM，预计2028年投产并延续至2030年以后。美光将追加逾10亿美元扩充马纳萨斯产能，使弗吉尼亚州累计投资超过35亿美元，支持逾3100个制造及社区就业岗位；并延续其在美国存储制造与研发领域超2500亿美元的投资承诺，目前需求持续超过供给。此举呼应苹果\"美国制造计划\"（AMP）及6000亿美元美国投资承诺，美光成为其最新AMP合作伙伴。苹果CEO约翰·特努斯表示，在消费类产品内存仍趋紧张之际，此为美国本土内存生产迈出的重要一步；美光CEO梅赫特拉称，双方将共同创新，支持未来苹果产品。",
+    "chinese_title": "美光与苹果扩大合作，将量产美国制造的存储器芯片",
+    "chinese_summary": "美光科技与苹果12月16日宣布达成多项战略协议，扩大双方长期合作。核心是为苹果自研5G基带芯片开发集成内存方案，产品将在美光位于弗吉尼亚州马纳萨斯的工厂制造，涉及约85亿美元直接采购承诺。该内存采用美光1α工艺，将是美国首次量产LPDDR5X，也是美国本土制造的最先进低功耗DRAM，预计2028年投产并延续至2030年以后。美光将追加逾10亿美元扩充马纳萨斯产能，使弗吉尼亚州累计投资超过35亿美元，支持逾3100个制造及社区就业岗位；并延续其在美国存储制造与研发领域超2500亿美元的投资承诺，目前需求持续超过供给。此举呼应苹果\"美国制造计划\"（AMP）及6000亿美元美国投资承诺，美光成为其最新AMP合作伙伴。苹果CEO约翰·特努斯表示，在消费类产品内存仍趋紧张之际，此为美国本土内存生产迈出的重要一步；美光CEO梅赫特拉称，双方将共同创新，支持未来苹果产品。"
   },
   {
-    "id": "50906969",
-    "title": "Sprites 2",
-    "url": "https://docs.fly.io/sprites/sprites-2/overview",
-    "summary": "Sprites 2 是基于新基础设施重构的版本，Sprite 仍是空闲时休眠、有任务即唤醒的持久化 Linux 环境。新增能力：各服务独立公网/私有 URL、需逐项授权的内网互通、从检查点分叉（仅复制磁盘，不含内存与进程）、自定义容器镜像（含运行 systemd 的 NixOS）、持久与临时磁盘、常驻 Sprite、定时自动化、SSH 控制平面、scoped 令牌与严格出站策略。与 Sprites 1 的差异：API 不同，须携带 Sprites-Api-Version: 2026-12-01 头，fs/read、fs/list、services/signal 不可用；无 /proxy 端点，应改用服务 URL 或 ssh -L；SDK 通用但部分方法失效；内存计费方式不同；仅一块根磁盘；仅限弗吉尼亚（iad）区域；无自动迁移工具。开通：暂未纳入 SOC 2 与 EU 数据处理条款；新组织默认使用 Sprites 2，老组织需管理员在设置中开启，或另建独立组织；新令牌前缀改为 fm2_。限额：默认 8 vCPU/8GB/100GB，最高 16 vCPU/32GB，根盘 1TB，超限返回 429。计费按秒，CPU、内存与热存储仅在唤醒时计费，冷存储长期计费，出站免费；可运行 ssh my-org@sprites.dev pricing 查价，ssh docs@sprites.dev 获取完整参考。",
-    "chinese_title": "Sprites 2 简介",
-    "chinese_summary": "Sprites 2 是基于新基础设施重构的版本，Sprite 仍是空闲时休眠、有任务即唤醒的持久化 Linux 环境。新增能力：各服务独立公网/私有 URL、需逐项授权的内网互通、从检查点分叉（仅复制磁盘，不含内存与进程）、自定义容器镜像（含运行 systemd 的 NixOS）、持久与临时磁盘、常驻 Sprite、定时自动化、SSH 控制平面、scoped 令牌与严格出站策略。与 Sprites 1 的差异：API 不同，须携带 Sprites-Api-Version: 2026-12-01 头，fs/read、fs/list、services/signal 不可用；无 /proxy 端点，应改用服务 URL 或 ssh -L；SDK 通用但部分方法失效；内存计费方式不同；仅一块根磁盘；仅限弗吉尼亚（iad）区域；无自动迁移工具。开通：暂未纳入 SOC 2 与 EU 数据处理条款；新组织默认使用 Sprites 2，老组织需管理员在设置中开启，或另建独立组织；新令牌前缀改为 fm2_。限额：默认 8 vCPU/8GB/100GB，最高 16 vCPU/32GB，根盘 1TB，超限返回 429。计费按秒，CPU、内存与热存储仅在唤醒时计费，冷存储长期计费，出站免费；可运行 ssh my-org@sprites.dev pricing 查价，ssh docs@sprites.dev 获取完整参考。"
+    "id": "50925648",
+    "title": "Muse Ember 1.1",
+    "url": "https://dev.meta.ai/models/muse-ember",
+    "summary": "摘要：Muse Ember 1.1 是 Meta 推出的体积最小、成本最低的多模态模型，专为高频、大规模的 Agent 工作流设计，可并行处理代码修改、工具调用、文档抽取等任务，原生支持文本、图像、音频与视频输入。它擅长多步骤自动化、视觉与 3D 原型构建及长输入快速处理，并可与 Muse Wonder、Muse Spark 搭配，按任务复杂度分配模型能力，用小模型做批量执行、大模型做规划推理与调度。Box、Cline、Oracle、Cloudflare、You.com 等合作方评价其在准确率、速度、token 效率和子任务执行上的优势，如尾部延迟快约 30%、p95 延迟 2.2 秒。基准测试中，其在 AutomationBench-AA（42.2）、Agents' Last Exam（66.4）、Terminal-Bench 4.1（54.0）、Arena-3D（1690 Elo）等指标上优于前代与 Claude Haiku 5.5、GPT-6 Luna。模型上下文窗口 1M，缓存输入每百万 token 0.002 美元、输入 0.07 美元、输出 0.35 美元。接入方式包括 Muse Code、Meta Model API、OpenRouter 与 Google Cloud，订阅分 5/15/50/200 美元四档，另有快速上手示例与开发指南。",
+    "chinese_title": "Muse Ember 1.1：Meta 最小、最高性价比的多模态模型",
+    "chinese_summary": "摘要：Muse Ember 1.1 是 Meta 推出的体积最小、成本最低的多模态模型，专为高频、大规模的 Agent 工作流设计，可并行处理代码修改、工具调用、文档抽取等任务，原生支持文本、图像、音频与视频输入。它擅长多步骤自动化、视觉与 3D 原型构建及长输入快速处理，并可与 Muse Wonder、Muse Spark 搭配，按任务复杂度分配模型能力，用小模型做批量执行、大模型做规划推理与调度。Box、Cline、Oracle、Cloudflare、You.com 等合作方评价其在准确率、速度、token 效率和子任务执行上的优势，如尾部延迟快约 30%、p95 延迟 2.2 秒。基准测试中，其在 AutomationBench-AA（42.2）、Agents' Last Exam（66.4）、Terminal-Bench 4.1（54.0）、Arena-3D（1690 Elo）等指标上优于前代与 Claude Haiku 5.5、GPT-6 Luna。模型上下文窗口 1M，缓存输入每百万 token 0.002 美元、输入 0.07 美元、输出 0.35 美元。接入方式包括 Muse Code、Meta Model API、OpenRouter 与 Google Cloud，订阅分 5/15/50/200 美元四档，另有快速上手示例与开发指南。"
   },
   {
-    "id": "50903585",
-    "title": "Principles of Loop Engineering",
-    "url": "https://jonathannen.com/principles-of-loop-engineering/",
-    "summary": "循环工程旨在让 AI 自主工作、评估结果并反复修正。前提是目标明确且可测量，同时能容忍一定程度的回退，并具备测试、控制与回滚能力。作者提出九条原则：1）背压——为每个循环设开放 PR 上限 L，队列满即暂停；吞吐量 T=C/(1−A)，提高自动合并比例 A 比增加评审量更有效；2）避免循环——每个循环独占其产出，形成有向无环图，以合并冲突数作预警；3）闭环——用使用量、bug 等可信反馈追踪上线效果；4）单一目的——避免“巨型循环”，文档等由独立循环负责；5）代码库即评测框架（harness），提示词、规则与工具随代码同仓演进，改一次指令即对后续所有改动复利生效；6）循环要能删代码、重构、清理陈旧积压与过时钩子；7）反馈越慢越不稳定，应尽早度量（写文件后即触发的钩子、缩短构建、对 PR 做“冷读”评分）；8）循环不能改写自己的指令，须由上级循环或人来改，评审者与作者分离且使用不同模型；9）设置可量化的停止阈值与人工“拉闸”式急停开关，并保持部署廉价、回滚容易。",
-    "chinese_title": "循环工程的原则",
-    "chinese_summary": "循环工程旨在让 AI 自主工作、评估结果并反复修正。前提是目标明确且可测量，同时能容忍一定程度的回退，并具备测试、控制与回滚能力。作者提出九条原则：1）背压——为每个循环设开放 PR 上限 L，队列满即暂停；吞吐量 T=C/(1−A)，提高自动合并比例 A 比增加评审量更有效；2）避免循环——每个循环独占其产出，形成有向无环图，以合并冲突数作预警；3）闭环——用使用量、bug 等可信反馈追踪上线效果；4）单一目的——避免“巨型循环”，文档等由独立循环负责；5）代码库即评测框架（harness），提示词、规则与工具随代码同仓演进，改一次指令即对后续所有改动复利生效；6）循环要能删代码、重构、清理陈旧积压与过时钩子；7）反馈越慢越不稳定，应尽早度量（写文件后即触发的钩子、缩短构建、对 PR 做“冷读”评分）；8）循环不能改写自己的指令，须由上级循环或人来改，评审者与作者分离且使用不同模型；9）设置可量化的停止阈值与人工“拉闸”式急停开关，并保持部署廉价、回滚容易。"
+    "id": "50920909",
+    "title": "Opensky – Open-source alternative to OpenAI Skydive",
+    "url": "https://github.com/saadkamal/opensky",
+    "summary": "摘要：Opensky 是一款基于 MIT 许可的免费开源 AI 桌面智能体，支持 macOS、Windows 和 Linux（当前版本 0.8.0，安装包已签名并通过苹果公证）。用户可通过语音或文字指令让它打开应用、指向按钮、点击、滚动和输入。它支持多种模型接入：通过 Codex 使用 ChatGPT 订阅、Gemini Live 实时共享屏幕、OpenAI Realtime，或用 Ollama、MonstarX Studio 配合 Whisper 完全离线运行。内置的滚动、打开文件夹等命令可在本地执行，无需账号或 API 密钥；支持 macOS 辅助功能与录屏权限、Windows 与 Linux（X11、Wayland、Hyprland、niri 等）适配，并可在设置中审批每一步动作。项目提供 74 种语言的 README 与多语言界面。相比仅支持 macOS 26+ ChatGPT 桌面版的 Skydive，Opensky 跨平台、免费且可自选模型与本地处理。作者实测：本地 Whisper 加 ChatGPT 滚动指令延迟 266 毫秒；Gemini Live 请求标签约 1.31 秒；Qwen3-VL 2B 本地指向控件中位 1.14 秒。",
+    "chinese_title": "Opensky：OpenAI Skydive 的开源替代品",
+    "chinese_summary": "摘要：Opensky 是一款基于 MIT 许可的免费开源 AI 桌面智能体，支持 macOS、Windows 和 Linux（当前版本 0.8.0，安装包已签名并通过苹果公证）。用户可通过语音或文字指令让它打开应用、指向按钮、点击、滚动和输入。它支持多种模型接入：通过 Codex 使用 ChatGPT 订阅、Gemini Live 实时共享屏幕、OpenAI Realtime，或用 Ollama、MonstarX Studio 配合 Whisper 完全离线运行。内置的滚动、打开文件夹等命令可在本地执行，无需账号或 API 密钥；支持 macOS 辅助功能与录屏权限、Windows 与 Linux（X11、Wayland、Hyprland、niri 等）适配，并可在设置中审批每一步动作。项目提供 74 种语言的 README 与多语言界面。相比仅支持 macOS 26+ ChatGPT 桌面版的 Skydive，Opensky 跨平台、免费且可自选模型与本地处理。作者实测：本地 Whisper 加 ChatGPT 滚动指令延迟 266 毫秒；Gemini Live 请求标签约 1.31 秒；Qwen3-VL 2B 本地指向控件中位 1.14 秒。"
   },
   {
-    "id": "50901760",
-    "title": "Why scientists can't recreate the sound of Stradivarius violins",
-    "url": "https://www.openculture.com/2026/12/why-scientists-cant-recreate-the-sound-of-stradivarius-violins-the-mystery-of-their-inimitable-sound.html",
-    "summary": "摘要：文章从本雅明1936年提出的“灵光”概念谈起——艺术品在时间与空间中的独特在场无法被复制。作者姑且承认乐器也有“灵光”，即其声音本身。简介指出，数百年来音乐家、制作者与科学家一直在设法理解并复制“斯特拉迪瓦里音色”，从材料到工艺层层调查，神秘感依然存在。斯特拉迪瓦里17世纪起在意大利克雷莫纳制琴，与两个儿子共同制作了约1000件乐器，现存约650件，其中约500件为小提琴，价值从数百万到无法估量。汉克·格林在SciShow视频中梳理了相关研究与物理、化学分析，指出研究者发现时间与地域因素远比原先设想的更重要：所用阿尔卑斯云杉生长在“蒙德极小期”（小冰期最寒冷阶段），约70年的异常低温使树木生长缓慢、木质更为均匀；一项对284把小提琴的年轮研究把大部分云杉追溯到意大利北部瓦尔迪菲埃梅的高山森林。生物化学教授约瑟夫·纳格瓦里等人还发现，斯特拉迪瓦里与瓜尔内里曾用硼砂、盐水浸泡琴身以防治17世纪意大利的虫蛀，这些化学处理意外造就了难以复制的独特音色。此外，制琴过程从未被记录下来，因此研究者难以确知其所以然。",
-    "chinese_title": "为什么科学家无法复制斯特拉迪瓦里小提琴的声音",
-    "chinese_summary": "摘要：文章从本雅明1936年提出的“灵光”概念谈起——艺术品在时间与空间中的独特在场无法被复制。作者姑且承认乐器也有“灵光”，即其声音本身。简介指出，数百年来音乐家、制作者与科学家一直在设法理解并复制“斯特拉迪瓦里音色”，从材料到工艺层层调查，神秘感依然存在。斯特拉迪瓦里17世纪起在意大利克雷莫纳制琴，与两个儿子共同制作了约1000件乐器，现存约650件，其中约500件为小提琴，价值从数百万到无法估量。汉克·格林在SciShow视频中梳理了相关研究与物理、化学分析，指出研究者发现时间与地域因素远比原先设想的更重要：所用阿尔卑斯云杉生长在“蒙德极小期”（小冰期最寒冷阶段），约70年的异常低温使树木生长缓慢、木质更为均匀；一项对284把小提琴的年轮研究把大部分云杉追溯到意大利北部瓦尔迪菲埃梅的高山森林。生物化学教授约瑟夫·纳格瓦里等人还发现，斯特拉迪瓦里与瓜尔内里曾用硼砂、盐水浸泡琴身以防治17世纪意大利的虫蛀，这些化学处理意外造就了难以复制的独特音色。此外，制琴过程从未被记录下来，因此研究者难以确知其所以然。"
+    "id": "50921547",
+    "title": "Gemini Titanium",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+    "summary": "谷歌DeepMind推出前沿网络安全模型Gemini Titanium，仅向通过新增“Fairwind Beacon”层级严格审核的关键基础设施运营方、盟国政府及授权红队与安全研究机构开放。该模型覆盖漏洞发现、漏洞利用、渗透测试、补丁生成、恶意软件逆向、安全运营和AI红队七大能力：在SEC-bench Pro达92.2% pass@1，ExploitBench PLUS实现63.5%的Chrome任意代码执行，SRE-Bench成功率99.2%。Chrome团队用其发现140个未知漏洞，Wiz的Red Agent在15分钟内完成关键绕过，Mandiant复现约99.05%程序代码。谷歌SecOps评测准确率85.2%，速度提升逾2.3倍。48小时早期测试中，五位研究员报告上百个零日漏洞。安全方面保留CBRN等核心防护，间接提示注入攻击成功率降至0.0%–0.3%。API定价为每百万输入token 6美元、输出30美元。",
+    "chinese_title": "Gemini Titanium：以前沿AI推进网络安全防御",
+    "chinese_summary": "谷歌DeepMind推出前沿网络安全模型Gemini Titanium，仅向通过新增“Fairwind Beacon”层级严格审核的关键基础设施运营方、盟国政府及授权红队与安全研究机构开放。该模型覆盖漏洞发现、漏洞利用、渗透测试、补丁生成、恶意软件逆向、安全运营和AI红队七大能力：在SEC-bench Pro达92.2% pass@1，ExploitBench PLUS实现63.5%的Chrome任意代码执行，SRE-Bench成功率99.2%。Chrome团队用其发现140个未知漏洞，Wiz的Red Agent在15分钟内完成关键绕过，Mandiant复现约99.05%程序代码。谷歌SecOps评测准确率85.2%，速度提升逾2.3倍。48小时早期测试中，五位研究员报告上百个零日漏洞。安全方面保留CBRN等核心防护，间接提示注入攻击成功率降至0.0%–0.3%。API定价为每百万输入token 6美元、输出30美元。"
   },
   {
-    "id": "50905945",
-    "title": "Beal's Conjecture has been solved by OpenAI [pdf]",
-    "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf",
-    "summary": "摘要：该帖标题声称 OpenAI 已解决 Beal 猜想，并附上一份 PDF 文件。但从给出的文件内容看，各对象（obj）均使用 FlateDecode 压缩，提取出的仅为乱码二进制数据，无法解析出任何文字、公式或证明步骤，因此帖中所称的成果无从核验。需要指出的是，Beal 猜想是数论中的著名未解难题：若 x^a + y^b = z^c 且指数 a、b、c 均大于 2，则 x、y、z 必有公共质因数；发起者 Andrew Beal 悬赏 100 万美元征求证明或反例，该问题至今未获数学界公认解决。对于此类\"重大突破\"消息，建议以正式论文、同行评议成果或权威机构声明加以核实，不应仅凭标题即予采信。",
-    "chinese_title": "OpenAI 已解决 Beal 猜想（PDF）",
-    "chinese_summary": "摘要：该帖标题声称 OpenAI 已解决 Beal 猜想，并附上一份 PDF 文件。但从给出的文件内容看，各对象（obj）均使用 FlateDecode 压缩，提取出的仅为乱码二进制数据，无法解析出任何文字、公式或证明步骤，因此帖中所称的成果无从核验。需要指出的是，Beal 猜想是数论中的著名未解难题：若 x^a + y^b = z^c 且指数 a、b、c 均大于 2，则 x、y、z 必有公共质因数；发起者 Andrew Beal 悬赏 100 万美元征求证明或反例，该问题至今未获数学界公认解决。对于此类\"重大突破\"消息，建议以正式论文、同行评议成果或权威机构声明加以核实，不应仅凭标题即予采信。"
+    "id": "50924795",
+    "title": "ClickHouse: Add the `KDB` table engine and the `kdb` table function",
+    "url": "https://github.com/ClickHouse/ClickHouse/pull/140426",
+    "summary": "摘要：ClickHouse 新增实验性的 KDB 表引擎与 kdb 表函数（需 SET enable_kdb=1，源访问类型为 FILE），可直接读写 kdb+ 3/4 及 KDB-X 存于磁盘上的原生表：splayed 表、分区/分段数据库的表，以及序列化为单文件的表（仅可读取）。实现完全自研解析与压缩支持（q IPC、gzip、snappy、lz4、zstd），不依赖 kdb+ 及其库，不引入第三方代码；动机是补齐 KDB-X 通过 Parquet 交换数据的反方向，免去导出步骤。支持全部类型的向量、枚举与列表的两种格式、属性索引（s#、p#）、键控表、按日期/月/年/整数分区及分段数据库 par.txt，并对重复路径、非法分区定义、无效文件等严格校验。INSERT 可建表建分区并追加行，保持原有类型与符号表格式；支持 ORDER BY 声明排序键，利用 s#/p# 属性做二分与分组跳跃读取以只读所需行；支持 PREWHERE 先读条件列，并可结合行策略与 max_rows_to_read 等限制。服务端路径须位于 user_files_path 内，clickhouse-local 不受限；Replicated 数据库中受 only_replicated_engine 限制。CREATE TABLE AS kdb(...) 引入新钩子 checkNewTableDefinition 校验定义。附 56 项无状态测试覆盖类型、分区、压缩、排序键、PREWHERE、内存与并发等场景，无二进制样例文件。",
+    "chinese_title": "ClickHouse：新增 KDB 表引擎与 kdb 表函数",
+    "chinese_summary": "摘要：ClickHouse 新增实验性的 KDB 表引擎与 kdb 表函数（需 SET enable_kdb=1，源访问类型为 FILE），可直接读写 kdb+ 3/4 及 KDB-X 存于磁盘上的原生表：splayed 表、分区/分段数据库的表，以及序列化为单文件的表（仅可读取）。实现完全自研解析与压缩支持（q IPC、gzip、snappy、lz4、zstd），不依赖 kdb+ 及其库，不引入第三方代码；动机是补齐 KDB-X 通过 Parquet 交换数据的反方向，免去导出步骤。支持全部类型的向量、枚举与列表的两种格式、属性索引（s#、p#）、键控表、按日期/月/年/整数分区及分段数据库 par.txt，并对重复路径、非法分区定义、无效文件等严格校验。INSERT 可建表建分区并追加行，保持原有类型与符号表格式；支持 ORDER BY 声明排序键，利用 s#/p# 属性做二分与分组跳跃读取以只读所需行；支持 PREWHERE 先读条件列，并可结合行策略与 max_rows_to_read 等限制。服务端路径须位于 user_files_path 内，clickhouse-local 不受限；Replicated 数据库中受 only_replicated_engine 限制。CREATE TABLE AS kdb(...) 引入新钩子 checkNewTableDefinition 校验定义。附 56 项无状态测试覆盖类型、分区、压缩、排序键、PREWHERE、内存与并发等场景，无二进制样例文件。"
   },
   {
-    "id": "50872035",
-    "title": "Owl attacks persist outside Boston, despite capture of top suspect",
-    "url": "https://www.nytimes.com/2026/12/10/us/owl-attacks-brookline-massachusetts.html",
-    "summary": "无法访问该文章链接。（说明：我无法联网浏览网页，也无法核实该URL内容的真伪；此标题所涉事件的真实性无法确认。若需摘要，请直接将文章正文粘贴给我。）",
-    "chinese_title": "头号嫌疑人落网后，波士顿郊外猫头鹰袭击事件仍在继续",
-    "chinese_summary": "无法访问该文章链接。（说明：我无法联网浏览网页，也无法核实该URL内容的真伪；此标题所涉事件的真实性无法确认。若需摘要，请直接将文章正文粘贴给我。）"
+    "id": "50923155",
+    "title": "SDR32 – A Modern RTL-SDR Alternative",
+    "url": "https://hackaday.io/project/207324-sdr32-a-modern-rtl-sdr-alternative",
+    "summary": "SDR32 是一个低成本软件无线电接收机项目，旨在接替老化且替代品（如 MSi001）已停产的 RTL-SDR。其指标为 1 MHz–4 GHz（覆盖 2.4 GHz ISM 频段）、双通道 10 位 20 MSPS ADC、USB 2.0 高速接口，核心为 WCH CH32V467 RISC-V 单片机。技术上把 AD9201 的 10 位并行数据接入 MCU 的 DVP 摄像头端口，绕过 SPI/FPGA；USB 高速达 40 MB/s，实时带宽 8 位模式约 16 MHz、10 位约 10 MHz；借助片内 8 MB PSRAM 缓冲突发采集，并超频至 22 MSPS；±0.5 ppm TCXO 配 Si5351 提供各时钟。前端为 DVB-S2/电视调谐器加外置混频器与 ADF4360 本振。软件方面正在开发 C++/ImGui 的 Synapse 上位机，并兼容 SDR++、GQRX、SDR#。v0.2 板（改用 CH32V407）测试显示：20 MSPS 覆盖 26/38 点、25 MSPS 达 31/38 点（镜像抑制 18/18 通过，2450 MHz 平均 29.9 dB），10 MSPS/4 MHz 滤波覆盖 27/38 点，最高确认频率 4500 MHz，但 2800 MHz 与 4.8–5 GHz 仍失败，超频优势有待同等条件下验证。",
+    "chinese_title": "SDR32——新一代 RTL-SDR 替代方案",
+    "chinese_summary": "SDR32 是一个低成本软件无线电接收机项目，旨在接替老化且替代品（如 MSi001）已停产的 RTL-SDR。其指标为 1 MHz–4 GHz（覆盖 2.4 GHz ISM 频段）、双通道 10 位 20 MSPS ADC、USB 2.0 高速接口，核心为 WCH CH32V467 RISC-V 单片机。技术上把 AD9201 的 10 位并行数据接入 MCU 的 DVP 摄像头端口，绕过 SPI/FPGA；USB 高速达 40 MB/s，实时带宽 8 位模式约 16 MHz、10 位约 10 MHz；借助片内 8 MB PSRAM 缓冲突发采集，并超频至 22 MSPS；±0.5 ppm TCXO 配 Si5351 提供各时钟。前端为 DVB-S2/电视调谐器加外置混频器与 ADF4360 本振。软件方面正在开发 C++/ImGui 的 Synapse 上位机，并兼容 SDR++、GQRX、SDR#。v0.2 板（改用 CH32V407）测试显示：20 MSPS 覆盖 26/38 点、25 MSPS 达 31/38 点（镜像抑制 18/18 通过，2450 MHz 平均 29.9 dB），10 MSPS/4 MHz 滤波覆盖 27/38 点，最高确认频率 4500 MHz，但 2800 MHz 与 4.8–5 GHz 仍失败，超频优势有待同等条件下验证。"
   },
   {
-    "id": "50905672",
-    "title": "This Weight Does Not Spark Joy",
-    "url": "https://ianbarber.blog/2026/11/18/this-weight-does-not-spark-joy/",
-    "summary": "文章介绍 Lu 等人的“删除调参”：在后训练中不再更新全部参数，而是只屏蔽部分门控线性单元中的权重。相比全量微调和 LoRA，掩码极小、保存成本低，且更能保留原模型能力。作者用 LFM3-1.7B 微调 Wordle 验证，效果接近甚至超过全量微调；但高学习率仍会损害通用能力，且不同随机种子的掩码重合度低，说明关键在屏蔽区域而非具体权重。",
-    "chinese_title": "这个权重并不令人心动",
-    "chinese_summary": "文章介绍 Lu 等人的“删除调参”：在后训练中不再更新全部参数，而是只屏蔽部分门控线性单元中的权重。相比全量微调和 LoRA，掩码极小、保存成本低，且更能保留原模型能力。作者用 LFM3-1.7B 微调 Wordle 验证，效果接近甚至超过全量微调；但高学习率仍会损害通用能力，且不同随机种子的掩码重合度低，说明关键在屏蔽区域而非具体权重。"
+    "id": "50897442",
+    "title": "Neither snow nor rain nor heat nor gloom of night: becoming a mail carrier",
+    "url": "https://a.wholelottanothing.org/neither-snow-nor-rain-nor-heat-nor-gloom-of-night-becoming-a-mail-carrier/",
+    "summary": "作者因无聊想找份兼职，被当地邮局的“乡村邮递员”岗位吸引。通过在线伦理测试和邮政分拣小游戏后直接获聘，全程没有面试。培训如新兵训练营：早七点开始，迟到或打瞌睡即被淘汰，几乎无休息时间，术语和缩写满天飞，培训基地戒备森严如监狱。首周反复被警告工作艰苦且正值旺季，还提供心理援助热线。随车实习期间，他与一位十年老手同行，惊叹对方分拣、装车的极致效率，也认识到这份工作要同时处理二十件事，却正合自己偏爱效率与条理的性格。\n\n他感慨邮政体系规模惊人：约70万人受雇、其中40万人参与投递，每周六天覆盖1.7亿个地址，超过加、英、德、法总和；机构始于1775年，自1980年代起基本不依赖纳税人资金。每天8点到岗分拣、编号包裹、装车，路线常需6至8小时、上千个地址。他也理解了集中信箱更高效、信箱长期不清空带来的麻烦，以及数百条邮政规则；并发现城市与乡村投递员规则不同、分属不同工会，办公室像被一条线分成两半。这是他首份工会工作，福利极佳：定期生活成本加薪，兼职却能享约每月300美元的全家医保；同时须遵守《哈奇法案》的政治言论限制。",
+    "chinese_title": "风雪酷暑、黑夜无阻：成为乡村邮递员",
+    "chinese_summary": "作者因无聊想找份兼职，被当地邮局的“乡村邮递员”岗位吸引。通过在线伦理测试和邮政分拣小游戏后直接获聘，全程没有面试。培训如新兵训练营：早七点开始，迟到或打瞌睡即被淘汰，几乎无休息时间，术语和缩写满天飞，培训基地戒备森严如监狱。首周反复被警告工作艰苦且正值旺季，还提供心理援助热线。随车实习期间，他与一位十年老手同行，惊叹对方分拣、装车的极致效率，也认识到这份工作要同时处理二十件事，却正合自己偏爱效率与条理的性格。\n\n他感慨邮政体系规模惊人：约70万人受雇、其中40万人参与投递，每周六天覆盖1.7亿个地址，超过加、英、德、法总和；机构始于1775年，自1980年代起基本不依赖纳税人资金。每天8点到岗分拣、编号包裹、装车，路线常需6至8小时、上千个地址。他也理解了集中信箱更高效、信箱长期不清空带来的麻烦，以及数百条邮政规则；并发现城市与乡村投递员规则不同、分属不同工会，办公室像被一条线分成两半。这是他首份工会工作，福利极佳：定期生活成本加薪，兼职却能享约每月300美元的全家医保；同时须遵守《哈奇法案》的政治言论限制。"
   },
   {
-    "id": "50870037",
-    "title": "Wisdom, believed to be the oldest wild bird, spotted on Hawaiian island",
-    "url": "https://apnews.com/article/albatross-oldest-bird-hawaiian-islands-646731ead82f0d3abb03ade0481284b4",
+    "id": "50921788",
+    "title": "Allstate has been attacked almost continuously by AI tools",
+    "url": "https://www.allstate.com/serviceupdate",
+    "summary": "摘要：好事多保险（Allstate）于2026年12月15日发布致客户公开信，董事长兼首席执行官汤姆·威尔逊（Tom Wilson）签署。信中表示，人工智能技术带来便利的同时也带来风险，过去数周公司持续遭到旨在入侵或瘫痪其技术系统的AI工具攻击，公司已积极防御并强化了网络安全防护，但为此不得不分批让部分操作系统（含客服系统）停机。公司启动了业务备份方案以处理理赔与客服业务，降低对客户的冲击，并撤销了滞纳金、恢复已过期的保单，确保客户不受财务损失或缺乏保障；若客户因此次攻击受到进一步影响，公司将予以补偿。作为领先的金融机构，Allstate还将呼吁对人工智能实施适当监管，并指出网络攻击如今已成日常现象，影响医疗、投资、失业救济等诸多领域。常见问题解答称：如确认客户敏感信息被访问，公司将提供针对性保护与协助；系统分阶段停机是提升网络安全防护的必要措施；预计网络安全威胁在可预见期内仍将增加，公司会持续防护，并在该页面更新最新信息。",
+    "chinese_title": "好事多保险（Allstate）持续遭人工智能工具攻击",
+    "chinese_summary": "摘要：好事多保险（Allstate）于2026年12月15日发布致客户公开信，董事长兼首席执行官汤姆·威尔逊（Tom Wilson）签署。信中表示，人工智能技术带来便利的同时也带来风险，过去数周公司持续遭到旨在入侵或瘫痪其技术系统的AI工具攻击，公司已积极防御并强化了网络安全防护，但为此不得不分批让部分操作系统（含客服系统）停机。公司启动了业务备份方案以处理理赔与客服业务，降低对客户的冲击，并撤销了滞纳金、恢复已过期的保单，确保客户不受财务损失或缺乏保障；若客户因此次攻击受到进一步影响，公司将予以补偿。作为领先的金融机构，Allstate还将呼吁对人工智能实施适当监管，并指出网络攻击如今已成日常现象，影响医疗、投资、失业救济等诸多领域。常见问题解答称：如确认客户敏感信息被访问，公司将提供针对性保护与协助；系统分阶段停机是提升网络安全防护的必要措施；预计网络安全威胁在可预见期内仍将增加，公司会持续防护，并在该页面更新最新信息。"
+  },
+  {
+    "id": "50922351",
+    "title": "Statular (YC S23) Is Hiring a Founding Engineer",
+    "url": "https://www.workatastartup.com/jobs/130698",
+    "summary": "摘要：Statular 是一家入选 Y Combinator 2023 年冬季批次（S23）的创业公司，目前正通过 Y Combinator 官方的创业招聘平台 Work at a Startup 招募“创始软件工程师”（Founding Software Engineer）。该职位属于公司早期核心工程岗位，通常意味着首批加入的技术成员之一，需参与产品从 0 到 1 的搭建、技术选型与架构设计，工作内容涉及前后端等多个方向，成长空间与期权激励较为可观。文中未披露薪资、办公地点、具体技术栈与申请条件等细节，有意求职者可前往 Work at a Startup 平台查看完整职位说明并直接投递。此类 YC 系初创公司多处于种子轮前后阶段，节奏快、职责广，适合希望深度参与产品打磨、愿意承担较高不确定性并接受早期风险的工程师。建议 applicants 在申请前了解公司产品方向与创始人背景，并在沟通中确认团队规模、融资状况与发展路径等关键信息。",
+    "chinese_title": "Statular（YC S23 期）招聘创始工程师",
+    "chinese_summary": "摘要：Statular 是一家入选 Y Combinator 2023 年冬季批次（S23）的创业公司，目前正通过 Y Combinator 官方的创业招聘平台 Work at a Startup 招募“创始软件工程师”（Founding Software Engineer）。该职位属于公司早期核心工程岗位，通常意味着首批加入的技术成员之一，需参与产品从 0 到 1 的搭建、技术选型与架构设计，工作内容涉及前后端等多个方向，成长空间与期权激励较为可观。文中未披露薪资、办公地点、具体技术栈与申请条件等细节，有意求职者可前往 Work at a Startup 平台查看完整职位说明并直接投递。此类 YC 系初创公司多处于种子轮前后阶段，节奏快、职责广，适合希望深度参与产品打磨、愿意承担较高不确定性并接受早期风险的工程师。建议 applicants 在申请前了解公司产品方向与创始人背景，并在沟通中确认团队规模、融资状况与发展路径等关键信息。"
+  },
+  {
+    "id": "50921498",
+    "title": "What's using all my System Data on iOS?",
+    "url": "https://sebastian.io/blog/tracking-ios-storage-system-data",
+    "summary": "作者 iPhone 14 Pro 一直停留在 iOS 18，“系统数据”反复从约 10GB 涨到约 50GB，大约每四个月复发一次，只能备份后抹掉设备再恢复。他找到排查方法：从苹果开发者网站下载并安装 “Disk Space Diagnostics (FSMetadata)” 日志描述文件（普通 Apple ID 即可，无需付费开发者账号），按说明断开电脑、开启飞行模式，在“设置>隐私与安全性>分析与改进”里点“快照文件系统元数据”，几分钟后生成日志；若 CrashReporter/MobileDevice 目录里找不到，可用 pymobiledevice3 的 crash pull 抓取 FilesystemMeta 文件。他用 awk/plutil 统计后发现 33.92GB 位于 /private/var/mobile/Library/Caches/com.apple.cache_delete/.../discardedCaches，其中 435 份 Google Photos（com.google.photos.mdd.downloads）已删除却未清理的缓存占 34GB，因被赋予 uchg/uappnd 标志导致内核拒绝删除。该缓存删除 bug 疑似 iOS 18.4 引入、iOS 26.1 修复、iOS 27 更彻底修复；有越狱用户发现此问题并写了清理脚本，但作者除重置手机外暂无删除办法。",
+    "chinese_title": "谁占满了我 iPhone 的“系统数据”？",
+    "chinese_summary": "作者 iPhone 14 Pro 一直停留在 iOS 18，“系统数据”反复从约 10GB 涨到约 50GB，大约每四个月复发一次，只能备份后抹掉设备再恢复。他找到排查方法：从苹果开发者网站下载并安装 “Disk Space Diagnostics (FSMetadata)” 日志描述文件（普通 Apple ID 即可，无需付费开发者账号），按说明断开电脑、开启飞行模式，在“设置>隐私与安全性>分析与改进”里点“快照文件系统元数据”，几分钟后生成日志；若 CrashReporter/MobileDevice 目录里找不到，可用 pymobiledevice3 的 crash pull 抓取 FilesystemMeta 文件。他用 awk/plutil 统计后发现 33.92GB 位于 /private/var/mobile/Library/Caches/com.apple.cache_delete/.../discardedCaches，其中 435 份 Google Photos（com.google.photos.mdd.downloads）已删除却未清理的缓存占 34GB，因被赋予 uchg/uappnd 标志导致内核拒绝删除。该缓存删除 bug 疑似 iOS 18.4 引入、iOS 26.1 修复、iOS 27 更彻底修复；有越狱用户发现此问题并写了清理脚本，但作者除重置手机外暂无删除办法。"
+  },
+  {
+    "id": "50926021",
+    "title": "OpenCode – Degraded Performance",
+    "url": "https://opencode.ai/status/",
+    "summary": "摘要：该页面为 OpenCode 服务状态页，标题显示“性能降级”，但当前概览称所有系统运行正常。监测组件包括控制台（控制台 API、仪表盘/工作空间/密钥、请求日志）与推理服务（推理 API、Go 与 Go Plus 内置模型、按量付费模型、免费推理），并显示各方案近五分钟的中位首字延迟与吞吐（如 1.5 秒 / 115 tok/s、1.4 秒 / 122 tok/s、1.8 秒 / 171 tok/s）。近 90 天历史以 12 月 16 日事故最集中：多次出现错误率升高、上游供应商问题及响应变慢，持续 3 分钟至 5 小时不等，另有 153 条更早记录。页面说明：每分钟检测一次，考察此前五分钟的请求结果（含中途断流与首字过慢），因余额或用量限制被拒的请求不计为失败；每个方案的状态依据其近一周最常用的六个模型判定；“降级”指明显比例失败或响应显著变慢，“中断”指大多数请求失败或无响应；单次检测失败仅显示为降级，恢复后事故仍会短时保持。上游供应商故障以对用户的影响呈现，不点名具体供应商。另提供无需鉴权的 GET /api/status 接口，以 JSON 返回当前状态、事故与一周三小时粒度历史。",
+    "chinese_title": "OpenCode – 性能降级",
+    "chinese_summary": "摘要：该页面为 OpenCode 服务状态页，标题显示“性能降级”，但当前概览称所有系统运行正常。监测组件包括控制台（控制台 API、仪表盘/工作空间/密钥、请求日志）与推理服务（推理 API、Go 与 Go Plus 内置模型、按量付费模型、免费推理），并显示各方案近五分钟的中位首字延迟与吞吐（如 1.5 秒 / 115 tok/s、1.4 秒 / 122 tok/s、1.8 秒 / 171 tok/s）。近 90 天历史以 12 月 16 日事故最集中：多次出现错误率升高、上游供应商问题及响应变慢，持续 3 分钟至 5 小时不等，另有 153 条更早记录。页面说明：每分钟检测一次，考察此前五分钟的请求结果（含中途断流与首字过慢），因余额或用量限制被拒的请求不计为失败；每个方案的状态依据其近一周最常用的六个模型判定；“降级”指明显比例失败或响应显著变慢，“中断”指大多数请求失败或无响应；单次检测失败仅显示为降级，恢复后事故仍会短时保持。上游供应商故障以对用户的影响呈现，不点名具体供应商。另提供无需鉴权的 GET /api/status 接口，以 JSON 返回当前状态、事故与一周三小时粒度历史。"
+  },
+  {
+    "id": "50919789",
+    "title": "Decoupling the Unix Dynamic Linker from the C Library",
+    "url": "https://arxiv.org/abs/2612.23815",
+    "summary": "摘要：动态链接器（加载器）负责在程序运行前构建进程内存映像，其工作包括将共享库映射进内存、解析符号并完成重定位。在类 Unix 系统上，加载器与 C 库紧密耦合：若程序想使用自研加载器，就必须同时替换掉系统自带的 libc，维护代价高昂，这严重抑制了加载器相关的创新。本文表明二者可以分离。作者定义了一个小型公开接口：加载器负责加载、链接与线程局部存储（TLS），libc 负责其余全部功能。他们围绕该接口重构了 glibc、musl 和 FreeBSD 的 libc，保持 ABI 不变，并用各自的测试套件验证。为证明分离的价值，作者从零编写了一个可与上述三种 C 库协同工作的加载器，并为其加入三项新特性（如在加载时进行全程序分析以增强控制流保护），这些特性只需小幅修改加载器而无需改动 libc。借此，过去必须改动 libc 才能实现的加载器新构想，如今任何人都可在自己的程序中独立探索。",
+    "chinese_title": "将 Unix 动态链接器与 C 库解耦",
+    "chinese_summary": "摘要：动态链接器（加载器）负责在程序运行前构建进程内存映像，其工作包括将共享库映射进内存、解析符号并完成重定位。在类 Unix 系统上，加载器与 C 库紧密耦合：若程序想使用自研加载器，就必须同时替换掉系统自带的 libc，维护代价高昂，这严重抑制了加载器相关的创新。本文表明二者可以分离。作者定义了一个小型公开接口：加载器负责加载、链接与线程局部存储（TLS），libc 负责其余全部功能。他们围绕该接口重构了 glibc、musl 和 FreeBSD 的 libc，保持 ABI 不变，并用各自的测试套件验证。为证明分离的价值，作者从零编写了一个可与上述三种 C 库协同工作的加载器，并为其加入三项新特性（如在加载时进行全程序分析以增强控制流保护），这些特性只需小幅修改加载器而无需改动 libc。借此，过去必须改动 libc 才能实现的加载器新构想，如今任何人都可在自己的程序中独立探索。"
+  },
+  {
+    "id": "50918356",
+    "title": "Ubiquiti Introduces UniFi Remote and Hardware KVM",
+    "url": "https://blog.ui.com/article/introducing-unifi-remote",
+    "summary": "摘要：Ubiquiti 发布全新远程访问解决方案 UniFi Remote，并同步推出配套的硬件 KVM 设备。该平台将屏幕共享、远程桌面以及新的硬件 KVM 功能整合为一个统一、流畅的整体方案，且无需额外授权费用。UniFi Remote 内置于 UniFi Site Manager 之中，用户可通过该平台直接从远程对设备进行屏幕查看与操作控制。此举使 UniFi 的管理能力从以往对客户终端设备的状态监测与可观测性，延伸到对设备本身的直接管理与运维，进一步简化了网络管理员在异地场景下的部署、排障与维护工作流程。",
+    "chinese_title": "Ubiquiti 推出 UniFi Remote 与硬件 KVM",
+    "chinese_summary": "摘要：Ubiquiti 发布全新远程访问解决方案 UniFi Remote，并同步推出配套的硬件 KVM 设备。该平台将屏幕共享、远程桌面以及新的硬件 KVM 功能整合为一个统一、流畅的整体方案，且无需额外授权费用。UniFi Remote 内置于 UniFi Site Manager 之中，用户可通过该平台直接从远程对设备进行屏幕查看与操作控制。此举使 UniFi 的管理能力从以往对客户终端设备的状态监测与可观测性，延伸到对设备本身的直接管理与运维，进一步简化了网络管理员在异地场景下的部署、排障与维护工作流程。"
+  },
+  {
+    "id": "50921426",
+    "title": "Google to pay $1B, let schools opt out of AI mode in FTC settlement",
+    "url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
     "summary": "无法访问该文章链接",
-    "chinese_title": "据信为全球最年长的野生鸟类“ Wisdom（智慧）”现身夏威夷岛屿",
+    "chinese_title": "谷歌向FTC支付10亿美元和解，并允许学校关闭AI模式",
     "chinese_summary": "无法访问该文章链接"
   },
   {
-    "id": "50907564",
-    "title": "Windows testing 2 new sub system NtBasic and TrustedApp",
-    "url": "https://blog.himanshuanand.com/2026/12/windows-basic-process-trustedapp/",
-    "summary": "摘要：微软在 Windows 11 预览版（29716.1001，Experimental 频道）的 System32\\BasicProcess 中被发现 ben.dll 与 bpdll.dll，对应新子系统 Basic Process 与 TrustedApp。作者称其为“29 个系统调用”的沙箱：Basic 线程使用内核中独立的 KiBasicServiceTable，仅含 0–28 号 NtBp 系列服务，涵盖等待、信号、内存及文件的读、写、刷新、关闭等，但没有按路径打开文件、注册表、启动进程或绘图窗口的调用。作者指出，29 只表示“可请求的种类”，不限制调用次数。由于无法自行打开文件，文件需由受信任的中间人（broker）打开后以句柄传递，DLL 也由父进程以映像节形式预先准备好；继承句柄时若启用 blanket inheritance 会返回错误 87。作者强调，进程能否使用该系统表由内核决定，而实际安全性还取决于 broker 授予的访问权限。作者与 HeeChan Kim、pwn2nice 等人的发现相关，Chromium 提案已描述此类沙箱（其 .def 文件列出 165 个 API，与 29 个系统调用并非同一概念）。在 Hyper-V 虚拟机测试中，作者未发现逃逸，并验证了 AppContainer、低完整性级别、CFG 与动态代码策略仍然生效。Win32k 与 VBS/TrustedApp 的关联尚不明确，Basic Process 也未列入微软官方安全边界清单。",
-    "chinese_title": "Windows 正在测试两个新子系统：NtBasic（基础进程）与 TrustedApp",
-    "chinese_summary": "摘要：微软在 Windows 11 预览版（29716.1001，Experimental 频道）的 System32\\BasicProcess 中被发现 ben.dll 与 bpdll.dll，对应新子系统 Basic Process 与 TrustedApp。作者称其为“29 个系统调用”的沙箱：Basic 线程使用内核中独立的 KiBasicServiceTable，仅含 0–28 号 NtBp 系列服务，涵盖等待、信号、内存及文件的读、写、刷新、关闭等，但没有按路径打开文件、注册表、启动进程或绘图窗口的调用。作者指出，29 只表示“可请求的种类”，不限制调用次数。由于无法自行打开文件，文件需由受信任的中间人（broker）打开后以句柄传递，DLL 也由父进程以映像节形式预先准备好；继承句柄时若启用 blanket inheritance 会返回错误 87。作者强调，进程能否使用该系统表由内核决定，而实际安全性还取决于 broker 授予的访问权限。作者与 HeeChan Kim、pwn2nice 等人的发现相关，Chromium 提案已描述此类沙箱（其 .def 文件列出 165 个 API，与 29 个系统调用并非同一概念）。在 Hyper-V 虚拟机测试中，作者未发现逃逸，并验证了 AppContainer、低完整性级别、CFG 与动态代码策略仍然生效。Win32k 与 VBS/TrustedApp 的关联尚不明确，Basic Process 也未列入微软官方安全边界清单。"
+    "id": "50922922",
+    "title": "LoomNano: Three tiny transformers you can train from scratch",
+    "url": "https://github.com/kaicianflone/LoomNano",
+    "summary": "LoomNano 是三个基于 Llama 架构、从零开始训练的超小型开源 Transformer（Apache 2.0），均可在 CPU 上运行。100K 模型仅 98,112 参数，负责八位数字的排序、反转、复制及四位数加减，可在浏览器离线演示，114,597 条测试提示全部答对。1M（110 万参数）与 10M 模型用柯南·道尔的福尔摩斯故事做字符级文本预测，1M 在单张 RTX 3060 Ti 上约 44 秒完成训练。基准以“比特/字符”衡量：福尔摩斯测试中 1M 为 1.9837、10M 为 1.6283，而 GPT-2（124M）为 1.5155、SmolLM2-135M 为 1.4485；WikiText-2 上差距更大（10M 3.3096 对 GPT-2 1.7691）。项目强调“玻璃箱”式透明：数据划分可复查（前十篇训练、第十一篇选检查点、《铜山毛榉》用于测试），并公布 Gutenberg 版本与校验和。适用于推理引擎调试、量化研究、硬件验证与教学；数字模型训练脚本会自动生成题目，无需下载数据集。",
+    "chinese_title": "LoomNano：三个可从零开始训练的超小型 Transformer",
+    "chinese_summary": "LoomNano 是三个基于 Llama 架构、从零开始训练的超小型开源 Transformer（Apache 2.0），均可在 CPU 上运行。100K 模型仅 98,112 参数，负责八位数字的排序、反转、复制及四位数加减，可在浏览器离线演示，114,597 条测试提示全部答对。1M（110 万参数）与 10M 模型用柯南·道尔的福尔摩斯故事做字符级文本预测，1M 在单张 RTX 3060 Ti 上约 44 秒完成训练。基准以“比特/字符”衡量：福尔摩斯测试中 1M 为 1.9837、10M 为 1.6283，而 GPT-2（124M）为 1.5155、SmolLM2-135M 为 1.4485；WikiText-2 上差距更大（10M 3.3096 对 GPT-2 1.7691）。项目强调“玻璃箱”式透明：数据划分可复查（前十篇训练、第十一篇选检查点、《铜山毛榉》用于测试），并公布 Gutenberg 版本与校验和。适用于推理引擎调试、量化研究、硬件验证与教学；数字模型训练脚本会自动生成题目，无需下载数据集。"
   },
   {
-    "id": "50905922",
-    "title": "Browser in the Agent API",
-    "url": "https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api",
+    "id": "50917360",
+    "title": "Volumetric clouds in WebGL 2, rendered in real time in the browser",
+    "url": "https://cloud-lab-lovis.vercel.app",
+    "summary": "摘要：该文主题为在浏览器中使用 WebGL 2 对体积云（volumetric clouds）进行实时渲染，即不依赖预烘焙贴图或离线渲染，而是通过着色器在 GPU 上实时生成并绘制具有厚度与光影层次的三维云层。所给正文内容极少，仅残留“Stop recording（停止录制）”这类录制控制文字，推测原文是配合屏幕演示录制的技术展示页面，具体实现步骤与代码未在正文中给出。就标题所示范围而言，此类方案的核心要点通常包括：基于 WebGL 2 的着色器能力、沿视线进行光线步进（ray marching）、用三维噪声或噪声纹理描述云密度，以及结合光照、散射与时间累积等技巧，在实时帧率下呈现云体的体积感与动态变化。若需完整的技术细节与可运行示例，需补充原文的正文、代码或演示链接。",
+    "chinese_title": "WebGL 2 实时渲染浏览器体积云",
+    "chinese_summary": "摘要：该文主题为在浏览器中使用 WebGL 2 对体积云（volumetric clouds）进行实时渲染，即不依赖预烘焙贴图或离线渲染，而是通过着色器在 GPU 上实时生成并绘制具有厚度与光影层次的三维云层。所给正文内容极少，仅残留“Stop recording（停止录制）”这类录制控制文字，推测原文是配合屏幕演示录制的技术展示页面，具体实现步骤与代码未在正文中给出。就标题所示范围而言，此类方案的核心要点通常包括：基于 WebGL 2 的着色器能力、沿视线进行光线步进（ray marching）、用三维噪声或噪声纹理描述云密度，以及结合光照、散射与时间累积等技巧，在实时帧率下呈现云体的体积感与动态变化。若需完整的技术细节与可运行示例，需补充原文的正文、代码或演示链接。"
+  },
+  {
+    "id": "50869337",
+    "title": "How Redis Stays Fast with a Single-Threaded Event Loop",
+    "url": "https://sushantdhiman.dev/blog/redis-decode-2/",
+    "summary": "本文是“Redis 源码解析”系列第二篇，聚焦 Redis 事件循环机制。作者先提出问题：单线程服务器逐个处理请求会让后来的用户长时间等待；改用多线程虽能并发，但每个请求都新建 OS 线程会消耗大量内存（C/C++ 约 8MB/线程，5000 线程即 40GB；Java 1MB，C# 1.5MB），这就是著名的 C10K 问题。由于请求处理中线程大多在空等磁盘 I/O，因此可让单线程遇到未就绪的连接时先将其放入等待队列，继续接受其他客户端，待 I/O 完成再回调响应。在 Linux 中一切皆文件，事件循环即以文件描述符为核心运作。接着结合 2009 年版 ae.c 源码讲解：三类函数指针（文件事件、时间事件、清理回调）、aeFileEvent 与 aeTimeEvent 结构、aeEventLoop 主结构，以及 AE_READABLE、AE_WRITABLE 等标志；并逐一分析 aeCreateEventLoop、aeCreateFileEvent（如网络子系统 createClient 注册 readQueryFromClient）、aeDeleteFileEvent、时间工具函数、aeSearchNearestTimer，最后开始讲解基于 select 的 aeProcessEvents。",
+    "chinese_title": "Redis 如何用单线程事件循环保持高速",
+    "chinese_summary": "本文是“Redis 源码解析”系列第二篇，聚焦 Redis 事件循环机制。作者先提出问题：单线程服务器逐个处理请求会让后来的用户长时间等待；改用多线程虽能并发，但每个请求都新建 OS 线程会消耗大量内存（C/C++ 约 8MB/线程，5000 线程即 40GB；Java 1MB，C# 1.5MB），这就是著名的 C10K 问题。由于请求处理中线程大多在空等磁盘 I/O，因此可让单线程遇到未就绪的连接时先将其放入等待队列，继续接受其他客户端，待 I/O 完成再回调响应。在 Linux 中一切皆文件，事件循环即以文件描述符为核心运作。接着结合 2009 年版 ae.c 源码讲解：三类函数指针（文件事件、时间事件、清理回调）、aeFileEvent 与 aeTimeEvent 结构、aeEventLoop 主结构，以及 AE_READABLE、AE_WRITABLE 等标志；并逐一分析 aeCreateEventLoop、aeCreateFileEvent（如网络子系统 createClient 注册 readQueryFromClient）、aeDeleteFileEvent、时间工具函数、aeSearchNearestTimer，最后开始讲解基于 select 的 aeProcessEvents。"
+  },
+  {
+    "id": "50924255",
+    "title": "Show HN: A relief map you can pour water on",
+    "url": "https://tactile.earth/cloudburst/",
+    "summary": "摘要：该帖为 Show HN 展示项目，作者介绍了一款可交互的立体地形图（relief map）网页工具。与普通的静态等高线或平面地图不同，用户可在其上模拟“倒水”操作，让水依照地形高低起伏自然流动、汇聚，从而直观展示山脊、山谷、流域分水岭与河流走向等地貌与水文关系，适合地理学习、地形演示与水流模拟等场景。需要注意的是，本帖正文除标题外几乎没有其他内容（仅有一个字母“N”），因此关于该工具采用的具体技术栈（如 WebGL/着色器实现）、地形数据来源、开源地址以及作者的开发背景等关键信息均未提供，无法进一步展开。若需了解实现细节与访问方式，需查看原帖链接或作者补充说明。",
+    "chinese_title": "Show HN：一款可以在上面“倒水”的地形图",
+    "chinese_summary": "摘要：该帖为 Show HN 展示项目，作者介绍了一款可交互的立体地形图（relief map）网页工具。与普通的静态等高线或平面地图不同，用户可在其上模拟“倒水”操作，让水依照地形高低起伏自然流动、汇聚，从而直观展示山脊、山谷、流域分水岭与河流走向等地貌与水文关系，适合地理学习、地形演示与水流模拟等场景。需要注意的是，本帖正文除标题外几乎没有其他内容（仅有一个字母“N”），因此关于该工具采用的具体技术栈（如 WebGL/着色器实现）、地形数据来源、开源地址以及作者的开发背景等关键信息均未提供，无法进一步展开。若需了解实现细节与访问方式，需查看原帖链接或作者补充说明。"
+  },
+  {
+    "id": "50921576",
+    "title": "Some final thoughts for the students in my grad programming languages class",
+    "url": "https://decomposition.al/blog/2026/12/15/some-final-thoughts-for-the-students-in-my-grad-pl-class/",
+    "summary": "摘要：作者这是首次在加州大学圣克鲁兹分校开设研究生编程语言课（CSE210A），结课后向学生致谢，并特别感谢助教 Jonathan Castello 承担了作业设计、评分系统与大部分评卷工作。他希望学生养成“编程语言思维”：把解释器、类型检查器、编译器等“对程序进行程序的程序”视为典范，进而把日常计算问题看作语言设计问题。他赞同 Mike Hicks 对编程语言研究的界定，并补充一条更根本的信念：软件行为是可以被严格理解的——我们可像自然科学家那样观察真实的软件制品并建立小模型（如 TAPL 中的小语言）；Shriram Krishnamurthi 指出这些制品是人造的，故洞见可反哺设计。课程涵盖状态、多态、名字等难点，但未及并发。针对“LLM 已能生成软件，何须学 PL”，作者认为抽象与规约（类型系统、程序推断，引 Conor McBride）愈发重要；更重要的是，理解软件行为是对技术寡头的抵抗。他引用 Chris Martens：只要会写会想就能计算，无人能夺走；教育与人际关系最珍贵，并请大家直呼其名 Lindsey。",
+    "chinese_title": "给我研究生编程语言课学生的几点临别感想",
+    "chinese_summary": "摘要：作者这是首次在加州大学圣克鲁兹分校开设研究生编程语言课（CSE210A），结课后向学生致谢，并特别感谢助教 Jonathan Castello 承担了作业设计、评分系统与大部分评卷工作。他希望学生养成“编程语言思维”：把解释器、类型检查器、编译器等“对程序进行程序的程序”视为典范，进而把日常计算问题看作语言设计问题。他赞同 Mike Hicks 对编程语言研究的界定，并补充一条更根本的信念：软件行为是可以被严格理解的——我们可像自然科学家那样观察真实的软件制品并建立小模型（如 TAPL 中的小语言）；Shriram Krishnamurthi 指出这些制品是人造的，故洞见可反哺设计。课程涵盖状态、多态、名字等难点，但未及并发。针对“LLM 已能生成软件，何须学 PL”，作者认为抽象与规约（类型系统、程序推断，引 Conor McBride）愈发重要；更重要的是，理解软件行为是对技术寡头的抵抗。他引用 Chris Martens：只要会写会想就能计算，无人能夺走；教育与人际关系最珍贵，并请大家直呼其名 Lindsey。"
+  },
+  {
+    "id": "50875801",
+    "title": "Zap Maintaining stable context size through forgetting",
+    "url": "https://timkellogg.me/blog/2026/12/10/zap",
+    "summary": "摘要：作者改造 inkling-2-mini（26B，量化后跑在 oMLX 上），给模型加了 zap 工具：直接从 KV 缓存删 token 并禁止重算，因此不像 CLM 那样把上下文当可编辑文件、频繁失效前缀缓存而变慢变贵。但被删内容并未真正消失：推理块曾 attend 过它，信息已在潜空间纠缠残留，类似“PTSD”。于是策略是读大文件→推理提炼要点→zap 掉原文→只带精华继续。作者训练了一个 LoRA，教模型如何把 zap 与文件读取、推理块交织使用，并设“记忆力度”档位（低 8k／中 32k／高 128k token），超标不即时惩罚，让知识随时间缓慢压缩。在 168 张工单的模拟项目中，低档 6 次失误有 5 次发生在重启发布时。oMLX 被改为可直接丢 token、把 KV 缓存存盘数月、按 ID 找会话；LoRA 可反复重训而不丢对话。作者认为长期运行中大压缩是灾难，此法使记忆型 harness 趋于多余；代码在 GitHub，LoRA 在 HuggingFace，鲁棒性仍待改进。",
+    "chinese_title": "ZAP：通过“遗忘”维持稳定的上下文大小",
+    "chinese_summary": "摘要：作者改造 inkling-2-mini（26B，量化后跑在 oMLX 上），给模型加了 zap 工具：直接从 KV 缓存删 token 并禁止重算，因此不像 CLM 那样把上下文当可编辑文件、频繁失效前缀缓存而变慢变贵。但被删内容并未真正消失：推理块曾 attend 过它，信息已在潜空间纠缠残留，类似“PTSD”。于是策略是读大文件→推理提炼要点→zap 掉原文→只带精华继续。作者训练了一个 LoRA，教模型如何把 zap 与文件读取、推理块交织使用，并设“记忆力度”档位（低 8k／中 32k／高 128k token），超标不即时惩罚，让知识随时间缓慢压缩。在 168 张工单的模拟项目中，低档 6 次失误有 5 次发生在重启发布时。oMLX 被改为可直接丢 token、把 KV 缓存存盘数月、按 ID 找会话；LoRA 可反复重训而不丢对话。作者认为长期运行中大压缩是灾难，此法使记忆型 harness 趋于多余；代码在 GitHub，LoRA 在 HuggingFace，鲁棒性仍待改进。"
+  },
+  {
+    "id": "50924605",
+    "title": "Missouri governor declares state of emergency over escalating cyber threats",
+    "url": "https://governor.mo.gov/press-releases/archive/governor-kehoe-signs-executive-order-declaring-state-emergency-further",
+    "summary": "摘要：2026年12月15日，密苏里州州长迈克·凯霍就近期人工智能驱动、波及全国公私部门网络的网络安全事件，签署第26-23号行政令，宣布该州进入紧急状态，并指示州网络安全办公室评估一切必要措施与资源，以保卫该州关键网络基础设施。凯霍表示，该州网络安全办公室是全国典范、战绩良好，但面对日益复杂、持续的威胁不能被动应对，必须主动识别、遏制、调查、防御和修复威胁。目前州政府系统尚未发生数据泄露，但该行政令授权网络安全办公室保护州信息系统、合并网络及州数据中心，并要求各州机构全力协助、及时上报可疑事件。密苏里关键基础设施（政府、金融、教育、能源、电信、交通、公用事业、医疗及应急响应等）高度依赖互联系统的安全稳定。行政与管理局局长库尔特·谢弗称技术环境已被彻底改变，须立即行动以防中断和灾难性故障。此前该州就业安全局失业保险系统UInteract侦测到可疑活动与未授权访问尝试，首页部分功能与链接已被停用，劳工与产业关系部正与网络安全办公室昼夜协作加固安全。该行政令即刻生效，至2027年3月31日到期。",
+    "chinese_title": "密苏里州州长宣布进入紧急状态，应对不断升级的网络威胁",
+    "chinese_summary": "摘要：2026年12月15日，密苏里州州长迈克·凯霍就近期人工智能驱动、波及全国公私部门网络的网络安全事件，签署第26-23号行政令，宣布该州进入紧急状态，并指示州网络安全办公室评估一切必要措施与资源，以保卫该州关键网络基础设施。凯霍表示，该州网络安全办公室是全国典范、战绩良好，但面对日益复杂、持续的威胁不能被动应对，必须主动识别、遏制、调查、防御和修复威胁。目前州政府系统尚未发生数据泄露，但该行政令授权网络安全办公室保护州信息系统、合并网络及州数据中心，并要求各州机构全力协助、及时上报可疑事件。密苏里关键基础设施（政府、金融、教育、能源、电信、交通、公用事业、医疗及应急响应等）高度依赖互联系统的安全稳定。行政与管理局局长库尔特·谢弗称技术环境已被彻底改变，须立即行动以防中断和灾难性故障。此前该州就业安全局失业保险系统UInteract侦测到可疑活动与未授权访问尝试，首页部分功能与链接已被停用，劳工与产业关系部正与网络安全办公室昼夜协作加固安全。该行政令即刻生效，至2027年3月31日到期。"
+  },
+  {
+    "id": "50890854",
+    "title": "The visual culture of eating spaghetti",
+    "url": "https://www.europeana.eu/en/stories/the-visual-culture-of-eating-spaghetti",
     "summary": "无法访问该文章链接",
-    "chinese_title": "Agent API 中的浏览器",
+    "chinese_title": "吃意大利面的视觉文化",
     "chinese_summary": "无法访问该文章链接"
-  },
-  {
-    "id": "50906326",
-    "title": "HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering",
-    "url": "https://arxiv.org/abs/2612.19018",
-    "summary": "摘要：大语言模型能力强大，但存在结构性缺陷：无法持续学习、缺乏持久记忆，推理过程有限且难以审计。系统性能不仅取决于模型权重，还取决于\"夹具（harness）\"——即决定信息如何存储、检索与呈现给模型的机制集合。上下文工程旨在推理时优化这些输入，但夹具设计仍高度依赖人工决策。本文提出 HarnessKG，通过演化外部记忆（以知识超图形式组织）来提升大模型性能。系统采用演化循环：对记忆候选进行修改，由模型自身在验证数据上评估，仅在有实证表明改动确能提升性能时才予以采纳，从而使记忆的结构与内容本身成为搜索与优化的对象。在医学、化学与法律类基准测试中，HarnessKG 的准确率均优于无记忆的冻结模型提示，在所评估的检索方法中取得各基准上的最高准确率，并在统一协议下成为平均准确率最高的夹具优化方法。所选出的知识超图无需修改即可迁移，提升第二个冻结模型的平均准确率。结果表明，通过经验获得的领域知识可被检查并在不同模型间复用。本文为 AAAI-27 录用论文的扩展版。",
-    "chinese_title": "HarnessKG：面向大语言模型上下文工程的演化超图记忆",
-    "chinese_summary": "摘要：大语言模型能力强大，但存在结构性缺陷：无法持续学习、缺乏持久记忆，推理过程有限且难以审计。系统性能不仅取决于模型权重，还取决于\"夹具（harness）\"——即决定信息如何存储、检索与呈现给模型的机制集合。上下文工程旨在推理时优化这些输入，但夹具设计仍高度依赖人工决策。本文提出 HarnessKG，通过演化外部记忆（以知识超图形式组织）来提升大模型性能。系统采用演化循环：对记忆候选进行修改，由模型自身在验证数据上评估，仅在有实证表明改动确能提升性能时才予以采纳，从而使记忆的结构与内容本身成为搜索与优化的对象。在医学、化学与法律类基准测试中，HarnessKG 的准确率均优于无记忆的冻结模型提示，在所评估的检索方法中取得各基准上的最高准确率，并在统一协议下成为平均准确率最高的夹具优化方法。所选出的知识超图无需修改即可迁移，提升第二个冻结模型的平均准确率。结果表明，通过经验获得的领域知识可被检查并在不同模型间复用。本文为 AAAI-27 录用论文的扩展版。"
-  },
-  {
-    "id": "50910147",
-    "title": "Show HN: Ocelot – Compiled programming language for modelling programs with FSP",
-    "url": "https://github.com/ocelotlang/ocelot",
-    "summary": "Ocelot 是一门静态类型、编译型且注重编写体验的编程语言，试图同时解决三类问题：多数语言缺乏编译期的数据竞争与并发安全检测、核心原语缺少便利的线程与并发 API，以及 Nelua、Crystal 等无括号、类 Python 风格的系统级语言缺少函数式人体工学。它内置高度优化的 Immix 垃圾回收器，无需手动管理内存；编译器完全用 Ocelot 自身编写，C 代码由自定义中间表示（OIR）生成。并发方面提供有界类型化通道：send 在队列满时阻塞形成背压，通道关闭后 recv 返回空值，spawn 返回 future，join 等待完成，并支持 par for 并行循环。其特色是 FSP（有限状态进程）建模：用 group 在多个进程状态机间隐式连接通道，并在编译期进行模型检查，检测死锁、向已停止接收者发送消息，以及 :fsp.terminates()、:fsp.reachable() 等性质是否被破坏。项目提供形式化规范、标准库文档与指南；可通过源码安装（install_canary.sh）以覆盖非 GitHub Actions 支持的 POSIX 平台，Windows 可用发布版二进制或由 ocelot_win.c 引导编译。采用 GPL-3.0-only 许可，作者为 Navid Momtahen。",
-    "chinese_title": "Show HN：Ocelot——支持 FSP 建模的编译型编程语言",
-    "chinese_summary": "Ocelot 是一门静态类型、编译型且注重编写体验的编程语言，试图同时解决三类问题：多数语言缺乏编译期的数据竞争与并发安全检测、核心原语缺少便利的线程与并发 API，以及 Nelua、Crystal 等无括号、类 Python 风格的系统级语言缺少函数式人体工学。它内置高度优化的 Immix 垃圾回收器，无需手动管理内存；编译器完全用 Ocelot 自身编写，C 代码由自定义中间表示（OIR）生成。并发方面提供有界类型化通道：send 在队列满时阻塞形成背压，通道关闭后 recv 返回空值，spawn 返回 future，join 等待完成，并支持 par for 并行循环。其特色是 FSP（有限状态进程）建模：用 group 在多个进程状态机间隐式连接通道，并在编译期进行模型检查，检测死锁、向已停止接收者发送消息，以及 :fsp.terminates()、:fsp.reachable() 等性质是否被破坏。项目提供形式化规范、标准库文档与指南；可通过源码安装（install_canary.sh）以覆盖非 GitHub Actions 支持的 POSIX 平台，Windows 可用发布版二进制或由 ocelot_win.c 引导编译。采用 GPL-3.0-only 许可，作者为 Navid Momtahen。"
-  },
-  {
-    "id": "50907117",
-    "title": "Kyber – An OSS in-database reactivity engine for live queries in Postgres",
-    "url": "https://kybersql.com/whitepaper",
-    "summary": "Kyber 是装入未修改 Postgres（14+）的 C 扩展，可把任意确定性 SELECT（含 join、聚合、CTE、窗口函数）变为实时查询，无需外部同步或 IVM 服务。每个数据库一个后台 worker：借 ExecutorStart 钩子在执行期记录扫描区间、返回行键与依赖对象；提交时进程内解码 WAL，用等值哈希表、优先级搜索树和行键字典筛出受影响查询，仅重跑相关者，再经动态共享内存以 added/changed/removed 推送增量，全程不写 WAL，并遵循订阅者角色与 RLS。语义是状态型而非提交日志：多次提交可合并为一次跃迁，快照为 REPEATABLE READ，支持 read-your-writes 等待与异常后全量重同步。单行更新走 delta 路径（注入主键过滤、复用原生执行器），worker CPU 省约 10.7 倍，不满足条件则回退全量重跑。适合服务端订阅扇出，不适合浏览器离线存储或无限 CDC。",
-    "chinese_title": "Kyber：Postgres 实时查询（live query）的开源库内响应式引擎",
-    "chinese_summary": "Kyber 是装入未修改 Postgres（14+）的 C 扩展，可把任意确定性 SELECT（含 join、聚合、CTE、窗口函数）变为实时查询，无需外部同步或 IVM 服务。每个数据库一个后台 worker：借 ExecutorStart 钩子在执行期记录扫描区间、返回行键与依赖对象；提交时进程内解码 WAL，用等值哈希表、优先级搜索树和行键字典筛出受影响查询，仅重跑相关者，再经动态共享内存以 added/changed/removed 推送增量，全程不写 WAL，并遵循订阅者角色与 RLS。语义是状态型而非提交日志：多次提交可合并为一次跃迁，快照为 REPEATABLE READ，支持 read-your-writes 等待与异常后全量重同步。单行更新走 delta 路径（注入主键过滤、复用原生执行器），worker CPU 省约 10.7 倍，不满足条件则回退全量重跑。适合服务端订阅扇出，不适合浏览器离线存储或无限 CDC。"
-  },
-  {
-    "id": "50910889",
-    "title": "Computing an inverse modulo a power of two",
-    "url": "https://www.jeremykun.com/2026/12/15/computing-an-inverse-modulo-a-power-of-two/",
-    "summary": "摘要：本文讨论如何求奇数 a 在模 2^k 下的乘法逆元。给出的 Python 实现先做掩码取模，再取 x=1 作为初始值（1 位正确），随后反复执行 x ← x(2 − a·x) 并将位数 m 加倍，直到 m ≥ k。正确性可用循环不变量证明：若 x_i·a ≡ 1 (mod 2^(2^i))，写 1 − a·x_i = t_i·2^(2^i)，则 1 − a·x_{i+1} = (1 − a·x_i)² = t_i²·2^(2^(i+1))，精度每步翻倍。与扩展欧几里得算法不同，该方法完全不需要除法。其形式与求解 f(x)=1−ax 的牛顿迭代（f′=−a）一致，本质上源于 Hensel 提升引理：模素数 p 的单根可唯一提升到 p 的任意幂次。Hensel 也是 p-adic 数的创立者（高斯亦有未发表笔记）；他当年更类似用 Weierstrass 级数，后人才与牛顿法联系起来。该方法广泛用于符号计算（LLL、Gröbner 基）及模机器字长幂的快速运算（如 Montgomery 乘法）。推荐 James Propp 的相关文章。",
-    "chinese_title": "计算模二的幂的逆元",
-    "chinese_summary": "摘要：本文讨论如何求奇数 a 在模 2^k 下的乘法逆元。给出的 Python 实现先做掩码取模，再取 x=1 作为初始值（1 位正确），随后反复执行 x ← x(2 − a·x) 并将位数 m 加倍，直到 m ≥ k。正确性可用循环不变量证明：若 x_i·a ≡ 1 (mod 2^(2^i))，写 1 − a·x_i = t_i·2^(2^i)，则 1 − a·x_{i+1} = (1 − a·x_i)² = t_i²·2^(2^(i+1))，精度每步翻倍。与扩展欧几里得算法不同，该方法完全不需要除法。其形式与求解 f(x)=1−ax 的牛顿迭代（f′=−a）一致，本质上源于 Hensel 提升引理：模素数 p 的单根可唯一提升到 p 的任意幂次。Hensel 也是 p-adic 数的创立者（高斯亦有未发表笔记）；他当年更类似用 Weierstrass 级数，后人才与牛顿法联系起来。该方法广泛用于符号计算（LLL、Gröbner 基）及模机器字长幂的快速运算（如 Montgomery 乘法）。推荐 James Propp 的相关文章。"
-  },
-  {
-    "id": "50906026",
-    "title": "Show HN: AMDA – Run CUDA Binaries on AMD GPUs Without ROCm (10 MB, Pure Rust)",
-    "url": "https://github.com/cleett/amda",
-    "summary": "摘要：AMDA 是一个仅使用 Rust 标准库、体积约 10.04 MiB 的 GPU 运行时，直接通过 Linux /dev/kfd 提交 HSA AQL 队列并利用 xGMI/PCIe 点对点传输，替代臃肿的 HIP→CLR→ROCr（10–25 GB）技术栈。它提供 CUDA 12/13.5 驱动与运行时、cuBLAS/cuBLASLt、NCCL（libnccl.so.2）及 NVML 的替换 so，支持 CDNA（MI300X/MI325X/950）与 RDNA2/3/4 多代 GPU，无机型白名单。实测在未修改的 llama.cpp CUDA 二进制上超过原生 ROCm：Qwen2.5-0.5B 解码达 1007.3 tok/s（1.28×），7B 约 1.12–1.19×；MI325X BF16 GEMM 834.1 TFLOP/s、FP8 1488.5 TFLOP/s，与 hipBLASLt 基本持平；GQA FlashAttention-2 精度零错误。核心含 42 个 LZ4 压缩 AOT HSACO、纯 Rust Tier 0 原生 ISA JIT（比 LLVM 快百倍）、amda-nvcc 前端（Clang 直出 AMDGPU ELF）、NCCL xGMI4 集合通信与跨内核融合。代码按 crate 划分，Apache-2.0 开放核心模式，与 NVIDIA、AMD 无隶属关系。",
-    "chinese_title": "Show HN：AMDA——无需 ROCm 即可在 AMD GPU 上运行 CUDA 程序（10 MB，纯 Rust）",
-    "chinese_summary": "摘要：AMDA 是一个仅使用 Rust 标准库、体积约 10.04 MiB 的 GPU 运行时，直接通过 Linux /dev/kfd 提交 HSA AQL 队列并利用 xGMI/PCIe 点对点传输，替代臃肿的 HIP→CLR→ROCr（10–25 GB）技术栈。它提供 CUDA 12/13.5 驱动与运行时、cuBLAS/cuBLASLt、NCCL（libnccl.so.2）及 NVML 的替换 so，支持 CDNA（MI300X/MI325X/950）与 RDNA2/3/4 多代 GPU，无机型白名单。实测在未修改的 llama.cpp CUDA 二进制上超过原生 ROCm：Qwen2.5-0.5B 解码达 1007.3 tok/s（1.28×），7B 约 1.12–1.19×；MI325X BF16 GEMM 834.1 TFLOP/s、FP8 1488.5 TFLOP/s，与 hipBLASLt 基本持平；GQA FlashAttention-2 精度零错误。核心含 42 个 LZ4 压缩 AOT HSACO、纯 Rust Tier 0 原生 ISA JIT（比 LLVM 快百倍）、amda-nvcc 前端（Clang 直出 AMDGPU ELF）、NCCL xGMI4 集合通信与跨内核融合。代码按 crate 划分，Apache-2.0 开放核心模式，与 NVIDIA、AMD 无隶属关系。"
-  },
-  {
-    "id": "50867706",
-    "title": "Show HN: QR Torture Lab – 112 simulated QR code stress tests",
-    "url": "https://threedollarqrcode.com/qr-print-lab/",
-    "summary": "摘要：这是一个纯浏览器端运行的二维码压力测试工具：上传或粘贴二维码图片后，图片只在本地处理，不会上传服务器。用户可对同一张图同时比较两个解码引擎 jsQR 1.4.0 与 ZXing JS 0.21.3，结果分为\"两者都识别\"\"仅 jsQR\"\"仅 ZXing\"\"都失败\"四类，并可导出 CSV。工具提供 112 项测试：10 种损伤效果（透视变形、折痕阴影、白色斜向划痕、中心方块遮挡、反光眩光、低照度加可重复噪声、两次盒式模糊等）× 16 个强度档（6.25% 到 100% 等距），每项效果单独施加，滑块旁会显示各自的首次失败档位（J、Z、—），也可组合滑块实时查看。测量方法为把图像适配到 384×384 白底方块，两引擎读取相同灰度像素，以原解码文本或已知链接为基准，要求文本完全一致才算通过；若两者对上传原图判定不一致则中止，基线即失败的解码器会被标记。作者同时提醒：这只是模拟扫描，即便 112 项全部通过也不能保证实际可扫；建议印制时使用短链接、保留干净白边，并用多台手机试扫纸质样张。另提供免费静态二维码及后续 3 美元修改目标地址的服务。",
-    "chinese_title": "Show HN：二维码\" torture \"实验室——112 项二维码模拟压力测试",
-    "chinese_summary": "摘要：这是一个纯浏览器端运行的二维码压力测试工具：上传或粘贴二维码图片后，图片只在本地处理，不会上传服务器。用户可对同一张图同时比较两个解码引擎 jsQR 1.4.0 与 ZXing JS 0.21.3，结果分为\"两者都识别\"\"仅 jsQR\"\"仅 ZXing\"\"都失败\"四类，并可导出 CSV。工具提供 112 项测试：10 种损伤效果（透视变形、折痕阴影、白色斜向划痕、中心方块遮挡、反光眩光、低照度加可重复噪声、两次盒式模糊等）× 16 个强度档（6.25% 到 100% 等距），每项效果单独施加，滑块旁会显示各自的首次失败档位（J、Z、—），也可组合滑块实时查看。测量方法为把图像适配到 384×384 白底方块，两引擎读取相同灰度像素，以原解码文本或已知链接为基准，要求文本完全一致才算通过；若两者对上传原图判定不一致则中止，基线即失败的解码器会被标记。作者同时提醒：这只是模拟扫描，即便 112 项全部通过也不能保证实际可扫；建议印制时使用短链接、保留干净白边，并用多台手机试扫纸质样张。另提供免费静态二维码及后续 3 美元修改目标地址的服务。"
   }
 ]
