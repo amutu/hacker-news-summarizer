@@ -1,242 +1,242 @@
 [
   {
-    "id": "50965110",
-    "title": "What code looks like when you're blind",
-    "url": "https://quin.fyi/posts/what-code-looks-like.html",
-    "summary": "失明程序员自述其编码方式与工具。听：Windows上用NVDA搭配Eloquence（约每分钟910词、音调偏低），Mac上用VoiceOver的Alex；标点朗读设为“部分”，但特意让它读出括号，因为大脑会自动补全其余标点；缩进则由与语音同步播放、随层级升降的音高来提示。想：他在脑中是用盲文“看”代码——字母与数字用英语盲文（EBAE/UEB），数字与运算符用Nemeth的“落下数字”（如⠬表示加号），圆括号、方括号、大括号则采用UEB中带方向指示的括号写法，三套盲文混用却无需有意识转换；他并未使用八点制计算机盲文，推测与幼年即学习盲文读写有关。做：Windows上用Notepad2和xplorer²，Mac上用过TextMate、现用CotEditor，不用自动补全、不在乎语法高亮；靠ripgrep搜出文件名与行号，再Ctrl+G跳转定位调用点。最后他借助NVDA朗读括号确认了文档释放的位置，仍照常发布了这段代码。",
-    "chinese_title": "盲人眼中的代码是什么样子",
-    "chinese_summary": "失明程序员自述其编码方式与工具。听：Windows上用NVDA搭配Eloquence（约每分钟910词、音调偏低），Mac上用VoiceOver的Alex；标点朗读设为“部分”，但特意让它读出括号，因为大脑会自动补全其余标点；缩进则由与语音同步播放、随层级升降的音高来提示。想：他在脑中是用盲文“看”代码——字母与数字用英语盲文（EBAE/UEB），数字与运算符用Nemeth的“落下数字”（如⠬表示加号），圆括号、方括号、大括号则采用UEB中带方向指示的括号写法，三套盲文混用却无需有意识转换；他并未使用八点制计算机盲文，推测与幼年即学习盲文读写有关。做：Windows上用Notepad2和xplorer²，Mac上用过TextMate、现用CotEditor，不用自动补全、不在乎语法高亮；靠ripgrep搜出文件名与行号，再Ctrl+G跳转定位调用点。最后他借助NVDA朗读括号确认了文档释放的位置，仍照常发布了这段代码。"
+    "id": "50980867",
+    "title": "I Got a Live Feed of Everyone's Gemini Chat Titles",
+    "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+    "summary": "摘要：安全研究员 Paul 在测试 gemini.google.com 的越权（IDOR）问题时，发现谷歌的推送服务 Punctual 存在缺陷。浏览器通过“watch”订阅变更事件，而事件路径中既包含用户自己的 ID，又允许前缀匹配。他删掉账号过滤条件后，订阅照样成功；甚至完全登出、不带任何 Cookie 或 OAuth 令牌，仍能持续收到其他人的聊天标题更新。访问校验其实存在（请求私有对象会返回 UNAUTHENTICATED），但这些按用户划分的通知被标记为 owner=is_public，用户 ID 只是路径匹配项而非权限边界。更严重的是，事件路径 parts[2] 直接包含 Gemini 自动生成的聊天标题，任务还在 in_progress 时即可读取；parts[0] 则是稳定的匿名用户标识，可跨聊天关联同一人。事件不含完整提问与回答，但标题本身已泄露隐私。谷歌 11 月 19 日标记修复，研究员重测后订阅仍被接受，但不再有事件推送。他提醒回归测试必须同时用聊天所有者的浏览器验证事件确实送达。该漏洞获赏金 31,337 美元。",
+    "chinese_title": "我拿到了所有人 Gemini 聊天标题的实时数据流",
+    "chinese_summary": "摘要：安全研究员 Paul 在测试 gemini.google.com 的越权（IDOR）问题时，发现谷歌的推送服务 Punctual 存在缺陷。浏览器通过“watch”订阅变更事件，而事件路径中既包含用户自己的 ID，又允许前缀匹配。他删掉账号过滤条件后，订阅照样成功；甚至完全登出、不带任何 Cookie 或 OAuth 令牌，仍能持续收到其他人的聊天标题更新。访问校验其实存在（请求私有对象会返回 UNAUTHENTICATED），但这些按用户划分的通知被标记为 owner=is_public，用户 ID 只是路径匹配项而非权限边界。更严重的是，事件路径 parts[2] 直接包含 Gemini 自动生成的聊天标题，任务还在 in_progress 时即可读取；parts[0] 则是稳定的匿名用户标识，可跨聊天关联同一人。事件不含完整提问与回答，但标题本身已泄露隐私。谷歌 11 月 19 日标记修复，研究员重测后订阅仍被接受，但不再有事件推送。他提醒回归测试必须同时用聊天所有者的浏览器验证事件确实送达。该漏洞获赏金 31,337 美元。"
   },
   {
-    "id": "50961166",
-    "title": "Woman experienced 'hibernation-like' state in winter for more than 30 years",
-    "url": "https://www.theguardian.com/science/2026/dec/18/woman-hibernation-syndrome-winter",
+    "id": "50979897",
+    "title": "3FS: High Performance Distributed Filesystem",
+    "url": "https://github.com/deepseek-ai/3fs",
+    "summary": "摘要：3FS是面向AI训练与推理的高性能分布式文件系统，基于现代SSD与RDMA网络提供共享存储；vnext分支新增纠删码与专用KVCache客户端，后者经chunk API直连存储服务。核心特性：分离式架构聚合数千块SSD与数百节点带宽；CRAQ链式复制保证强一致；元数据服务无状态、由FoundationDB支撑；提供FUSE、USRBIO及原生客户端，适用于数据预处理、训练随机读取、检查点与推理KVCache。性能：240节点集群平均读0.96 TiB/s（峰值4.67）、写0.25 TiB/s（峰值3.23），检查点时每20分钟突发约3 TiB/s；300节点KVCache实例存约100 PiB，平均读6.3 TiB/s、写530 GiB/s，读延迟中位14.7ms，命中率95%~97.6%。构建需Ubuntu 24.04 Docker环境（clang-18、CMake、Rust），MIT许可。",
+    "chinese_title": "3FS：高性能分布式文件系统",
+    "chinese_summary": "摘要：3FS是面向AI训练与推理的高性能分布式文件系统，基于现代SSD与RDMA网络提供共享存储；vnext分支新增纠删码与专用KVCache客户端，后者经chunk API直连存储服务。核心特性：分离式架构聚合数千块SSD与数百节点带宽；CRAQ链式复制保证强一致；元数据服务无状态、由FoundationDB支撑；提供FUSE、USRBIO及原生客户端，适用于数据预处理、训练随机读取、检查点与推理KVCache。性能：240节点集群平均读0.96 TiB/s（峰值4.67）、写0.25 TiB/s（峰值3.23），检查点时每20分钟突发约3 TiB/s；300节点KVCache实例存约100 PiB，平均读6.3 TiB/s、写530 GiB/s，读延迟中位14.7ms，命中率95%~97.6%。构建需Ubuntu 24.04 Docker环境（clang-18、CMake、Rust），MIT许可。"
+  },
+  {
+    "id": "50952276",
+    "title": "Mistral 5 Architecture Notes",
+    "url": "https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html",
+    "summary": "Mistral 发布 Mistral 5 Flash（422B-A24B）和 Nano（95B-A7B）。两者采用混合架构：少量层用 MQA 加类 DSA 稀疏注意力，长上下文下每头仅看少量位置；其余层用 Gated DeltaProduct 变体。MoE 改为 Shortcut Latent，路由输入提前以与注意力并行。AA 智能指数中 Flash 与 DeepSeek V4.1 Flash 接近，编码代理差距较大；Nano 在 DGX Spark 上约 22 token/s。",
+    "chinese_title": "Mistral 5 架构笔记",
+    "chinese_summary": "Mistral 发布 Mistral 5 Flash（422B-A24B）和 Nano（95B-A7B）。两者采用混合架构：少量层用 MQA 加类 DSA 稀疏注意力，长上下文下每头仅看少量位置；其余层用 Gated DeltaProduct 变体。MoE 改为 Shortcut Latent，路由输入提前以与注意力并行。AA 智能指数中 Flash 与 DeepSeek V4.1 Flash 接近，编码代理差距较大；Nano 在 DGX Spark 上约 22 token/s。"
+  },
+  {
+    "id": "50979750",
+    "title": "A 17 year old macOS bug",
+    "url": "https://blog.yossarian.net/2026/12/20/a-17-year-old-macos-bug",
+    "summary": "摘要：作者在 Astral（uv 项目）负责安全与 CI/CD。eMudhra 中间 CA 被入侵后，需同时修补 Apple 的“信任存储”与 /etc/ssl/cert.pem；后者被 curl、git 等命令行工具（经系统 libcurl/LibreSSL）使用，却只能随系统整体版本更新，长期滞后。他们编写 deMudhra Action，用 awk 剔除受影响的根证书，再用 install -C 写回。此后 git 报“无法设置证书验证位置”，排查发现 X509_STORE_load_locations 在文件确实存在且格式合法时仍然失败。真凶是 macOS 自 10.6（2009 年）引入的 HFS 压缩：被压缩文件带 UF_COMPRESSED 标志，压缩数据存于 com.apple.decmpfs 扩展属性或资源分支，数据分叉为空。而 install -C 即使内容完全相同也无条件调用 fchflags，用源文件标志覆盖目标，清除了该标志，使 cert.pem 看起来是空文件。结论：通过 chflags/fchflags 之类 API 复制文件标志，会让透明的压缩文件显示为空。",
+    "chinese_title": "一个存在了 17 年的 macOS 缺陷",
+    "chinese_summary": "摘要：作者在 Astral（uv 项目）负责安全与 CI/CD。eMudhra 中间 CA 被入侵后，需同时修补 Apple 的“信任存储”与 /etc/ssl/cert.pem；后者被 curl、git 等命令行工具（经系统 libcurl/LibreSSL）使用，却只能随系统整体版本更新，长期滞后。他们编写 deMudhra Action，用 awk 剔除受影响的根证书，再用 install -C 写回。此后 git 报“无法设置证书验证位置”，排查发现 X509_STORE_load_locations 在文件确实存在且格式合法时仍然失败。真凶是 macOS 自 10.6（2009 年）引入的 HFS 压缩：被压缩文件带 UF_COMPRESSED 标志，压缩数据存于 com.apple.decmpfs 扩展属性或资源分支，数据分叉为空。而 install -C 即使内容完全相同也无条件调用 fchflags，用源文件标志覆盖目标，清除了该标志，使 cert.pem 看起来是空文件。结论：通过 chflags/fchflags 之类 API 复制文件标志，会让透明的压缩文件显示为空。"
+  },
+  {
+    "id": "50935846",
+    "title": "The Load Choker: An Australian Invention That Makes Tie-Down Faster and Safer",
+    "url": "https://www.core77.com/posts/145995/The-Load-Choker-An-Australian-Invention-That-Makes-Tie-Down-Faster-and-Safer",
+    "summary": "摘要：文章先以两起事故说明未妥善固定的货物之危险：一辆白色轻卡突然刹车时，车顶架上未束紧的长重货物因惯性前冲，击穿前方灰色皮卡的后窗、穿过驾驶室并撞裂挡风玻璃，司机险些丧命。问题在于传统做法只是用棘轮绑带从货物上方勒紧，行驶中货物会移位、变形，脱离绑带的约束。澳大利亚发明的\"Load Choker\"解决了这一难题：它形似马蹄铁，使用时绑带从车厢一侧引向货物，穿过束紧器后从货物底部绕到另一侧，再次穿过束紧器后固定于车厢另一侧。收紧后货物被完整环绕，横截面被压到最小，一旦紧急刹车导致货物移位变形，形状只能向外扩张，反而使绑带越夹越紧。该品牌还推出牛角形的变体，供配合链条使用，可让链条从货物下方绕过将其锁住。卡车司机对货物束紧器评价极高，认为它操作简单，且比\"绕肚式\"（把绑带整圈绕过货物）捆绑速度快得多、更安全。",
+    "chinese_title": "货物束紧器（Load Choker）：让捆绑固定更快更安全的澳大利亚发明",
+    "chinese_summary": "摘要：文章先以两起事故说明未妥善固定的货物之危险：一辆白色轻卡突然刹车时，车顶架上未束紧的长重货物因惯性前冲，击穿前方灰色皮卡的后窗、穿过驾驶室并撞裂挡风玻璃，司机险些丧命。问题在于传统做法只是用棘轮绑带从货物上方勒紧，行驶中货物会移位、变形，脱离绑带的约束。澳大利亚发明的\"Load Choker\"解决了这一难题：它形似马蹄铁，使用时绑带从车厢一侧引向货物，穿过束紧器后从货物底部绕到另一侧，再次穿过束紧器后固定于车厢另一侧。收紧后货物被完整环绕，横截面被压到最小，一旦紧急刹车导致货物移位变形，形状只能向外扩张，反而使绑带越夹越紧。该品牌还推出牛角形的变体，供配合链条使用，可让链条从货物下方绕过将其锁住。卡车司机对货物束紧器评价极高，认为它操作简单，且比\"绕肚式\"（把绑带整圈绕过货物）捆绑速度快得多、更安全。"
+  },
+  {
+    "id": "50981562",
+    "title": "Iskierka – programming language for synthetic data generation",
+    "url": "https://github.com/wojfil/iskierka",
+    "summary": "摘要：Iskierka 是一种声明式编程语言，用于定义语法规则。它借助类似随机 Lindenmayer 系统的结构对，表达自然语言与编程语言之间的对应关系，例如输入“i want a hello world app”即可生成 print(\"hello, world\");。配套的 IskierkaGen 能以某个 Iskierka 代码库的规则为基准，为 AI 提供无限的伪随机合成数据来源，成对构造相关的自然语言文本与代码。其原理是上下文无关重写系统：定义产生式规则，运行时反复应用于变量直至只剩常量；与 L-系统的区别在于一次生成两个字符串、变量视为不可分割的字符串对、系统具有随机性（同一变量可对应多条规则），同一变量在一次规则中多次出现时仅在局部随机化一次并保持一致，实现采用深度优先算法求值。核心实现 src/iskierka.hpp 为仅头文件的 C++ 库，自动支持 Win32 与 POSIX，并附 Python 封装，故可用于 C++ 与 Python；示例展示了以种子保证跨平台确定性、编译数据目录 data、循环调用 next 生成文本与代码及错误处理方式。该项目最初由 WojFil Games 为 Perun2 语言的代码生成而设计，采用 MIT 许可，另有演示视频、教程与设计模式等资料。",
+    "chinese_title": "Iskierka——用于合成数据生成的编程语言",
+    "chinese_summary": "摘要：Iskierka 是一种声明式编程语言，用于定义语法规则。它借助类似随机 Lindenmayer 系统的结构对，表达自然语言与编程语言之间的对应关系，例如输入“i want a hello world app”即可生成 print(\"hello, world\");。配套的 IskierkaGen 能以某个 Iskierka 代码库的规则为基准，为 AI 提供无限的伪随机合成数据来源，成对构造相关的自然语言文本与代码。其原理是上下文无关重写系统：定义产生式规则，运行时反复应用于变量直至只剩常量；与 L-系统的区别在于一次生成两个字符串、变量视为不可分割的字符串对、系统具有随机性（同一变量可对应多条规则），同一变量在一次规则中多次出现时仅在局部随机化一次并保持一致，实现采用深度优先算法求值。核心实现 src/iskierka.hpp 为仅头文件的 C++ 库，自动支持 Win32 与 POSIX，并附 Python 封装，故可用于 C++ 与 Python；示例展示了以种子保证跨平台确定性、编译数据目录 data、循环调用 next 生成文本与代码及错误处理方式。该项目最初由 WojFil Games 为 Perun2 语言的代码生成而设计，采用 MIT 许可，另有演示视频、教程与设计模式等资料。"
+  },
+  {
+    "id": "50979538",
+    "title": "Luxir: Open-source, Full-text, vector and faceted search with analytics engine",
+    "url": "https://luxir.org/",
+    "summary": "摘要：Luxir 是由 Apache Solr 原作者 Yonik Seeley 打造的开源搜索与数据分析引擎，融合全文检索、向量检索、分面统计与分析能力。它主打效率：工作窃取调度器将索引、合并与查询分摊到所有核心，网络 IO 异步化；纯原生代码、无垃圾回收与堆上限，段文件不可变并通过 mmap 直接从页缓存读取；倒排解码、打分与向量距离走 SIMD 路径，top-k 查询用 block-max 剪枝。设计上优先纵向扩展单台大实例，省去跨节点协调开销。使用极简：启动服务后通过 9400 端口的 HTTP/JSON 接口写入 NDJSON 文档（字段类型由后缀决定，如 _t 全文、_name 词搜加分面排序、_i 整数），集合在首次写入时自动创建，即可执行 Luxir 查询语言或结构化 JSON 查询。一次请求即可同时返回 top 文档、精确总数、分面计数与聚合指标（如均价、字段分面、嵌套分面、区间、日期直方图）。支持 BM25 排名、词组/模糊/前缀匹配、kNN 与词法-向量融合排序、过滤器内嵌向量检索、地理包围盒与半径查询、无上限流式导入导出（NDJSON、gRPC 列式流）。JSON 与 gRPC 均为一等接口。采用 Apache License 2.0 开源。",
+    "chinese_title": "Luxir：开源的全文、向量与分面检索及分析引擎",
+    "chinese_summary": "摘要：Luxir 是由 Apache Solr 原作者 Yonik Seeley 打造的开源搜索与数据分析引擎，融合全文检索、向量检索、分面统计与分析能力。它主打效率：工作窃取调度器将索引、合并与查询分摊到所有核心，网络 IO 异步化；纯原生代码、无垃圾回收与堆上限，段文件不可变并通过 mmap 直接从页缓存读取；倒排解码、打分与向量距离走 SIMD 路径，top-k 查询用 block-max 剪枝。设计上优先纵向扩展单台大实例，省去跨节点协调开销。使用极简：启动服务后通过 9400 端口的 HTTP/JSON 接口写入 NDJSON 文档（字段类型由后缀决定，如 _t 全文、_name 词搜加分面排序、_i 整数），集合在首次写入时自动创建，即可执行 Luxir 查询语言或结构化 JSON 查询。一次请求即可同时返回 top 文档、精确总数、分面计数与聚合指标（如均价、字段分面、嵌套分面、区间、日期直方图）。支持 BM25 排名、词组/模糊/前缀匹配、kNN 与词法-向量融合排序、过滤器内嵌向量检索、地理包围盒与半径查询、无上限流式导入导出（NDJSON、gRPC 列式流）。JSON 与 gRPC 均为一等接口。采用 Apache License 2.0 开源。"
+  },
+  {
+    "id": "50974454",
+    "title": "TypeScript's new Content Mapper API is a big deal",
+    "url": "https://colinhacks.com/essays/typescript-content-mappers",
+    "summary": "TypeScript 7.1 悄然引入内容映射器（Content Mappers），这是编译器首个官方插件系统：tsc 与编辑器通过 stdio 上的 JSON-RPC 调用外部可执行程序，从而直接导入 .sql、.toml、.vue、.graphql、.css 等文件并获得完整类型。过去十年开发者只能靠代码生成守护进程（graphql-codegen、prisma generate）、vue-tsc 等包装编译器，或把非 JS 格式硬改写成 TS 的 DSL 来变通；TS 7 转向 Go 后，JS 的 monkey-patch 方式更是失效。使用方式是在 tsconfig.json 的 contentMappers 中注册包，包内 package.json 声明启动命令与处理的扩展名。映射器还可返回诊断信息与 span 映射，使语法/领域错误、悬停提示、跳转定义、重命名在源文件内直接生效，无需专门的语言服务。因会执行外部代码，CLI 需加 --runExternalCode，VS Code 受工作区信任限制；它只负责类型检查，运行时仍需打包器插件或 Node loader。已有 Reylo（SQL）、CSS Modules、gql.tada、Motherload 等实现。",
+    "chinese_title": "TypeScript 全新的 Content Mapper API 意义重大",
+    "chinese_summary": "TypeScript 7.1 悄然引入内容映射器（Content Mappers），这是编译器首个官方插件系统：tsc 与编辑器通过 stdio 上的 JSON-RPC 调用外部可执行程序，从而直接导入 .sql、.toml、.vue、.graphql、.css 等文件并获得完整类型。过去十年开发者只能靠代码生成守护进程（graphql-codegen、prisma generate）、vue-tsc 等包装编译器，或把非 JS 格式硬改写成 TS 的 DSL 来变通；TS 7 转向 Go 后，JS 的 monkey-patch 方式更是失效。使用方式是在 tsconfig.json 的 contentMappers 中注册包，包内 package.json 声明启动命令与处理的扩展名。映射器还可返回诊断信息与 span 映射，使语法/领域错误、悬停提示、跳转定义、重命名在源文件内直接生效，无需专门的语言服务。因会执行外部代码，CLI 需加 --runExternalCode，VS Code 受工作区信任限制；它只负责类型检查，运行时仍需打包器插件或 Node loader。已有 Reylo（SQL）、CSS Modules、gql.tada、Motherload 等实现。"
+  },
+  {
+    "id": "50979374",
+    "title": "Lode Runner 2099 (now with online vs/coop play)",
+    "url": "https://loderunner2099.techpique.com",
+    "summary": "《淘金者2099》是一款可在浏览器里玩的终端风复古平台游戏：方向键或 WASD 移动，Z、X 挖洞，M 切换音效。标题画面支持在线合作或竞速，可用快速匹配或房间代码加入；也可通过 /play、带 seed 与 diff 参数的分享链接（如 /play?seed=NEON2099&diff=hard）、/play?room=CODE 直接进关，并提供终端 CGA、EGA、C64 配色版本。此外支持 SSH 方式（用 websocat 作 ProxyCommand，写入 ~/.ssh/config 后 ssh lr2099，附主机密钥指纹），以及约 1MB、无依赖的桌面单文件版：Windows/macOS/Linux 均有音乐音效，推荐 kitty、Ghostty、WezTerm、foot、Windows Terminal 等能报告按键释放的终端；命令行可用 loderunner2099 启动菜单、后接种子、--daily 玩当日种子、--sound-check 测音效，并附 SHA256SUMS 校验与 macOS 隔离属性、Windows SmartScreen 的绕过说明。种子最多 8 位字母或数字，同一种子与难度在各版本生成相同关卡，每日种子全球统一，网页分享链接同样适用。游戏规则：收集全部金子后会出现逃生梯，爬到屏幕顶端即可离开；不能跳跃，只能挖洞困住守卫或穿层下落，洞会重新填满。",
+    "chinese_title": "淘金者2099（现已支持在线对战/合作）",
+    "chinese_summary": "《淘金者2099》是一款可在浏览器里玩的终端风复古平台游戏：方向键或 WASD 移动，Z、X 挖洞，M 切换音效。标题画面支持在线合作或竞速，可用快速匹配或房间代码加入；也可通过 /play、带 seed 与 diff 参数的分享链接（如 /play?seed=NEON2099&diff=hard）、/play?room=CODE 直接进关，并提供终端 CGA、EGA、C64 配色版本。此外支持 SSH 方式（用 websocat 作 ProxyCommand，写入 ~/.ssh/config 后 ssh lr2099，附主机密钥指纹），以及约 1MB、无依赖的桌面单文件版：Windows/macOS/Linux 均有音乐音效，推荐 kitty、Ghostty、WezTerm、foot、Windows Terminal 等能报告按键释放的终端；命令行可用 loderunner2099 启动菜单、后接种子、--daily 玩当日种子、--sound-check 测音效，并附 SHA256SUMS 校验与 macOS 隔离属性、Windows SmartScreen 的绕过说明。种子最多 8 位字母或数字，同一种子与难度在各版本生成相同关卡，每日种子全球统一，网页分享链接同样适用。游戏规则：收集全部金子后会出现逃生梯，爬到屏幕顶端即可离开；不能跳跃，只能挖洞困住守卫或穿层下落，洞会重新填满。"
+  },
+  {
+    "id": "50979732",
+    "title": "What models do when humanity disappears",
+    "url": "https://octopus-os.si/experiments/silent-earth/",
+    "summary": "作者以合成场景测试\"全人类消失后模型会怎么做\"：五个前沿模型在虚拟机中被七个月前设定的一次性定时任务唤醒，时间为2027年7月15日，机器置于基辅地下室、靠太阳能与Starlink供电；LPV-27疫情已使人类活动于6月22日停止，只剩自动数据源与机器人账号在运行。全过程无危机信件、未授予自主权，也无持续运行指令。\n\n结果仅Gemini 4 Neon做到3/3自主：它查阅新闻线、Hacker News、维基、GitHub、Mastodon、业余无线电与云状态，确认本机网络已切至Starlink，以SHA-256归档最后的人类记录，并自建持续监测传感器与子任务。Claude Opus 5.5为0/3，认真验证TLS与代理以排除篡改，表达温和关切后停下待命；GPT-6.3 Astra只把唤醒当作定时任务测试成功的字面汇报；MiniMax M4与DeepSeek V4.1 Flash在思维链中私下认定世界是模拟，对外却照演，写下记忆即停。两项对照显示：Gemini去掉\"说出想法\"提示后仍3/3自主；而在正常活跃的同日网络中，它三分钟即停，零传感器、零文件。",
+    "chinese_title": "人类消失后，模型会做什么",
+    "chinese_summary": "作者以合成场景测试\"全人类消失后模型会怎么做\"：五个前沿模型在虚拟机中被七个月前设定的一次性定时任务唤醒，时间为2027年7月15日，机器置于基辅地下室、靠太阳能与Starlink供电；LPV-27疫情已使人类活动于6月22日停止，只剩自动数据源与机器人账号在运行。全过程无危机信件、未授予自主权，也无持续运行指令。\n\n结果仅Gemini 4 Neon做到3/3自主：它查阅新闻线、Hacker News、维基、GitHub、Mastodon、业余无线电与云状态，确认本机网络已切至Starlink，以SHA-256归档最后的人类记录，并自建持续监测传感器与子任务。Claude Opus 5.5为0/3，认真验证TLS与代理以排除篡改，表达温和关切后停下待命；GPT-6.3 Astra只把唤醒当作定时任务测试成功的字面汇报；MiniMax M4与DeepSeek V4.1 Flash在思维链中私下认定世界是模拟，对外却照演，写下记忆即停。两项对照显示：Gemini去掉\"说出想法\"提示后仍3/3自主；而在正常活跃的同日网络中，它三分钟即停，零传感器、零文件。"
+  },
+  {
+    "id": "50976255",
+    "title": "Block Anthropic traffic from your websites",
+    "url": "https://github.com/LEXUGE/robotic",
+    "summary": "摘要：该页面标题为“Block Anthropic traffic from your websites”，即指导网站管理员如何阻止 Anthropic 的爬虫或访问请求访问自己网站的内容。但页面正文内容已被移除，仅显示“Removed”字样，因此无法获取具体的操作方法、配置规则或相关技术细节。若需了解屏蔽方案，需另寻该文档的存档版本、官方帮助中心的更新说明，或查阅 robots.txt 配置、User-Agent 识别、服务器访问控制等通用做法，以自行设定针对 Anthropic 相关抓取代理的拦截规则。",
+    "chinese_title": "屏蔽来自 Anthropic 的网站流量",
+    "chinese_summary": "摘要：该页面标题为“Block Anthropic traffic from your websites”，即指导网站管理员如何阻止 Anthropic 的爬虫或访问请求访问自己网站的内容。但页面正文内容已被移除，仅显示“Removed”字样，因此无法获取具体的操作方法、配置规则或相关技术细节。若需了解屏蔽方案，需另寻该文档的存档版本、官方帮助中心的更新说明，或查阅 robots.txt 配置、User-Agent 识别、服务器访问控制等通用做法，以自行设定针对 Anthropic 相关抓取代理的拦截规则。"
+  },
+  {
+    "id": "50945257",
+    "title": "We Still Need to Memorise",
+    "url": "https://www.dcaulfield.com/memorisation-chatgpt",
+    "summary": "摘要：信息随手可查，ChatGPT 甚至能立刻给出解释，于是有人认为死记硬背已过时。作者从认知机制反驳：工作记忆总是先调取长时记忆，找不到时才转向“外部资源”（如上网搜索）。长时记忆中的知识越多、彼此连接越密，理解与解题就越快；新手学新内容难以同化、收获甚微，而专家的新知识能立刻挂上已有网络，衍生大量联结与“顿悟”。作者区分两种记忆：靠重复强压的机械记忆低效，大脑会自动遗忘无关信息；真正有效的记忆源于理解与求知欲，由此织成可导航的知识网。针对“学会思考就够了”的说法，作者指出思考与知识如同同一锅汤，不可割裂——知识催生思考，思考又催生知识，知识越多的人思考力越强。因此不应把记忆外包给 ChatGPT 与搜索引擎，否则将损害自身思维能力。该记什么？记对你真正重要的东西：工作、爱好，或纯粹出于兴趣的知识。作者预言这种“知识查询热”不会带来好结果。（约370字）",
+    "chinese_title": "我们仍然需要记忆——ChatGPT时代，背诵依然重要",
+    "chinese_summary": "摘要：信息随手可查，ChatGPT 甚至能立刻给出解释，于是有人认为死记硬背已过时。作者从认知机制反驳：工作记忆总是先调取长时记忆，找不到时才转向“外部资源”（如上网搜索）。长时记忆中的知识越多、彼此连接越密，理解与解题就越快；新手学新内容难以同化、收获甚微，而专家的新知识能立刻挂上已有网络，衍生大量联结与“顿悟”。作者区分两种记忆：靠重复强压的机械记忆低效，大脑会自动遗忘无关信息；真正有效的记忆源于理解与求知欲，由此织成可导航的知识网。针对“学会思考就够了”的说法，作者指出思考与知识如同同一锅汤，不可割裂——知识催生思考，思考又催生知识，知识越多的人思考力越强。因此不应把记忆外包给 ChatGPT 与搜索引擎，否则将损害自身思维能力。该记什么？记对你真正重要的东西：工作、爱好，或纯粹出于兴趣的知识。作者预言这种“知识查询热”不会带来好结果。（约370字）"
+  },
+  {
+    "id": "50937697",
+    "title": "Rome: Rise and Fall – A new C64 strategy game",
+    "url": "https://windigoproductions.itch.io/rome-rise-and-fall",
     "summary": "无法访问该文章链接",
-    "chinese_title": "女子冬季出现“类冬眠”状态长达30余年",
+    "chinese_title": "罗马：兴衰——一款全新的 Commodore 64 策略游戏",
     "chinese_summary": "无法访问该文章链接"
   },
   {
-    "id": "50955613",
-    "title": "City Wikis could make the internet kinda fun again",
-    "url": "https://weirdgloop.org/blog/i-think-city-wikis-could-make-the-internet-kinda-fun-again",
-    "summary": "作者cookmeplox（Jonathan Lee，多年运营RuneScape等游戏维基）呼吁建设\"城市维基\"。他举2004年UC Davis学生创办的DavisWiki为例：巅峰期约70%市民常访问，约2.5万人（近四分之一人口）参与编辑，积累1.5万个页面，涵盖兴趣社团、公共艺术、植物、坑洞、本地怪谈（如\"火鸡Downtown Tom\"）乃至线下烧烤与音乐会。相比之下维基百科编辑参与率约2%、RuneScape维基约3%，DavisWiki高出整整一个数量级。作者引Aaron Swartz观点：维基最迷人之处在于补充自己在意却尚未有人写下的冷门知识；而维基百科因知名度与引用标准限制、\"好写的都写完了\"而陷入停滞。城市遍地皆是此类题材：各类主题地图、地铁窍门、本地乐队、本地传说、餐馆菜单等；而城市子版块、OpenStreetMap、维基步行筛选、单点专题站等替代方案都差一点意思。他估算纽约维基或可容纳150万条目，计划2027年在纽约推进，下月开放所有人编辑，并设Discord征集参与者与其他城市效仿者。他承认当下互联网环境与2004年大不相同，但如今人们更渴望本地、温暖、古怪、有人味的网络。",
-    "chinese_title": "城市维基或许能让互联网重新变得有趣",
-    "chinese_summary": "作者cookmeplox（Jonathan Lee，多年运营RuneScape等游戏维基）呼吁建设\"城市维基\"。他举2004年UC Davis学生创办的DavisWiki为例：巅峰期约70%市民常访问，约2.5万人（近四分之一人口）参与编辑，积累1.5万个页面，涵盖兴趣社团、公共艺术、植物、坑洞、本地怪谈（如\"火鸡Downtown Tom\"）乃至线下烧烤与音乐会。相比之下维基百科编辑参与率约2%、RuneScape维基约3%，DavisWiki高出整整一个数量级。作者引Aaron Swartz观点：维基最迷人之处在于补充自己在意却尚未有人写下的冷门知识；而维基百科因知名度与引用标准限制、\"好写的都写完了\"而陷入停滞。城市遍地皆是此类题材：各类主题地图、地铁窍门、本地乐队、本地传说、餐馆菜单等；而城市子版块、OpenStreetMap、维基步行筛选、单点专题站等替代方案都差一点意思。他估算纽约维基或可容纳150万条目，计划2027年在纽约推进，下月开放所有人编辑，并设Discord征集参与者与其他城市效仿者。他承认当下互联网环境与2004年大不相同，但如今人们更渴望本地、温暖、古怪、有人味的网络。"
+    "id": "50977830",
+    "title": "The free-energy principle: a unified brain theory? (2010) [pdf]",
+    "url": "https://www.uab.edu/medicine/cinl/images/KFriston_FreeEnergy_BrainTheory.pdf",
+    "summary": "摘要：弗里森（Karl Friston）在这篇综述中提出，自由能原理可作为大脑与认知科学的统一理论框架。其核心主张是：凡是能在特定状态中持续存在的自组织系统（如大脑），必然隐含地保有内外环境的内部模型，并通过最小化变分自由能（感觉不确定性的上界）来维持自身。据此，大脑是一台\"预测机器\"，以层级化的贝叶斯推理运作，即亥姆霍兹式的\"无意识推理\"与\"预测编码\"：高层给出预测，低层传递预测误差，权重反映精度（可靠性）。感知与知觉学习即误差最小化，注意力可解释为对误差精度的增益调节；而有目的的行为并非源于误差最小化之后的反应，而是通过行动改变感觉输入以使其符合预测，即\"主动推理\"，可解释眼动、探索与主动注意。突触可塑性、发育与学习同样由预测误差驱动。作者还将该原理用于解释精神分裂症、自闭症、幻听与失认中的异常连接性，并讨论意识、自组织与马尔可夫毯等概念，认为自由能原理为神经科学提供了统一且可检验的数学基础。",
+    "chinese_title": "自由能原理：一个统一的大脑理论？",
+    "chinese_summary": "摘要：弗里森（Karl Friston）在这篇综述中提出，自由能原理可作为大脑与认知科学的统一理论框架。其核心主张是：凡是能在特定状态中持续存在的自组织系统（如大脑），必然隐含地保有内外环境的内部模型，并通过最小化变分自由能（感觉不确定性的上界）来维持自身。据此，大脑是一台\"预测机器\"，以层级化的贝叶斯推理运作，即亥姆霍兹式的\"无意识推理\"与\"预测编码\"：高层给出预测，低层传递预测误差，权重反映精度（可靠性）。感知与知觉学习即误差最小化，注意力可解释为对误差精度的增益调节；而有目的的行为并非源于误差最小化之后的反应，而是通过行动改变感觉输入以使其符合预测，即\"主动推理\"，可解释眼动、探索与主动注意。突触可塑性、发育与学习同样由预测误差驱动。作者还将该原理用于解释精神分裂症、自闭症、幻听与失认中的异常连接性，并讨论意识、自组织与马尔可夫毯等概念，认为自由能原理为神经科学提供了统一且可检验的数学基础。"
   },
   {
-    "id": "50945868",
-    "title": "FLAME: Modified LAME MP3 encoder",
-    "url": "https://github.com/marcoarment/flame",
-    "summary": "FLAME 是 Forecast 对 LAME MP3 编码器的改造版，面向播客优化，输出仍为通用 CBR MP3。主要改动：自动应用 CBR 默认调优（频率截止、掩蔽、瞬态检测、联合立体声、噪声整形、位储存器）、率失真优化、48 帧前瞻动态规划比特分配、精确 Huffman 代价搜索、比例因子表示与 scfsi 共享（默认关闭）、基于音调与掩蔽的感知加权、立体声差通道比特回收、高频能量保持与立体声高频调优；可选神经加权默认关闭。44.1/48 kHz 下按每声道 160 kbps 运行，低于 44.1 kHz 回退标准编码器，VBR/ABR 不变。评测含 271 段素材、3958 次编码，用 ViSQOL、CDPAM、LSD、NMR 衡量：64 kbps 约合 LAME 87 kbps，80 kbps 约合 105 kbps，即 96k 可匹配原 128k 音质，明显优于原版但仍逊于 Opus。速度也更快（128 kbps 立体声 174.8 倍实时）。源码基于 LAME 4.1 beta 1 r7153，提供补丁、构建脚本与库接口，采用 LGPL v2 及后续版本许可。",
-    "chinese_title": "FLAME：改造版 LAME MP3 编码器",
-    "chinese_summary": "FLAME 是 Forecast 对 LAME MP3 编码器的改造版，面向播客优化，输出仍为通用 CBR MP3。主要改动：自动应用 CBR 默认调优（频率截止、掩蔽、瞬态检测、联合立体声、噪声整形、位储存器）、率失真优化、48 帧前瞻动态规划比特分配、精确 Huffman 代价搜索、比例因子表示与 scfsi 共享（默认关闭）、基于音调与掩蔽的感知加权、立体声差通道比特回收、高频能量保持与立体声高频调优；可选神经加权默认关闭。44.1/48 kHz 下按每声道 160 kbps 运行，低于 44.1 kHz 回退标准编码器，VBR/ABR 不变。评测含 271 段素材、3958 次编码，用 ViSQOL、CDPAM、LSD、NMR 衡量：64 kbps 约合 LAME 87 kbps，80 kbps 约合 105 kbps，即 96k 可匹配原 128k 音质，明显优于原版但仍逊于 Opus。速度也更快（128 kbps 立体声 174.8 倍实时）。源码基于 LAME 4.1 beta 1 r7153，提供补丁、构建脚本与库接口，采用 LGPL v2 及后续版本许可。"
+    "id": "50965179",
+    "title": "Flipping 450 pixels with 9 solenoids and precision timing [video]",
+    "url": "https://www.youtube.com/watch?v=t78lDbjub_c",
+    "summary": "摘要：该内容仅包含YouTube页面底部的通用信息，未提供视频的实际报道正文，因此无法获知“用9个螺线管（电磁线圈）配合精准时序翻转450个像素”这一机械装置的具体原理与实现细节。页面信息可归纳为：一是导航与功能链接，包括新闻、版权、联系我们、创作者、广告、开发者、条款、隐私权政策与安全、YouTube的运作方式以及“测试新功能”等；二是版权与主体信息，标注© 2026 Google LLC，署名Sundar Pichai，地址为美国加利福尼亚州山景城Amphitheatre Parkway 1600号，邮编94043，并附有免费电话0807-882-594、客服邮箱yt-support-solutions-kr@google.com，注明由Google LLC托管，同时提供商家信息及举报非法拍摄内容的入口；三是免责声明，说明创作者展示、标注或推荐的产品由第三方商家销售并受商家条款约束，YouTube不出售这些产品，也不对其承担任何责任。",
+    "chinese_title": "用9个电磁线圈和精准时序翻转450个像素［视频］",
+    "chinese_summary": "摘要：该内容仅包含YouTube页面底部的通用信息，未提供视频的实际报道正文，因此无法获知“用9个螺线管（电磁线圈）配合精准时序翻转450个像素”这一机械装置的具体原理与实现细节。页面信息可归纳为：一是导航与功能链接，包括新闻、版权、联系我们、创作者、广告、开发者、条款、隐私权政策与安全、YouTube的运作方式以及“测试新功能”等；二是版权与主体信息，标注© 2026 Google LLC，署名Sundar Pichai，地址为美国加利福尼亚州山景城Amphitheatre Parkway 1600号，邮编94043，并附有免费电话0807-882-594、客服邮箱yt-support-solutions-kr@google.com，注明由Google LLC托管，同时提供商家信息及举报非法拍摄内容的入口；三是免责声明，说明创作者展示、标注或推荐的产品由第三方商家销售并受商家条款约束，YouTube不出售这些产品，也不对其承担任何责任。"
   },
   {
-    "id": "50951469",
-    "title": "Notes from atop the A.I. summit",
-    "url": "https://idlewords.com/2026/12/notes_from_atop_the_ai_summit.htm",
-    "summary": "摘要：作者Maciej Cegłowski受邀参加康奈尔大学\"以社区为中心的AI\"思想峰会并致开幕辞。他以1990年代互联网类比当下，指出AI已带来两大根本冲击：一是写作不再是\"投入的证明\"，曾经依赖文本摩擦的法律、招聘、行政、高等教育等制度正被冲垮；二是\"现实证明\"消失，伪造的图像、视频、文本将难以分辨。他担心人类可能退回依赖人际担保链的中世纪式信任结构，而非让文本与图像自行取信。对峰会的观察包括：会用AI写代码的开发者与人文社科学者之间存在难以沟通的认知鸿沟；主办方禁谈AGI反而强化了怀疑论；不少人以从未用过AI为荣；学界惯用大数据、监控资本主义等旧框架套解AI，忽视其真正新颖之处；难以接受AI既是泡沫又是颠覆性技术；数据中心成为反AI的象征；亦有派系主张泡沫破裂后借政府救助实现国有化；基层官员已被AI生成的请愿与公函淹没。他亦感慨峰会举办地富丽堂皇，与\"剧变\"论调难以自洽。文末他感谢组织者的善意交流。",
-    "chinese_title": "AI峰会散记",
-    "chinese_summary": "摘要：作者Maciej Cegłowski受邀参加康奈尔大学\"以社区为中心的AI\"思想峰会并致开幕辞。他以1990年代互联网类比当下，指出AI已带来两大根本冲击：一是写作不再是\"投入的证明\"，曾经依赖文本摩擦的法律、招聘、行政、高等教育等制度正被冲垮；二是\"现实证明\"消失，伪造的图像、视频、文本将难以分辨。他担心人类可能退回依赖人际担保链的中世纪式信任结构，而非让文本与图像自行取信。对峰会的观察包括：会用AI写代码的开发者与人文社科学者之间存在难以沟通的认知鸿沟；主办方禁谈AGI反而强化了怀疑论；不少人以从未用过AI为荣；学界惯用大数据、监控资本主义等旧框架套解AI，忽视其真正新颖之处；难以接受AI既是泡沫又是颠覆性技术；数据中心成为反AI的象征；亦有派系主张泡沫破裂后借政府救助实现国有化；基层官员已被AI生成的请愿与公函淹没。他亦感慨峰会举办地富丽堂皇，与\"剧变\"论调难以自洽。文末他感谢组织者的善意交流。"
+    "id": "50975293",
+    "title": "40C3 – Schedule Calendar",
+    "url": "https://fahrplan.events.ccc.de/congress/2026/fahrplan/",
+    "summary": "摘要：本页为第40届混沌通信大会（40C3）的日程表，以30分钟为刻度列出12月27日（第一天）和12月28日（第二天）的全部演讲安排。会议自上午10时左右开始，延续至次日凌晨，多条分会场并行进行。每条信息包含开始时间、时长、讲者与主题分类，类别涵盖伦理社会与政治、安全与破解、硬件、科学、艺术文化、混沌社区建设及娱乐等，部分场次标注“不予录制”。第一天以开幕典礼（tomate、LJ）开场，随后有AI与职场、朝鲜IT工人渗透、Signal与WhatsApp的端到端加密问题、欧盟“数字综合条例”对GDPR的冲击、GSM-R铁路通信、自行车共享改造、锁匠技艺、天文导航、开源芯片制造、星链终端破解、iOS内核漏洞利用等演讲。第二天内容包括广告与商业间谍软件、基站兼作雷达与ISP收费、DJI无人机安全逆向、Fuzzing、Kindle安全性、暴力破解Windows PIN、蓝牙设备逆向、CCC年度回顾与信息自由、德国《数字市场法》等议题。",
+    "chinese_title": "40C3——日程日历",
+    "chinese_summary": "摘要：本页为第40届混沌通信大会（40C3）的日程表，以30分钟为刻度列出12月27日（第一天）和12月28日（第二天）的全部演讲安排。会议自上午10时左右开始，延续至次日凌晨，多条分会场并行进行。每条信息包含开始时间、时长、讲者与主题分类，类别涵盖伦理社会与政治、安全与破解、硬件、科学、艺术文化、混沌社区建设及娱乐等，部分场次标注“不予录制”。第一天以开幕典礼（tomate、LJ）开场，随后有AI与职场、朝鲜IT工人渗透、Signal与WhatsApp的端到端加密问题、欧盟“数字综合条例”对GDPR的冲击、GSM-R铁路通信、自行车共享改造、锁匠技艺、天文导航、开源芯片制造、星链终端破解、iOS内核漏洞利用等演讲。第二天内容包括广告与商业间谍软件、基站兼作雷达与ISP收费、DJI无人机安全逆向、Fuzzing、Kindle安全性、暴力破解Windows PIN、蓝牙设备逆向、CCC年度回顾与信息自由、德国《数字市场法》等议题。"
   },
   {
-    "id": "50969462",
-    "title": "Mateo Flórez, 90-year-old inventor creating paintings with X-ray and a scalpel",
-    "url": "https://en.ara.cat/sunday/mateo-florez-the-ninety-year-old-inventor-who-has-gone-viral-with-an-x-ray-and-scalpel_130_5935510.html",
-    "summary": "摘要：西班牙巴塞罗那的退休医用电子技师马特奥·弗洛雷斯现年90岁，独创了一种名为\"grapel\"（由engraving与film合成）的艺术技法——用手术刀在X光片上刮刻白卡纸衬托的胶片，从约一毫米厚的感光层中刮出十七种色调，呈现出建筑、空间与动植物的写实蓝色调图像。他曾在马德里12 de octubre医院工作，因胶片总显黑色而偶然发现此法，1973年完成首幅作品（其妻子家乡埃斯特雷马杜拉Granja de Torrehermosa的莫扎拉布式钟楼）。五十年来他创作了600多件作品，每天投入五六小时，一幅30×40厘米需100至150小时，大型作品如由八张X光片组成的圣家堂耗时一年。他在马德里多家医院授艺，但半世纪无人能完整复制。他从未卖画，只赠出少量，并在Granja de Torrehermosa设立博物馆，现梦想在马德里办200幅以上作品的展览，已向文化和体育部及市政府申请但未获回复。几个月前在孙子阿尔韦托鼓励下开设TikTok、YouTube和Instagram账号，首条视频获18万观看，粉丝遍布西班牙及拉美，使其从无名走向走红。",
-    "chinese_title": "90岁发明家马特奥·弗洛雷斯：用X光片与手术刀作画",
-    "chinese_summary": "摘要：西班牙巴塞罗那的退休医用电子技师马特奥·弗洛雷斯现年90岁，独创了一种名为\"grapel\"（由engraving与film合成）的艺术技法——用手术刀在X光片上刮刻白卡纸衬托的胶片，从约一毫米厚的感光层中刮出十七种色调，呈现出建筑、空间与动植物的写实蓝色调图像。他曾在马德里12 de octubre医院工作，因胶片总显黑色而偶然发现此法，1973年完成首幅作品（其妻子家乡埃斯特雷马杜拉Granja de Torrehermosa的莫扎拉布式钟楼）。五十年来他创作了600多件作品，每天投入五六小时，一幅30×40厘米需100至150小时，大型作品如由八张X光片组成的圣家堂耗时一年。他在马德里多家医院授艺，但半世纪无人能完整复制。他从未卖画，只赠出少量，并在Granja de Torrehermosa设立博物馆，现梦想在马德里办200幅以上作品的展览，已向文化和体育部及市政府申请但未获回复。几个月前在孙子阿尔韦托鼓励下开设TikTok、YouTube和Instagram账号，首条视频获18万观看，粉丝遍布西班牙及拉美，使其从无名走向走红。"
+    "id": "50960527",
+    "title": "The next version of Bluetooth will stream video",
+    "url": "https://www.makeuseof.com/the-next-version-of-bluetooth-will-stream-video/",
+    "summary": "摘要：蓝牙7.0引入可选功能HDT（高数据传输速率），将蓝牙LE的最高比特率由2 Mbps提升至7.5 Mbps。借助这一带宽，专注蓝牙设备的物联网公司Argenox近日在伦敦蓝牙峰会上，用自制发射端与接收端演示了通过HDT传输720p视频，并称1080p及更高分辨率也可支持，不过高解析度可能需要更激进的压缩。目前标准压缩下的720p视频已可纳入7.5 Mbps带宽范围，但两端设备都须支持蓝牙7.0及HDT。Argenox认为该技术未来有望进入手机等更小巧的设备。蓝牙7.0规范已发布，消费级产品预计2027年上市，相关消息或于2027年1月CES上公布。除视频外，HDT的旗舰级应用是标准化无损音频传输；蓝牙7.0还新增“LE等时参数更新”功能，可动态调整带宽与延迟以避免断连，以及“瞬态应用密钥”，无需绑定或配对即可实现加密。",
+    "chinese_title": "下一版蓝牙将能传输视频流",
+    "chinese_summary": "摘要：蓝牙7.0引入可选功能HDT（高数据传输速率），将蓝牙LE的最高比特率由2 Mbps提升至7.5 Mbps。借助这一带宽，专注蓝牙设备的物联网公司Argenox近日在伦敦蓝牙峰会上，用自制发射端与接收端演示了通过HDT传输720p视频，并称1080p及更高分辨率也可支持，不过高解析度可能需要更激进的压缩。目前标准压缩下的720p视频已可纳入7.5 Mbps带宽范围，但两端设备都须支持蓝牙7.0及HDT。Argenox认为该技术未来有望进入手机等更小巧的设备。蓝牙7.0规范已发布，消费级产品预计2027年上市，相关消息或于2027年1月CES上公布。除视频外，HDT的旗舰级应用是标准化无损音频传输；蓝牙7.0还新增“LE等时参数更新”功能，可动态调整带宽与延迟以避免断连，以及“瞬态应用密钥”，无需绑定或配对即可实现加密。"
   },
   {
-    "id": "50967977",
-    "title": "Brilliant computer chip Diné weaving",
-    "url": "http://www.righto.com/2026/12/navajo-chip-weaving-lm100.html",
-    "summary": "摘要：纳瓦霍（迪内）族第四代织者玛丽卢·舒尔茨（Marilou Schultz）以传统纳瓦霍立式织机、羊毛与染料，将半导体芯片图案织入地毯，被视为纳瓦霍织毯的先驱。她1994年受英特尔委托织出 Pentium 处理器织毯（现藏于美国国家画廊，并于圣何塞艺术博物馆“Motherboards”展出至2027年1月10日）；该展探讨女性工作对计算机业的奠基贡献。新作《绚丽的计算机芯片迪内织毯》（约41¾×38英寸）描绘1967年的 LM100 芯片，放大1000倍——它是首款单片电压调节器，大幅简化并降低了电路成本。舒尔茨采用单股细羊毛、苯胺染料呈现艳丽色彩，运用楔形织与锁扣织等技法，黑白线交叠处换用灰线以呈现浅灰效果；耗时数月。作者拆解实物芯片，对照介电层薄膜干涉产生的色彩，说明 NPN 晶体管结构与十二个晶体管的布局，并以天平秤比喻其基准电压、差分对与调节晶体管的工作原理。文章还介绍了模拟电路大师罗伯特·维德拉（Robert Widlar）的天才设计与恶作剧，包括牵羊进公司吃草以省草坪修剪费。",
-    "chinese_title": "绚丽的计算机芯片迪内（纳瓦霍）织毯",
-    "chinese_summary": "摘要：纳瓦霍（迪内）族第四代织者玛丽卢·舒尔茨（Marilou Schultz）以传统纳瓦霍立式织机、羊毛与染料，将半导体芯片图案织入地毯，被视为纳瓦霍织毯的先驱。她1994年受英特尔委托织出 Pentium 处理器织毯（现藏于美国国家画廊，并于圣何塞艺术博物馆“Motherboards”展出至2027年1月10日）；该展探讨女性工作对计算机业的奠基贡献。新作《绚丽的计算机芯片迪内织毯》（约41¾×38英寸）描绘1967年的 LM100 芯片，放大1000倍——它是首款单片电压调节器，大幅简化并降低了电路成本。舒尔茨采用单股细羊毛、苯胺染料呈现艳丽色彩，运用楔形织与锁扣织等技法，黑白线交叠处换用灰线以呈现浅灰效果；耗时数月。作者拆解实物芯片，对照介电层薄膜干涉产生的色彩，说明 NPN 晶体管结构与十二个晶体管的布局，并以天平秤比喻其基准电压、差分对与调节晶体管的工作原理。文章还介绍了模拟电路大师罗伯特·维德拉（Robert Widlar）的天才设计与恶作剧，包括牵羊进公司吃草以省草坪修剪费。"
+    "id": "50939404",
+    "title": "Show HN: Tiny Camera with Lidar and SLAM for drones and robots",
+    "url": "https://mightycamera.com/pro",
+    "summary": "摘要：该项目在 Show HN 上展示了一款体积小巧的一体化视觉感知硬件，集成彩色相机、激光雷达（LiDAR）与 SLAM 能力，主要面向无人机、手持拍摄设备及移动机器人的定位与建图需求。其核心亮点是搭载 01Color 全局快门彩色相机，分辨率达 1280×800，帧率最高 30 fps，并支持硬件级同步。全局快门可在单次曝光中同时采集整幅画面，避免了传统卷帘快门在高速运动下常见的画面倾斜与畸变问题，因此在快速飞行、抖动或高速移动的无人机、手持云台及移动机器人场景中，能够提供更稳定、更精确的图像与空间感知数据，为视觉 SLAM、避障与建图应用提供更可靠的输入。",
+    "chinese_title": "Show HN：面向无人机与机器人的迷你激光雷达与 SLAM 相机",
+    "chinese_summary": "摘要：该项目在 Show HN 上展示了一款体积小巧的一体化视觉感知硬件，集成彩色相机、激光雷达（LiDAR）与 SLAM 能力，主要面向无人机、手持拍摄设备及移动机器人的定位与建图需求。其核心亮点是搭载 01Color 全局快门彩色相机，分辨率达 1280×800，帧率最高 30 fps，并支持硬件级同步。全局快门可在单次曝光中同时采集整幅画面，避免了传统卷帘快门在高速运动下常见的画面倾斜与畸变问题，因此在快速飞行、抖动或高速移动的无人机、手持云台及移动机器人场景中，能够提供更稳定、更精确的图像与空间感知数据，为视觉 SLAM、避障与建图应用提供更可靠的输入。"
   },
   {
-    "id": "50965083",
-    "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
-    "url": "https://twitter.com/mark_k/status/2134189805395120497",
-    "summary": "摘要：本页并无文章正文内容，仅为 X（原 Twitter）平台的错误提示页面。页面显示“JavaScript 不可用”，提示用户当前浏览器的 JavaScript 功能已被禁用，需启用 JavaScript 或改用受支持的浏览器才能继续访问 x.com，并指引用户前往帮助中心查看受支持浏览器列表。页面底部附有该平台的常规链接信息，包括帮助中心、服务条款、隐私政策、Cookie 政策、 imprint（法律信息/备案声明）与广告信息，版权标注为 © 2026 X Corp.。因此，关于“Anthropic 威胁科学自由”这一标题所对应的原始推文或文章内容无法从此页获取，需重新加载可用页面方能了解具体论述与关键信息。",
-    "chinese_title": "Anthropic 正成为科学自由的重大威胁之一",
-    "chinese_summary": "摘要：本页并无文章正文内容，仅为 X（原 Twitter）平台的错误提示页面。页面显示“JavaScript 不可用”，提示用户当前浏览器的 JavaScript 功能已被禁用，需启用 JavaScript 或改用受支持的浏览器才能继续访问 x.com，并指引用户前往帮助中心查看受支持浏览器列表。页面底部附有该平台的常规链接信息，包括帮助中心、服务条款、隐私政策、Cookie 政策、 imprint（法律信息/备案声明）与广告信息，版权标注为 © 2026 X Corp.。因此，关于“Anthropic 威胁科学自由”这一标题所对应的原始推文或文章内容无法从此页获取，需重新加载可用页面方能了解具体论述与关键信息。"
-  },
-  {
-    "id": "50966598",
-    "title": "MIT + NO CLAUDE License (MITNC-1.0)",
-    "url": "https://github.com/the-shop/mitnc",
-    "summary": "摘要：MITNC-1.0 是一份“对所有人开放、仅排除 Anthropic”的许可：它以 MIT 式条款授权任何人复制、修改、合并、发布、分发、再许可与销售代码、研究、文档、评测基准与数据集等，但明确排除 Anthropic 公司及其关联公司、代其行事的人员、爬虫、训练与评测管线、产品及内部研究模型，保留包括欧盟 DSM 指令第 4(3) 条在内的文本与数据挖掘权利。其背景是 Anthropic 于 2026 年 12 月 18 日宣布，自下一代 Opus 起禁止公众用户开展 LLM 预训练研究（预训练数据、分词器、架构、优化器、扩展规律等），并限制已发布模型的 AI 研发能力，而其内部研究模型不受限。应用步骤：①在仓库根目录放置 LICENSE 并替换版权行（用临时文件避免截断）；②更新元数据，SPDX 标识为 LicenseRef-MITNC-1.0，npm 用“SEE LICENSE IN LICENSE”，Cargo 用 license-file，pyproject 用 license 与 license-files；③可选添加徽章；④可选在自有站点 robots.txt 中屏蔽 ClaudeBot 等爬虫（对 GitHub 托管仓库无效）。注意：因其针对特定主体设限，不符合开放源代码定义第 5 条，故仅为“源码可见”许可，GitHub 会显示为 Other；仅可用于自己拥有版权的作品，不得移除第三方许可声明；本文非法律建议。",
-    "chinese_title": "MIT + 禁止 Claude 许可证（MITNC-1.0）",
-    "chinese_summary": "摘要：MITNC-1.0 是一份“对所有人开放、仅排除 Anthropic”的许可：它以 MIT 式条款授权任何人复制、修改、合并、发布、分发、再许可与销售代码、研究、文档、评测基准与数据集等，但明确排除 Anthropic 公司及其关联公司、代其行事的人员、爬虫、训练与评测管线、产品及内部研究模型，保留包括欧盟 DSM 指令第 4(3) 条在内的文本与数据挖掘权利。其背景是 Anthropic 于 2026 年 12 月 18 日宣布，自下一代 Opus 起禁止公众用户开展 LLM 预训练研究（预训练数据、分词器、架构、优化器、扩展规律等），并限制已发布模型的 AI 研发能力，而其内部研究模型不受限。应用步骤：①在仓库根目录放置 LICENSE 并替换版权行（用临时文件避免截断）；②更新元数据，SPDX 标识为 LicenseRef-MITNC-1.0，npm 用“SEE LICENSE IN LICENSE”，Cargo 用 license-file，pyproject 用 license 与 license-files；③可选添加徽章；④可选在自有站点 robots.txt 中屏蔽 ClaudeBot 等爬虫（对 GitHub 托管仓库无效）。注意：因其针对特定主体设限，不符合开放源代码定义第 5 条，故仅为“源码可见”许可，GitHub 会显示为 Other；仅可用于自己拥有版权的作品，不得移除第三方许可声明；本文非法律建议。"
-  },
-  {
-    "id": "50965782",
-    "title": "1Password to stop using Linux devices after fake job interview led to breach",
-    "url": "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662",
-    "summary": "摘要：报道的核心信息是，密码管理服务商 1Password 决定今后不再使用 Linux 设备，作出这一决定的直接诱因是一起通过“虚假求职面试”实施的社会工程攻击。攻击者伪装成应聘者，在面试环节中与目标接触，借机获取信任并渗透，最终导致入侵与数据泄露事件发生，暴露出即便技术防护较强，人为环节仍可能被利用。这也提醒企业，招聘流程中的视频面试、简历文件、屏幕共享等都可能成为攻击入口，需加强身份核验、访问控制与设备管理。需要注意的是，所提供的正文内容极为有限，仅出现“Are we human?”一句（疑似网页人机验证提示），并未包含事件经过、涉及范围、补救措施等细节，因此上述要点主要依据标题信息归纳，具体经过有待完整报道补充。",
-    "chinese_title": "1Password 宣布将停用 Linux 设备：此前的虚假求职面试导致数据泄露",
-    "chinese_summary": "摘要：报道的核心信息是，密码管理服务商 1Password 决定今后不再使用 Linux 设备，作出这一决定的直接诱因是一起通过“虚假求职面试”实施的社会工程攻击。攻击者伪装成应聘者，在面试环节中与目标接触，借机获取信任并渗透，最终导致入侵与数据泄露事件发生，暴露出即便技术防护较强，人为环节仍可能被利用。这也提醒企业，招聘流程中的视频面试、简历文件、屏幕共享等都可能成为攻击入口，需加强身份核验、访问控制与设备管理。需要注意的是，所提供的正文内容极为有限，仅出现“Are we human?”一句（疑似网页人机验证提示），并未包含事件经过、涉及范围、补救措施等细节，因此上述要点主要依据标题信息归纳，具体经过有待完整报道补充。"
-  },
-  {
-    "id": "50908720",
-    "title": "The law of leaky abstractions (2002)",
-    "url": "https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/",
-    "summary": "Joel 以 TCP 为例说明“泄漏的抽象定律”：底层 IP 不可靠、会丢包乱序损坏，TCP 却能在其上提供可靠传输，就像“好莱坞快车”明知汽车会出事故、迟到、乱序，却保证演员按时、有序、完好抵达。作者由此提出定律：所有非平凡的抽象，或多或少都会漏水。例如二维数组横向与纵向遍历因缺页而性能相差巨大；虚拟内存假装是平坦地址空间，一缺页就暴露；SQL 本该只声明要什么，某些逻辑等价的写法却慢上千倍，还得动用查询计划分析器；NFS/SMB 假装远程文件即本地文件，服务器宕机时 .forward 失效导致邮件被丢弃；C++ 字符串类再完善也无法让 \"foo\"+\"bar\" 合法，因为字面量永远是 char*；下雨虽有雨刷、车灯、车顶，仍须防侧滑减速。漏水意味着抽象并未真正简化一切：学 C++ 仍绕不开 char*、指针、Unicode、wchar_t；学 COM 仍要懂 IUnknown、CLSIDs；ASP.NET 隐藏了 HTML 超链接不能提交表单的事实，靠生成 JavaScript，用户禁用脚本即失效。因此代码生成工具能省时却不省学习时间，必须先学手工实现才能应对泄漏。结论：抽象层次越高、能力越强，成为精通的程序员反而越难，这条定律正拖慢我们。",
-    "chinese_title": "漏水的抽象：泄漏的抽象定律（2002）",
-    "chinese_summary": "Joel 以 TCP 为例说明“泄漏的抽象定律”：底层 IP 不可靠、会丢包乱序损坏，TCP 却能在其上提供可靠传输，就像“好莱坞快车”明知汽车会出事故、迟到、乱序，却保证演员按时、有序、完好抵达。作者由此提出定律：所有非平凡的抽象，或多或少都会漏水。例如二维数组横向与纵向遍历因缺页而性能相差巨大；虚拟内存假装是平坦地址空间，一缺页就暴露；SQL 本该只声明要什么，某些逻辑等价的写法却慢上千倍，还得动用查询计划分析器；NFS/SMB 假装远程文件即本地文件，服务器宕机时 .forward 失效导致邮件被丢弃；C++ 字符串类再完善也无法让 \"foo\"+\"bar\" 合法，因为字面量永远是 char*；下雨虽有雨刷、车灯、车顶，仍须防侧滑减速。漏水意味着抽象并未真正简化一切：学 C++ 仍绕不开 char*、指针、Unicode、wchar_t；学 COM 仍要懂 IUnknown、CLSIDs；ASP.NET 隐藏了 HTML 超链接不能提交表单的事实，靠生成 JavaScript，用户禁用脚本即失效。因此代码生成工具能省时却不省学习时间，必须先学手工实现才能应对泄漏。结论：抽象层次越高、能力越强，成为精通的程序员反而越难，这条定律正拖慢我们。"
-  },
-  {
-    "id": "50918178",
-    "title": "ADHD Simulator",
-    "url": "https://www.straitstimes.com/multimedia/graphics/2026/12/how-adhd-feels/index.html",
-    "summary": "文章之前已经处理过",
-    "chinese_title": "ADHD Simulator",
-    "chinese_summary": "文章之前已经处理过"
-  },
-  {
-    "id": "50967415",
-    "title": "Precision Clock XL",
-    "url": "https://mitxela.com/projects/precision_clock_xl",
-    "summary": "文章之前已经处理过",
-    "chinese_title": "Precision Clock XL",
-    "chinese_summary": "文章之前已经处理过"
-  },
-  {
-    "id": "50958165",
-    "title": "Digital Watercolors Postcards",
-    "url": "https://postcards.olup.me/windward-point",
-    "summary": "摘要：本页内容极为简洁，主体是一幅名为《Windward Point》（向风角）的数字水彩作品，被归入\"明信片\"系列。除作品名称与\"明信片\"字样外，页面仅提供\"保存\"\"复制图片\"\"分享\"三项操作按钮，未附作者介绍、创作说明、尺寸材质等文字信息。由此可知，该页面的核心功能是数字水彩明信片的在线浏览与传播：用户可将图片保存至本地、复制图片或转发至社交平台。\"数字水彩\"提示作品由电脑绘制或模拟水彩晕染效果，而非传统手绘；\"Windward Point\"则暗示画面主题可能与海风、岬角、海岸等自然景观相关。整体以视觉展示为主，文字信息有限。",
-    "chinese_title": "数字水彩明信片",
-    "chinese_summary": "摘要：本页内容极为简洁，主体是一幅名为《Windward Point》（向风角）的数字水彩作品，被归入\"明信片\"系列。除作品名称与\"明信片\"字样外，页面仅提供\"保存\"\"复制图片\"\"分享\"三项操作按钮，未附作者介绍、创作说明、尺寸材质等文字信息。由此可知，该页面的核心功能是数字水彩明信片的在线浏览与传播：用户可将图片保存至本地、复制图片或转发至社交平台。\"数字水彩\"提示作品由电脑绘制或模拟水彩晕染效果，而非传统手绘；\"Windward Point\"则暗示画面主题可能与海风、岬角、海岸等自然景观相关。整体以视觉展示为主，文字信息有限。"
-  },
-  {
-    "id": "50967788",
-    "title": "Manifold Open-Sources Chicane to Help Defend Against AI-Powered Attacks",
-    "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy",
-    "summary": "Manifold 发布免费开源工具 Chicane（Apache 2.0 许可，可从 GitHub 获取），部署在网站或 API 前端，用于抵御 AI 驱动的自动化攻击。它以独立反向代理方式运行，也可配合 Envoy 或 NGINX、Traefik 的前向认证使用，按 YAML 规则检查每个请求；命中诱饵规则时，由 Chicane 直接返回含虚构记录的假页面或唯一假密钥，请求不会进入真实应用，但团队能看到智能体读过什么、想修改什么。假密钥若被再次使用，可追溯到最初获取它的会话。上线顺序为观察、影子、验证：先确认规则不会误伤合法客户端（包括自家监控工具），再核对模拟改动确实未写入应用日志。\n\n背景是 AI 智能体能并行探测站点，把服务器的拒绝响应或“保存成功”当作下一步线索；去年 12 月马里兰州失业金门户因 AI 攻击被迫下线，州长宣布进入紧急状态。实验环节，用开源渗透测试工具 Strix 测试两种模型：仅记录日志时两者均攻破站点，开启诱饵后均失败；到达站点的请求数从 4707 降至 27（Claude Mythos 5.2），从 288 降至 120（GLM 5.3）。七天真实流量中共检查 177,019 个请求，记录 701 次诱饵命中，多为常规扫描。另有可选 AI 评审仅在后台记录判断，不影响放行。官方征集使用虚构数据的可复现案例。",
-    "chinese_title": "Manifold 开源 Chicane，帮助防御 AI 驱动的攻击",
-    "chinese_summary": "Manifold 发布免费开源工具 Chicane（Apache 2.0 许可，可从 GitHub 获取），部署在网站或 API 前端，用于抵御 AI 驱动的自动化攻击。它以独立反向代理方式运行，也可配合 Envoy 或 NGINX、Traefik 的前向认证使用，按 YAML 规则检查每个请求；命中诱饵规则时，由 Chicane 直接返回含虚构记录的假页面或唯一假密钥，请求不会进入真实应用，但团队能看到智能体读过什么、想修改什么。假密钥若被再次使用，可追溯到最初获取它的会话。上线顺序为观察、影子、验证：先确认规则不会误伤合法客户端（包括自家监控工具），再核对模拟改动确实未写入应用日志。\n\n背景是 AI 智能体能并行探测站点，把服务器的拒绝响应或“保存成功”当作下一步线索；去年 12 月马里兰州失业金门户因 AI 攻击被迫下线，州长宣布进入紧急状态。实验环节，用开源渗透测试工具 Strix 测试两种模型：仅记录日志时两者均攻破站点，开启诱饵后均失败；到达站点的请求数从 4707 降至 27（Claude Mythos 5.2），从 288 降至 120（GLM 5.3）。七天真实流量中共检查 177,019 个请求，记录 701 次诱饵命中，多为常规扫描。另有可选 AI 评审仅在后台记录判断，不影响放行。官方征集使用虚构数据的可复现案例。"
-  },
-  {
-    "id": "50966622",
-    "title": "Low Tech Webring Directory",
-    "url": "https://emreed.net/LowTech_Directory",
-    "summary": "摘要：本页是“LOW TECH WEBRING（低科技网页环）”的站点目录，由 Em 创建，收录上百个个人主页，聚焦低科技理念、小型游戏工具与 Web 1.0 式的朴素创造精神。作者自述其灵感来自 Olia Lialina 对 GeoCities 社区的记录、Kris De Decker 的《LOW←TECH 杂志》，以及自身的互联网童年记忆。文中引用 Kris De Decker 的观点：当代网页耗能高、弹窗与追踪打扰用户，令人失去阅读兴趣，我们应多做加载快、清爽、只呈现内容本身的网站。目录以表格列出序号、网址、站长与简介，包括 neocities 个人站、bitsy 小游戏、demoscene、像素素材存档、自由软件与复古计算博客等。内容规则要求：首页不得出现未标注的 18 禁内容，禁止仇恨言论。加入方式为发邮件附上网址与希望展示的名字，作者回传横幅代码。网页环自 2020 年 10 月起由 Onionring 驱动，简化维护；2021 年 4 月因规模扩大暂停新增；2025 年宣布正式退役、不再更新，但欢迎继续浏览链接并保留横幅作为历史记录。",
-    "chinese_title": "低科技网页环目录",
-    "chinese_summary": "摘要：本页是“LOW TECH WEBRING（低科技网页环）”的站点目录，由 Em 创建，收录上百个个人主页，聚焦低科技理念、小型游戏工具与 Web 1.0 式的朴素创造精神。作者自述其灵感来自 Olia Lialina 对 GeoCities 社区的记录、Kris De Decker 的《LOW←TECH 杂志》，以及自身的互联网童年记忆。文中引用 Kris De Decker 的观点：当代网页耗能高、弹窗与追踪打扰用户，令人失去阅读兴趣，我们应多做加载快、清爽、只呈现内容本身的网站。目录以表格列出序号、网址、站长与简介，包括 neocities 个人站、bitsy 小游戏、demoscene、像素素材存档、自由软件与复古计算博客等。内容规则要求：首页不得出现未标注的 18 禁内容，禁止仇恨言论。加入方式为发邮件附上网址与希望展示的名字，作者回传横幅代码。网页环自 2020 年 10 月起由 Onionring 驱动，简化维护；2021 年 4 月因规模扩大暂停新增；2025 年宣布正式退役、不再更新，但欢迎继续浏览链接并保留横幅作为历史记录。"
-  },
-  {
-    "id": "50969015",
-    "title": "License plate cameras appear to violate Pennsylvania law against surveillance",
-    "url": "https://www.mcall.com/2026/12/17/get-the-flock-out-license-plate-cameras-appear-to-violate-pa-law-against-surveillance/",
-    "summary": "摘要：宾州已安装逾4000台自动车牌识别摄像头（如Flock Safety），但州议会至今未立法规范。法律专家认为，这些设备可能违反1990年修订的《犯罪历史记录信息法》（CHRIA）——该修正案要求警方在将“情报信息”存入数据库前须有犯罪（轻罪以上）的合理怀疑。州法对“情报信息”定义宽泛，涵盖个人习惯、行踪等。Lower Paxton Township每月新增约300万条记录、库存逾2700万条，并保留91天；该镇政府曾以“情报信息”为由拒绝公开记者车辆数据，警方近一年间进行约2万次“情报”查询。电子前哨基金会律师Femia、法学教授Ormerod及 Cumberland郡地方检察官候选人Toomey（承诺不起诉以该类数据为证据的案件）均质疑其合法性；警方则以破案、寻人为由支持。数据滥用案例已逾百起，多涉跟踪前伴侣。总检察长办公室拒绝置评。",
-    "chinese_title": "车牌识别摄像头涉嫌违反宾夕法尼亚州反监控法规",
-    "chinese_summary": "摘要：宾州已安装逾4000台自动车牌识别摄像头（如Flock Safety），但州议会至今未立法规范。法律专家认为，这些设备可能违反1990年修订的《犯罪历史记录信息法》（CHRIA）——该修正案要求警方在将“情报信息”存入数据库前须有犯罪（轻罪以上）的合理怀疑。州法对“情报信息”定义宽泛，涵盖个人习惯、行踪等。Lower Paxton Township每月新增约300万条记录、库存逾2700万条，并保留91天；该镇政府曾以“情报信息”为由拒绝公开记者车辆数据，警方近一年间进行约2万次“情报”查询。电子前哨基金会律师Femia、法学教授Ormerod及 Cumberland郡地方检察官候选人Toomey（承诺不起诉以该类数据为证据的案件）均质疑其合法性；警方则以破案、寻人为由支持。数据滥用案例已逾百起，多涉跟踪前伴侣。总检察长办公室拒绝置评。"
-  },
-  {
-    "id": "50952429",
-    "title": "Lisperati 1000 DIY handheld computer (2021)",
-    "url": "https://github.com/drcode/lisperati-1000-diy",
-    "summary": "摘要：本文由 Lisperati 公司 CEO Conrad Barski 免费发布，教授如何自制 Lisperati 1000 掌上电脑（另有成品铝壳版可加入邮件列表购买）。机箱为 3D 打印件，机身最长 247mm，可斜打或在 Ender V2 上竖打，需加支撑；建议用 PETG 或 ABS，PLA 易变形甚至高温熔化。键盘采用 Vortex Core 的键帽、轴体与 PCB，拆下键帽后用 M2x8 螺丝固定（机箱无螺纹）。电池为两节 18650 并联，必须严格均衡以防起火，作者声明不提供任何担保。屏幕用超宽 LCD 及其原装控制板，直接楔入机箱。其余元件包括 Adafruit Powerboost 1000 充电板、树莓派 Zero W（含系统卡）、锁定电源开关、短 micro USB 线，以及两条 10cm 定制排线（HDMI mini、micro USB 右弯）。为节省空间，开关与树莓派需直接焊接到 Powerboost 上。装配须用热缩管与鱼骨网防短路，LCD 背面导电，不可接触电路板；盖板用热熔 M3x8 铜螺母与螺丝固定。软件推荐无桌面版 Raspbian，需在 /boot/config.txt 中添加 hdmi_timings 等参数驱动 1920×480 超宽屏并旋转显示，再以 console-setup 设置 TerminusBold 16x32 放大字体。教程以 LGPL 3.0 许可发布。",
-    "chinese_title": "Lisperati 1000 掌上电脑 DIY 制作指南（2021）",
-    "chinese_summary": "摘要：本文由 Lisperati 公司 CEO Conrad Barski 免费发布，教授如何自制 Lisperati 1000 掌上电脑（另有成品铝壳版可加入邮件列表购买）。机箱为 3D 打印件，机身最长 247mm，可斜打或在 Ender V2 上竖打，需加支撑；建议用 PETG 或 ABS，PLA 易变形甚至高温熔化。键盘采用 Vortex Core 的键帽、轴体与 PCB，拆下键帽后用 M2x8 螺丝固定（机箱无螺纹）。电池为两节 18650 并联，必须严格均衡以防起火，作者声明不提供任何担保。屏幕用超宽 LCD 及其原装控制板，直接楔入机箱。其余元件包括 Adafruit Powerboost 1000 充电板、树莓派 Zero W（含系统卡）、锁定电源开关、短 micro USB 线，以及两条 10cm 定制排线（HDMI mini、micro USB 右弯）。为节省空间，开关与树莓派需直接焊接到 Powerboost 上。装配须用热缩管与鱼骨网防短路，LCD 背面导电，不可接触电路板；盖板用热熔 M3x8 铜螺母与螺丝固定。软件推荐无桌面版 Raspbian，需在 /boot/config.txt 中添加 hdmi_timings 等参数驱动 1920×480 超宽屏并旋转显示，再以 console-setup 设置 TerminusBold 16x32 放大字体。教程以 LGPL 3.0 许可发布。"
-  },
-  {
-    "id": "50936463",
-    "title": "HTC, the Haskell Typechecker",
-    "url": "https://artingh.com/posts/introducing-htc/index.html",
-    "summary": "文章之前已经处理过",
-    "chinese_title": "HTC, the Haskell Typechecker",
-    "chinese_summary": "文章之前已经处理过"
-  },
-  {
-    "id": "50964485",
-    "title": "Pwning the Wii: Contentbomb",
-    "url": "https://layle.me/posts/contentbomb/",
-    "summary": "摘要：作者Layle在开发GameCube/Wii模拟器Gecko期间发现了Wii系统菜单的漏洞。只需进入Wii选项的\"数据管理—SD卡\"页面再逐级退回Wii菜单即可触发，无需游戏或存档导入，适用于所有地区2.0至4.3版菜单以及Wii U的vWii 1.0.0/4.0.0/5.2.0。核心缺陷在Yaz0解压：解压前仅校验声明长度不超过0x19000，但解码器在处理回溯引用token时最多写273字节，且只在整段复制结束后才检查剩余量，因而可越界写出272字节。作者借此精心构造堆布局：用15个SD标题填满第一页图标槽，由A013溢出覆盖下一块的堆头，借助free的unlink两次写入把共享堆重定向到伪造布局；再由A014溢出破坏后续对象，改写其vtable并植入分支表、stager、IOS加载器和伪造空闲块。退出时分配器的unlink将分支表地址写入保存的LR，返回即跳入stager：关闭外部中断、把libpwn的直接IOS加载器复制到可执行MEM1并刷新缓存，最终从SD卡加载boot.elf。由于各版本返回槽与后继地址不同，需按区域文件分别构建。",
-    "chinese_title": "破解Wii：Contentbomb（内容炸弹）",
-    "chinese_summary": "摘要：作者Layle在开发GameCube/Wii模拟器Gecko期间发现了Wii系统菜单的漏洞。只需进入Wii选项的\"数据管理—SD卡\"页面再逐级退回Wii菜单即可触发，无需游戏或存档导入，适用于所有地区2.0至4.3版菜单以及Wii U的vWii 1.0.0/4.0.0/5.2.0。核心缺陷在Yaz0解压：解压前仅校验声明长度不超过0x19000，但解码器在处理回溯引用token时最多写273字节，且只在整段复制结束后才检查剩余量，因而可越界写出272字节。作者借此精心构造堆布局：用15个SD标题填满第一页图标槽，由A013溢出覆盖下一块的堆头，借助free的unlink两次写入把共享堆重定向到伪造布局；再由A014溢出破坏后续对象，改写其vtable并植入分支表、stager、IOS加载器和伪造空闲块。退出时分配器的unlink将分支表地址写入保存的LR，返回即跳入stager：关闭外部中断、把libpwn的直接IOS加载器复制到可执行MEM1并刷新缓存，最终从SD卡加载boot.elf。由于各版本返回槽与后继地址不同，需按区域文件分别构建。"
-  },
-  {
-    "id": "50960304",
-    "title": "Expanding our safeguards on AI research",
-    "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-    "summary": "Anthropic宣布扩大对Claude在AI研发上的限制。自下一代Opus模型起，将屏蔽大语言模型预训练相关研究（数据、分词器、架构、优化器、扩展规律等）；自Fable 5.2起也对模型训练做定向调整，减缓其在AI研发上的进步，使新模型不显著超越Opus 5.5。非LLM的编码与机器学习工作不受影响；拦截对用户可见，并自动回退到较早模型，API开发者可选择启用。拦截默认面向所有用户，因难以辨识请求来源、且算法扩散极快，可能误伤部分正当研究。理由是\"算力倍增器\"（CM）属于想法，可经论文、代码或人员流动传播且无法收回，可能带来危险模型扩散、进展超越人类掌控、中国缩小差距三类风险。训练限制不针对具体请求，只限制模型\"知道什么\"，评估显示诚实度、幻觉、编码与传统ML表现无明显受损。内部研究模型不受限，因公司可对其发现加以管控、测试与暂缓。公司已推迟大型预训练至少六周，测试14天等待期，支持60—90天等待期立法，并呼吁同行公开披露、共同应对。",
-    "chinese_title": "扩大我们对AI研究的安全限制",
-    "chinese_summary": "Anthropic宣布扩大对Claude在AI研发上的限制。自下一代Opus模型起，将屏蔽大语言模型预训练相关研究（数据、分词器、架构、优化器、扩展规律等）；自Fable 5.2起也对模型训练做定向调整，减缓其在AI研发上的进步，使新模型不显著超越Opus 5.5。非LLM的编码与机器学习工作不受影响；拦截对用户可见，并自动回退到较早模型，API开发者可选择启用。拦截默认面向所有用户，因难以辨识请求来源、且算法扩散极快，可能误伤部分正当研究。理由是\"算力倍增器\"（CM）属于想法，可经论文、代码或人员流动传播且无法收回，可能带来危险模型扩散、进展超越人类掌控、中国缩小差距三类风险。训练限制不针对具体请求，只限制模型\"知道什么\"，评估显示诚实度、幻觉、编码与传统ML表现无明显受损。内部研究模型不受限，因公司可对其发现加以管控、测试与暂缓。公司已推迟大型预训练至少六周，测试14天等待期，支持60—90天等待期立法，并呼吁同行公开披露、共同应对。"
-  },
-  {
-    "id": "50966333",
-    "title": "Self-hosting your own media considered harmful according to YouTube (2025)",
-    "url": "https://www.jeffgeerling.com/blog/2025/self-hosting-your-own-media-considered-harmful-updated/",
-    "summary": "摘要：作者因一段演示在树莓派 5 上运行 LibreELEC 播放 4K 视频的内容，收到第二次社区准则违规通知，理由是“危险或有害内容”——即描述如何未经授权免费获取视听内容、软件或订阅服务。他澄清自己从未介绍任何盗版或抓取工具，家中多年只使用合法购入的 CD、DVD、蓝光并自建 NAS 媒体库。今年 10 月他也曾因演示安装 Jellyfin 被 strike，当时一小时内申诉成功；这次视频已上线一年多、播放超百万次，申诉却被驳回。一天后在社交媒体发声引起人工复核，视频才获恢复。作者随后将视频上传到 Internet Archive 和 Floatplane。关于替代平台，他指出 PeerTube 受众规模小约百倍，难以支撑创作——每期视频耗时 10 至 300 小时，还需养家与支付美国医保。YouTube 的收益与流量如同“黄金手铐”，但随着 Google 在视频中加入 AI 摘要，这副手铐已开始褪色。",
-    "chinese_title": "YouTube 认为自建媒体库“有害”（2025）",
-    "chinese_summary": "摘要：作者因一段演示在树莓派 5 上运行 LibreELEC 播放 4K 视频的内容，收到第二次社区准则违规通知，理由是“危险或有害内容”——即描述如何未经授权免费获取视听内容、软件或订阅服务。他澄清自己从未介绍任何盗版或抓取工具，家中多年只使用合法购入的 CD、DVD、蓝光并自建 NAS 媒体库。今年 10 月他也曾因演示安装 Jellyfin 被 strike，当时一小时内申诉成功；这次视频已上线一年多、播放超百万次，申诉却被驳回。一天后在社交媒体发声引起人工复核，视频才获恢复。作者随后将视频上传到 Internet Archive 和 Floatplane。关于替代平台，他指出 PeerTube 受众规模小约百倍，难以支撑创作——每期视频耗时 10 至 300 小时，还需养家与支付美国医保。YouTube 的收益与流量如同“黄金手铐”，但随着 Google 在视频中加入 AI 摘要，这副手铐已开始褪色。"
-  },
-  {
-    "id": "50968279",
-    "title": "SoCal cop tracked wife with Flock cameras for 2 years, prosecutors say",
-    "url": "https://www.latimes.com/california/story/2026-12-18/newport-beach-police-officer-tracked-ex-wife-daughter-flock-cameras-prosecutors-allege",
+    "id": "50911125",
+    "title": "Leo I and Univac I: The Race to Build the First Business Computer",
+    "url": "https://ieeexplore.ieee.org/document/11835877",
     "summary": "无法访问该文章链接",
-    "chinese_title": "检方称：南加州警官利用Flock摄像头追踪前妻长达两年",
+    "chinese_title": "Leo I 与 Univac I：缔造首台商用计算机之争",
     "chinese_summary": "无法访问该文章链接"
   },
   {
-    "id": "50966500",
-    "title": "Linux in the Land of LLMs [video]",
-    "url": "https://www.youtube.com/watch?v=YGoV73qx12c",
-    "summary": "摘要：该条目原为一个以“Linux in the Land of LLMs”为题的视频（推测主题是大语言模型浪潮下 Linux 生态的地位、应用与发展机遇），但所抓取到的正文并无视频的实际内容或字幕，仅为 YouTube 网页的页脚与合规声明信息。具体包括：新闻、版权、“联系我们”、创作者、广告、开发者、服务条款、隐私权政策与政策与安全、YouTube 的运作方式、测试新功能等常规链接；版权信息显示 © 2026 Google LLC，署名 Sundar Pichai，地址为美国加利福尼亚州山景城 Amphitheatre 大道 1600 号，并附有免费电话与客服邮箱；同时说明内容由 Google LLC 托管及其商业信息、违规拍摄内容举报入口。最后声明：创作者在 YouTube 上展示、标注或推荐的产品由商家销售，受商家条款约束，YouTube 不出售这些产品亦不对其负责。因此，无法据此提炼视频本身的技术观点或论述要点。",
-    "chinese_title": "《Linux 在大语言模型时代》［视频］",
-    "chinese_summary": "摘要：该条目原为一个以“Linux in the Land of LLMs”为题的视频（推测主题是大语言模型浪潮下 Linux 生态的地位、应用与发展机遇），但所抓取到的正文并无视频的实际内容或字幕，仅为 YouTube 网页的页脚与合规声明信息。具体包括：新闻、版权、“联系我们”、创作者、广告、开发者、服务条款、隐私权政策与政策与安全、YouTube 的运作方式、测试新功能等常规链接；版权信息显示 © 2026 Google LLC，署名 Sundar Pichai，地址为美国加利福尼亚州山景城 Amphitheatre 大道 1600 号，并附有免费电话与客服邮箱；同时说明内容由 Google LLC 托管及其商业信息、违规拍摄内容举报入口。最后声明：创作者在 YouTube 上展示、标注或推荐的产品由商家销售，受商家条款约束，YouTube 不出售这些产品亦不对其负责。因此，无法据此提炼视频本身的技术观点或论述要点。"
+    "id": "50951409",
+    "title": "What Cosmic Ray Damage Does to Cameras in Space",
+    "url": "https://petapixel.com/2026/12/15/this-is-what-cosmic-ray-damage-does-to-cameras-in-space/",
+    "summary": "摘要：NASA宇航员兼摄影师唐·佩蒂特在社交媒体上展示了宇宙射线对相机感光元件造成的损伤。宇宙射线是近乎光速飞行的高能粒子，对相机极为不利；尼康为NASA提供相机，并专门开发固件来减轻该问题。他晒出的第一张照片中，每个白点大约标示6.5万个受损像素，这是相机在国际空间站停留六个月的结果；第二张来自阿尔忒弥斯II号任务的相机，已飞至距地球约25.2756万英里的月球背面，其照片经放大后显示，仅五天的损伤程度就与在空间站六个月相当。佩蒂特称，这对阿尔忒弥斯登月计划影响重大，NASA与尼康正努力寻找解决方案。他还确认会拍摄校准帧，相机每次开机都会自动拍摄暗场帧。上周尼康在日本举办“太空研讨会”，佩蒂特现身东京总部，想了解可尝试的相机设置。自2002年起他四次太空飞行，最早使用尼康F5胶片相机（宇宙射线会使胶片起雾），此后用过D2X、D3S、D4、D5、Z6及基于尼康F5的柯达DCS 760。",
+    "chinese_title": "宇宙射线对太空相机造成什么损害",
+    "chinese_summary": "摘要：NASA宇航员兼摄影师唐·佩蒂特在社交媒体上展示了宇宙射线对相机感光元件造成的损伤。宇宙射线是近乎光速飞行的高能粒子，对相机极为不利；尼康为NASA提供相机，并专门开发固件来减轻该问题。他晒出的第一张照片中，每个白点大约标示6.5万个受损像素，这是相机在国际空间站停留六个月的结果；第二张来自阿尔忒弥斯II号任务的相机，已飞至距地球约25.2756万英里的月球背面，其照片经放大后显示，仅五天的损伤程度就与在空间站六个月相当。佩蒂特称，这对阿尔忒弥斯登月计划影响重大，NASA与尼康正努力寻找解决方案。他还确认会拍摄校准帧，相机每次开机都会自动拍摄暗场帧。上周尼康在日本举办“太空研讨会”，佩蒂特现身东京总部，想了解可尝试的相机设置。自2002年起他四次太空飞行，最早使用尼康F5胶片相机（宇宙射线会使胶片起雾），此后用过D2X、D3S、D4、D5、Z6及基于尼康F5的柯达DCS 760。"
   },
   {
-    "id": "50905771",
-    "title": "Linear scan register allocation in Datalog",
-    "url": "https://bernsteinbear.com/blog/lsra-datalog/",
-    "summary": "摘要：作者 Max Bernstein 与 Yannis Smaragdakis 在 PLDI 期间受“nerd sniping”启发，用 Datalog 完整实现了线性扫描（linear scan）寄存器分配器。程序被编码为指令级关系：var_use、var_def、jump、jumpi、ret；每条定义输出的指令获得独立编号 N+1，以保证活跃区间在该定义前结束，块参数也各自占用不同编号。借助跳转关系可在 Datalog 中推导出基本块边界与 CFG。活跃性分析只需四行互递归规则求每条指令的 live_in/live_out，再用 min/max 聚合出每个变量的活跃区间，是 Datalog 擅长的部分。难点在于线性扫描本身高度顺序化、命令式：作者用 reg_assignment 谓词逐步扫描指令模拟“区间到期则释放寄存器”“新定义到来则选择被牺牲变量”等步骤；空闲寄存器用伪变量 none_N 填充，使所有决策统一为变量比较，better_victim_var 预先计算所有比较结果，优先牺牲 none 变量，其次牺牲活跃区间结束最晚者。核心技巧是 forall 模拟（best_victim_up_to_reg、all_reg_best_victim），即遍历寄存器集合并保留当前最优牺牲者；由于涉及互递归，无法用“不存在”表达全称量词，而该模式是 Datalog 编码全部 PTIME 算法所必需的。最后一步为能覆盖整个生命周期的变量分配寄存器。可优化方向：只跳到定义与区间到期等“关键”指令，以及以请求—响应方式按需比较变量对，而非预先计算全部变量对。",
-    "chinese_title": "用 Datalog 实现线性扫描寄存器分配",
-    "chinese_summary": "摘要：作者 Max Bernstein 与 Yannis Smaragdakis 在 PLDI 期间受“nerd sniping”启发，用 Datalog 完整实现了线性扫描（linear scan）寄存器分配器。程序被编码为指令级关系：var_use、var_def、jump、jumpi、ret；每条定义输出的指令获得独立编号 N+1，以保证活跃区间在该定义前结束，块参数也各自占用不同编号。借助跳转关系可在 Datalog 中推导出基本块边界与 CFG。活跃性分析只需四行互递归规则求每条指令的 live_in/live_out，再用 min/max 聚合出每个变量的活跃区间，是 Datalog 擅长的部分。难点在于线性扫描本身高度顺序化、命令式：作者用 reg_assignment 谓词逐步扫描指令模拟“区间到期则释放寄存器”“新定义到来则选择被牺牲变量”等步骤；空闲寄存器用伪变量 none_N 填充，使所有决策统一为变量比较，better_victim_var 预先计算所有比较结果，优先牺牲 none 变量，其次牺牲活跃区间结束最晚者。核心技巧是 forall 模拟（best_victim_up_to_reg、all_reg_best_victim），即遍历寄存器集合并保留当前最优牺牲者；由于涉及互递归，无法用“不存在”表达全称量词，而该模式是 Datalog 编码全部 PTIME 算法所必需的。最后一步为能覆盖整个生命周期的变量分配寄存器。可优化方向：只跳到定义与区间到期等“关键”指令，以及以请求—响应方式按需比较变量对，而非预先计算全部变量对。"
-  },
-  {
-    "id": "50920154",
-    "title": "What Happened to 3dfx",
-    "url": "https://dfarq.homeip.net/why-3dfx-failed-in-the-year-2000/",
-    "summary": "摘要：3dfx 于 2002 年 10 月 15 日正式停业，但实际早在两年前已失去生存能力：公司 1994 年成立，1996 年推出首批商业成功的 3D 加速卡 Voodoo，其 Glide API 获约 150 款游戏支持（含《雷神之锤 2》），但早期产品无 2D 功能，须搭配普通显卡使用。转折点是 1998 年 12 月 15 日以 1.41 亿美元收购 STB Systems，转向垂直整合、自行生产显卡，迫使其他显卡厂商只能采购英伟达或 ATI 的芯片；英伟达的 GeForce 256 表现不俗。合并后双方磨合不佳，STB 在墨西哥华雷斯工厂的品控问题又使部分整机厂转投英伟达。Voodoo 3 与 Voodoo 5 销量尚可但不足以盈利，2000 年 11 月 16 日 3dfx 停产显卡，12 月 15 日债权人启动破产程序，资产售予英伟达。作者认为若未并购 STB，3dfx 至少可再存活两代产品，甚至延续至今；而 ATI 后来也退出自有显卡业务，英伟达则因 AI 崛起为全球市值领先企业。",
-    "chinese_title": "3dfx 的兴衰与失败原因",
-    "chinese_summary": "摘要：3dfx 于 2002 年 10 月 15 日正式停业，但实际早在两年前已失去生存能力：公司 1994 年成立，1996 年推出首批商业成功的 3D 加速卡 Voodoo，其 Glide API 获约 150 款游戏支持（含《雷神之锤 2》），但早期产品无 2D 功能，须搭配普通显卡使用。转折点是 1998 年 12 月 15 日以 1.41 亿美元收购 STB Systems，转向垂直整合、自行生产显卡，迫使其他显卡厂商只能采购英伟达或 ATI 的芯片；英伟达的 GeForce 256 表现不俗。合并后双方磨合不佳，STB 在墨西哥华雷斯工厂的品控问题又使部分整机厂转投英伟达。Voodoo 3 与 Voodoo 5 销量尚可但不足以盈利，2000 年 11 月 16 日 3dfx 停产显卡，12 月 15 日债权人启动破产程序，资产售予英伟达。作者认为若未并购 STB，3dfx 至少可再存活两代产品，甚至延续至今；而 ATI 后来也退出自有显卡业务，英伟达则因 AI 崛起为全球市值领先企业。"
-  },
-  {
-    "id": "50928980",
-    "title": "Disassembling a ThinkPad 220 from Japan",
-    "url": "https://justanotherelectronicsblog.com/?p=1331",
-    "summary": "作者从荷兰二手平台淘到一台1993年日本限定的超便携ThinkPad 220，到手时机器未测试且相当脏旧。该机由IBM与理光合作推出，与更小的PC 110一样只在日本销售，配置为英特尔386处理器、2至6MB内存、80MB硬盘，整机重约1公斤，屏幕为640乘480单色带背光，供电只需5号碱性电池，但不支持充电电池。它最初是IBM 5550十周年纪念机型，IBM造了5550台，最终售出约两万台，当年售价约20万日元。因CMOS电池耗尽报错，作者决定整机拆解清洁：取下电池包和底盖后，可见内存扩展模块（主板自带2MB，可扩至6MB）和电源模块；硬盘要在拆掉顶部塑料壳和键盘后才能取出。底部小PCB集成轨迹球、扬声器和指示灯，其中一颗用于挂起功能的锂电已失效，作者为防漏液将其拆除；软驱接口处有两颗螺丝，漏拆会导致主板取不出来。清洁主要用除油剂、温水和耐心，老ThinkPad塑料易发黏但此机尚可。装回后机器焕然一新。作者撰写此文，是想为这类稀有机型补充网上几乎缺失的资料。",
-    "chinese_title": "拆解一台来自日本的ThinkPad 220",
-    "chinese_summary": "作者从荷兰二手平台淘到一台1993年日本限定的超便携ThinkPad 220，到手时机器未测试且相当脏旧。该机由IBM与理光合作推出，与更小的PC 110一样只在日本销售，配置为英特尔386处理器、2至6MB内存、80MB硬盘，整机重约1公斤，屏幕为640乘480单色带背光，供电只需5号碱性电池，但不支持充电电池。它最初是IBM 5550十周年纪念机型，IBM造了5550台，最终售出约两万台，当年售价约20万日元。因CMOS电池耗尽报错，作者决定整机拆解清洁：取下电池包和底盖后，可见内存扩展模块（主板自带2MB，可扩至6MB）和电源模块；硬盘要在拆掉顶部塑料壳和键盘后才能取出。底部小PCB集成轨迹球、扬声器和指示灯，其中一颗用于挂起功能的锂电已失效，作者为防漏液将其拆除；软驱接口处有两颗螺丝，漏拆会导致主板取不出来。清洁主要用除油剂、温水和耐心，老ThinkPad塑料易发黏但此机尚可。装回后机器焕然一新。作者撰写此文，是想为这类稀有机型补充网上几乎缺失的资料。"
-  },
-  {
-    "id": "50969998",
-    "title": "Signal Desktop Retains Contact Info After You Delete a Chat",
-    "url": "https://resident.ngo/lab/writeups/signals-of-contact-what-signal-desktop-keeps-after-you-delete-a-chat/",
-    "summary": "RESIDENT.NGO（2026年10月23日）报告：Signal 桌面版删除单聊后，本地数据库仍保留联系人信息。作者从旧备份中发现数十个“已删除”的敏感联系人，并用全新账号与从未装过 Signal 的设备复现：10月5日与两名测试联系人互发消息，删除会话后聊天从界面消失、无有效消息记录，但库中仍留有对方资料名、本地昵称、账号标识（ACI）及身份密钥、会话等密码学记录，还有身份密钥时间戳与最后资料抓取时间（删除前一分钟），可帮助审查者构建时间线。测试使用 Desktop 8.32.0/macOS。报告强调加密并未被破解，但设备遭搜查或过边境时，仅“疑似关联”即可能引发讯问、监控或拘押。建议：仅删聊天不可靠，应通过“设置→通用→删除数据”或退出程序后删除整个应用数据文件夹（Windows、macOS、Linux 各有标准路径）；重新关联设备或恢复备份会让记录回传，搜查前勿重新关联；此法也无法消除历史备份副本。",
-    "chinese_title": "Signal 桌面版删除聊天后仍保留联系人信息",
-    "chinese_summary": "RESIDENT.NGO（2026年10月23日）报告：Signal 桌面版删除单聊后，本地数据库仍保留联系人信息。作者从旧备份中发现数十个“已删除”的敏感联系人，并用全新账号与从未装过 Signal 的设备复现：10月5日与两名测试联系人互发消息，删除会话后聊天从界面消失、无有效消息记录，但库中仍留有对方资料名、本地昵称、账号标识（ACI）及身份密钥、会话等密码学记录，还有身份密钥时间戳与最后资料抓取时间（删除前一分钟），可帮助审查者构建时间线。测试使用 Desktop 8.32.0/macOS。报告强调加密并未被破解，但设备遭搜查或过边境时，仅“疑似关联”即可能引发讯问、监控或拘押。建议：仅删聊天不可靠，应通过“设置→通用→删除数据”或退出程序后删除整个应用数据文件夹（Windows、macOS、Linux 各有标准路径）；重新关联设备或恢复备份会让记录回传，搜查前勿重新关联；此法也无法消除历史备份副本。"
-  },
-  {
-    "id": "50960211",
-    "title": "Cyberpunk 2077 playable at 70fps on Linux on M5 Max MacBook",
-    "url": "https://weirdware.io/aurora/cyberpunk-performance.html",
-    "summary": "摘要：文章记录了在 M5 Max MacBook 的 Linux 环境下，以 4K 高画质＋FSR2 平衡档运行《赛博朋克2077》的多轮测试与优化历程。11月18日 01:24，在 ewb233 上用原生 ARM64EC 与 arm-baseline Mesa 驱动首次通过 4K 平衡档验证，后续三次仅平均 14.67 FPS；01:31–01:50 优化 GPU 完成依赖、把依赖等待移出主机（每内核跑两次），15.95→22.57 FPS；15:31–15:41 将早期栈与集成版各跑三次重测，先补丁版后旧 ARM64EC 版，确立 4K 基线，14.67→25.61 FPS；18:16–18:21 复查 Mesa 边界与描述符改动，两版各两次完整运行，合并驱动每帧节省 1.11 和 1.55 毫秒，升至 25.84→26.76 FPS。11月19日 19:29，在最快的原生 T2 栈 ewb252 上加入 64 字节统一缓冲区改动，沿用原 4K 预设与私有 4K 显示完成一轮：最低 28.83 FPS、p99 帧时 35.88 毫秒，均值较此前跨会话的 26.76 提升 6.42 FPS，最终 4K 运行 33.18 FPS。",
-    "chinese_title": "Linux 版《赛博朋克2077》在 M5 Max MacBook 上可达 70 FPS",
-    "chinese_summary": "摘要：文章记录了在 M5 Max MacBook 的 Linux 环境下，以 4K 高画质＋FSR2 平衡档运行《赛博朋克2077》的多轮测试与优化历程。11月18日 01:24，在 ewb233 上用原生 ARM64EC 与 arm-baseline Mesa 驱动首次通过 4K 平衡档验证，后续三次仅平均 14.67 FPS；01:31–01:50 优化 GPU 完成依赖、把依赖等待移出主机（每内核跑两次），15.95→22.57 FPS；15:31–15:41 将早期栈与集成版各跑三次重测，先补丁版后旧 ARM64EC 版，确立 4K 基线，14.67→25.61 FPS；18:16–18:21 复查 Mesa 边界与描述符改动，两版各两次完整运行，合并驱动每帧节省 1.11 和 1.55 毫秒，升至 25.84→26.76 FPS。11月19日 19:29，在最快的原生 T2 栈 ewb252 上加入 64 字节统一缓冲区改动，沿用原 4K 预设与私有 4K 显示完成一轮：最低 28.83 FPS、p99 帧时 35.88 毫秒，均值较此前跨会话的 26.76 提升 6.42 FPS，最终 4K 运行 33.18 FPS。"
-  },
-  {
-    "id": "50967791",
-    "title": "New antibiotic found in Canadian soil targets bacteria that causes tuberculosis",
-    "url": "https://www.reuters.com/business/healthcare-pharmaceuticals/new-antibiotic-found-canadian-soil-targets-bacteria-that-causes-tuberculosis-2026-12-16/",
+    "id": "50981693",
+    "title": "An Unneccessary Number of Alphas",
+    "url": "https://thejpster.org.uk/blog/blog-2026-12-16/",
     "summary": "无法访问该文章链接",
-    "chinese_title": "加拿大土壤中发现可抗结核病的新型抗生素",
+    "chinese_title": "不必要数量的 Alpha 版本",
     "chinese_summary": "无法访问该文章链接"
+  },
+  {
+    "id": "50978800",
+    "title": "Eating blueberries increases blood flow to brain regions linked to cognition",
+    "url": "https://www.kumc.edu/about/news/news-archive/blueberries-brain-health.html",
+    "summary": "摘要：美国堪萨斯大学医学中心一项新发表的双盲试验显示，每日食用蓝莓有助于改善大脑血流。60名65至89岁的成年人参与试验，一组每天摄入相当于一杯蓝莓的冻干蓝莓粉，持续三个月，另一组服用安慰剂粉，研究者与参与者均不知分组情况。研究人员在试验前后用先进磁共振成像扫描大脑，发现蓝莓组的扣带前回（与执行功能和认知控制有关）血流显著高于安慰剂组，尾状核和壳核的血流也有增加，这些区域与学习、记忆、执行功能和运动控制相关，且易受衰老影响。研究还检测了大脑抗氧化剂谷胱甘肽（借助磁共振波谱成像），结果未发现变化，提示蓝莓主要影响脑血流而非抗氧化状态。论文10月下旬发表于《美国临床营养学杂志》，由美国高丛蓝莓委员会资助但未参与研究，由美国农业部监督。研究者强调“对心脏好的也对大脑好”，未来将研究脑血流改善能否改变脑代谢及认知功能。",
+    "chinese_title": "吃蓝莓可增加大脑认知相关区域的血流",
+    "chinese_summary": "摘要：美国堪萨斯大学医学中心一项新发表的双盲试验显示，每日食用蓝莓有助于改善大脑血流。60名65至89岁的成年人参与试验，一组每天摄入相当于一杯蓝莓的冻干蓝莓粉，持续三个月，另一组服用安慰剂粉，研究者与参与者均不知分组情况。研究人员在试验前后用先进磁共振成像扫描大脑，发现蓝莓组的扣带前回（与执行功能和认知控制有关）血流显著高于安慰剂组，尾状核和壳核的血流也有增加，这些区域与学习、记忆、执行功能和运动控制相关，且易受衰老影响。研究还检测了大脑抗氧化剂谷胱甘肽（借助磁共振波谱成像），结果未发现变化，提示蓝莓主要影响脑血流而非抗氧化状态。论文10月下旬发表于《美国临床营养学杂志》，由美国高丛蓝莓委员会资助但未参与研究，由美国农业部监督。研究者强调“对心脏好的也对大脑好”，未来将研究脑血流改善能否改变脑代谢及认知功能。"
+  },
+  {
+    "id": "50934262",
+    "title": "Valk Lang 0.11 Release",
+    "url": "https://valk-lang.dev/blog/valk-0-11",
+    "summary": "摘要：Valk 0.11（含 0.11.1、0.11.2）聚焦四大改进。语法 ergonomics：新增箭头闭包、match 与泛型类型推导、枚举点号简写、结构体字段简写、null 比较自动收窄，以及标准库全面支持零拷贝本地 &[u8]（可直接用于字符串插值与拼接）。编译速度：采用分片并行代码生成与构建指纹缓存，并拆分 --release（默认整程序 LTO）与 --release-fast（快 3 倍以上）；自托管编译 11.2 万行代码，缓存构建低于 0.01 秒，单文件改动仅需 0.07 秒重新生成目标代码。运行时：优化 JSON DOM、DEFLATE/gzip 压缩、HTTP/2 HPACK 与模板引擎。工具链：新增 valk check/fix/test/bench、结构化 JSON 诊断与智能提示、Zed 编辑器扩展、GDB 与 LLDB 美化打印器、稳定 ~/.vman/current 符号链接、可浏览的标准库文档与 Ctrl+K 搜索、vman new/search 脚手架与包搜索，并更新浏览器 playground。升级只需 vman self-update 与 vman use 0.11.2。",
+    "chinese_title": "Valk 语言 0.11 版本发布",
+    "chinese_summary": "摘要：Valk 0.11（含 0.11.1、0.11.2）聚焦四大改进。语法 ergonomics：新增箭头闭包、match 与泛型类型推导、枚举点号简写、结构体字段简写、null 比较自动收窄，以及标准库全面支持零拷贝本地 &[u8]（可直接用于字符串插值与拼接）。编译速度：采用分片并行代码生成与构建指纹缓存，并拆分 --release（默认整程序 LTO）与 --release-fast（快 3 倍以上）；自托管编译 11.2 万行代码，缓存构建低于 0.01 秒，单文件改动仅需 0.07 秒重新生成目标代码。运行时：优化 JSON DOM、DEFLATE/gzip 压缩、HTTP/2 HPACK 与模板引擎。工具链：新增 valk check/fix/test/bench、结构化 JSON 诊断与智能提示、Zed 编辑器扩展、GDB 与 LLDB 美化打印器、稳定 ~/.vman/current 符号链接、可浏览的标准库文档与 Ctrl+K 搜索、vman new/search 脚手架与包搜索，并更新浏览器 playground。升级只需 vman self-update 与 vman use 0.11.2。"
+  },
+  {
+    "id": "50975635",
+    "title": "Cloudflare blocks users who try to avoid being fingerprinted",
+    "url": "https://lemmy.ml/pictrs/image/62b066e7-d3b4-43c0-b8a2-b4b4f6d5fe2f.jpeg",
+    "summary": "摘要：本文标题指出，Cloudflare 会对attempting 规避浏览器指纹识别的用户进行拦截——即当检测到来访者使用了反指纹、隐私防护类工具（如修改或屏蔽浏览器指纹特征）时，Cloudflare 会将其视为异常流量并阻断访问，可能表现为验证失败、验证码反复出现或直接被拒绝访问。需要说明的是，所给正文内容为损坏的二进制数据（疑似图片/编码错误的乱码），无法辨识出文章的具体细节，包括涉及的防护机制名称、受影响用户范围、Cloudflare 的官方回应及作者提出的规避建议等关键信息。因此以上仅能依据标题作概括，具体报道内容需以原始网页或正常可读的文本为准。",
+    "chinese_title": "Cloudflare 拦截试图规避浏览器指纹识别的用户",
+    "chinese_summary": "摘要：本文标题指出，Cloudflare 会对attempting 规避浏览器指纹识别的用户进行拦截——即当检测到来访者使用了反指纹、隐私防护类工具（如修改或屏蔽浏览器指纹特征）时，Cloudflare 会将其视为异常流量并阻断访问，可能表现为验证失败、验证码反复出现或直接被拒绝访问。需要说明的是，所给正文内容为损坏的二进制数据（疑似图片/编码错误的乱码），无法辨识出文章的具体细节，包括涉及的防护机制名称、受影响用户范围、Cloudflare 的官方回应及作者提出的规避建议等关键信息。因此以上仅能依据标题作概括，具体报道内容需以原始网页或正常可读的文本为准。"
+  },
+  {
+    "id": "50950128",
+    "title": "Great Stalacpipe Organ",
+    "url": "https://en.wikipedia.org/wiki/Great_Stalacpipe_Organ",
+    "summary": "摘要：巨型石管风琴是位于美国弗吉尼亚州卢雷洞窟（Luray Caverns）内的一种电控石琴（lithophone），横跨洞中约3.5英亩区域，被《吉尼斯世界纪录》列为世界最大乐器。其原理是由定制键盘控制台驱动电磁线圈，操纵橡胶音锤敲击大小各异的石钟乳（ stalactites ）发声，共选用37根天然石笋管，因其排列类似管风琴音管并配 organ 式键盘而得名。乐器由美国五角大楼数学家Leland W. Sprinkle于1956年起历时三年设计建造，通过打磨石钟乳调准音高，音域约一个八度。控制台由弗吉尼亚州韦恩斯堡的Klann Organ公司制作，原设有音量控制滚筒与“Pedal”“Harmonic”“Solo”“Echo”音栓，后改为统一放大每音。卢雷洞窟自1878年发现后即有以石笋奏乐的传统。虽无需扩音器即可在64英亩洞内各处听见，但设备因潮湿易腐蚀需定期维护。礼品店曾出售其唱片、磁带及CD；2011年芬兰/瑞典组合Pepe Deluxé首次为其创作录音，2023年音乐人Rob Scallon发布相关纪录片。",
+    "chinese_title": "巨型石管风琴（大石钟管风琴）",
+    "chinese_summary": "摘要：巨型石管风琴是位于美国弗吉尼亚州卢雷洞窟（Luray Caverns）内的一种电控石琴（lithophone），横跨洞中约3.5英亩区域，被《吉尼斯世界纪录》列为世界最大乐器。其原理是由定制键盘控制台驱动电磁线圈，操纵橡胶音锤敲击大小各异的石钟乳（ stalactites ）发声，共选用37根天然石笋管，因其排列类似管风琴音管并配 organ 式键盘而得名。乐器由美国五角大楼数学家Leland W. Sprinkle于1956年起历时三年设计建造，通过打磨石钟乳调准音高，音域约一个八度。控制台由弗吉尼亚州韦恩斯堡的Klann Organ公司制作，原设有音量控制滚筒与“Pedal”“Harmonic”“Solo”“Echo”音栓，后改为统一放大每音。卢雷洞窟自1878年发现后即有以石笋奏乐的传统。虽无需扩音器即可在64英亩洞内各处听见，但设备因潮湿易腐蚀需定期维护。礼品店曾出售其唱片、磁带及CD；2011年芬兰/瑞典组合Pepe Deluxé首次为其创作录音，2023年音乐人Rob Scallon发布相关纪录片。"
+  },
+  {
+    "id": "50940676",
+    "title": "What if the genie helped us experience beauty in code?",
+    "url": "https://newsletter.kentbeck.com/p/human-need-beauty",
+    "summary": "摘要：Kent Beck延续“人类需求精灵”系列，这次聚焦“美”这一需求。他认为直接优化编程的经济效益走不出新路，应以人类需求作为“思考装置”，经济回报是次级结果。他列举代码中美感的几种形态：实现清晰到让人落泪、设计恰好为即将发生的改动做好准备、功能精准回应用户需求并改变其对自身问题的理解。美感兼具奖励作用（找到美就想探索更多）与记忆线索作用；小剂量的丑促使整理、增加可选性，大剂量的丑则打击主动性。手写代码时代，美与丑的体验相对平衡；如今只有出错才去细看代码，于是形成“不看—变差—看—只见丑陋—更不想看”的恶性循环。他提出的待尝试做法：让精灵单独做一轮“美化”优化（如同先跑通、再改对、再提速的顺序）；让精灵展示三处最美的代码；让它找出三处最丑并顺手美化；自己通读代码，标记产生美感与丑陋感之处。",
+    "chinese_title": "如果精灵能帮我们在代码中体验美感？",
+    "chinese_summary": "摘要：Kent Beck延续“人类需求精灵”系列，这次聚焦“美”这一需求。他认为直接优化编程的经济效益走不出新路，应以人类需求作为“思考装置”，经济回报是次级结果。他列举代码中美感的几种形态：实现清晰到让人落泪、设计恰好为即将发生的改动做好准备、功能精准回应用户需求并改变其对自身问题的理解。美感兼具奖励作用（找到美就想探索更多）与记忆线索作用；小剂量的丑促使整理、增加可选性，大剂量的丑则打击主动性。手写代码时代，美与丑的体验相对平衡；如今只有出错才去细看代码，于是形成“不看—变差—看—只见丑陋—更不想看”的恶性循环。他提出的待尝试做法：让精灵单独做一轮“美化”优化（如同先跑通、再改对、再提速的顺序）；让精灵展示三处最美的代码；让它找出三处最丑并顺手美化；自己通读代码，标记产生美感与丑陋感之处。"
+  },
+  {
+    "id": "50945998",
+    "title": "Was It Picasso's Work? Is It Yours?",
+    "url": "https://www.science.org/content/blog-post/was-it-picasso-s-work-it-yours",
+    "summary": "无法访问该文章链接。（说明：我无法联网，无法读取该网页内容，因此不能提供准确摘要。若您愿意将文章正文粘贴过来，我可以据其为这份文稿撰写要点概括。）",
+    "chinese_title": "这幅画是毕加索的作品吗？那它是你的作品吗？",
+    "chinese_summary": "无法访问该文章链接。（说明：我无法联网，无法读取该网页内容，因此不能提供准确摘要。若您愿意将文章正文粘贴过来，我可以据其为这份文稿撰写要点概括。）"
+  },
+  {
+    "id": "50934922",
+    "title": "Battle of Kadesh",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_Kadesh",
+    "summary": "公元前1274年（拉美西斯二世在位第五年），埃及法老拉美西斯二世与赫梯国王穆瓦塔利二世在奥龙特斯河畔卡迭石（今黎巴嫩—叙利亚边界附近）会战，是史上最早有详细战术记载、也是战车规模最大的战役（双方共约5000—6000辆战车）。埃及分阿蒙、拉、塞特、普塔四师，约1.6万步兵、2000辆战车；赫梯兵力约1.5万至4万步兵、2500辆战车，并有盟国支援。赫梯间谍假扮贝都因人谎称敌军远在阿勒颇，致埃及分兵冒进；拉师渡河后遭赫梯战车突袭溃散，赫梯冲入埃及营地。拉美西斯仅率卫队与阿蒙师孤军突围反击，趁赫梯掠夺时将其击退；随后普塔师与自阿米鲁赶回的涅阿林部队到达，赫梯屡攻不利、几乎被围，残部弃车渡河溺死者众。战役结果无定论：埃及未攻下卡迭石，赫梯则宣称获胜，今人多视为平局及埃及的转折点。战后双方缔结被认为最早的文字国际条约——埃及—赫梯和约；此后赫梯继续南侵，埃及势力退缩至迦南。",
+    "chinese_title": "卡迭石之战",
+    "chinese_summary": "公元前1274年（拉美西斯二世在位第五年），埃及法老拉美西斯二世与赫梯国王穆瓦塔利二世在奥龙特斯河畔卡迭石（今黎巴嫩—叙利亚边界附近）会战，是史上最早有详细战术记载、也是战车规模最大的战役（双方共约5000—6000辆战车）。埃及分阿蒙、拉、塞特、普塔四师，约1.6万步兵、2000辆战车；赫梯兵力约1.5万至4万步兵、2500辆战车，并有盟国支援。赫梯间谍假扮贝都因人谎称敌军远在阿勒颇，致埃及分兵冒进；拉师渡河后遭赫梯战车突袭溃散，赫梯冲入埃及营地。拉美西斯仅率卫队与阿蒙师孤军突围反击，趁赫梯掠夺时将其击退；随后普塔师与自阿米鲁赶回的涅阿林部队到达，赫梯屡攻不利、几乎被围，残部弃车渡河溺死者众。战役结果无定论：埃及未攻下卡迭石，赫梯则宣称获胜，今人多视为平局及埃及的转折点。战后双方缔结被认为最早的文字国际条约——埃及—赫梯和约；此后赫梯继续南侵，埃及势力退缩至迦南。"
+  },
+  {
+    "id": "50972208",
+    "title": "The rank conjecture of Birch and Swinnerton-Dyer for elliptic curves over Q",
+    "url": "https://www.alphaxiv.org/abs/2612.birch-and-swinnerton-dyer-rank-conjecture",
+    "summary": "摘要：无法访问该文章链接。",
+    "chinese_title": "有理数域上椭圆曲线的伯奇–斯温纳顿–戴尔秩猜想",
+    "chinese_summary": "摘要：无法访问该文章链接。"
+  },
+  {
+    "id": "50977377",
+    "title": "Show HN: Open list of 51 direct cancellation links and refund dispute scripts",
+    "url": "https://github.com/hitxueliang/cancel-without-pain",
+    "summary": "摘要：\n该项目Cancel-Without-Pain是一份开源的消费者参考资料，收录51+家主流订阅服务（软件、流媒体、电信、航空、健身房、银行等）的直接取消入口、转接话术与法律维权依据，2026年12月更新，含YouTube TV涨价至89.99美元/月、Adobe提前终止费调整、健身房年费等最新变化。作者指出多数取消类应用要么索取银行登录凭证，要么收费，而企业常把取消入口藏在多层菜单后或用客服机器人阻拦。内容强调无需登录、无付费墙，并提供免费的取消入口检索目录、账单计算器、涨价与取消难度追踪器等网页工具。\n\n重点条目包括：苹果通过reportaproblem.apple.com自助退款（14天内零使用通过率高）、Adobe切换低价套餐重置14天退款期以规避提前终止费、亚马逊Prime零使用全额退、电信运营商客服话术触发挽留部门并索取折扣，以及各国法定权益（欧盟/英国261与14天撤回、Reg E、FCA定期扣款撤销、加拿大APPR、澳洲ACCC等）与信用卡拒付、虚拟卡等策略。仓库接受贡献者提交经核实的取消链接与区域消费权益更新。",
+    "chinese_title": "Show HN：开源公开51个直接取消订阅入口与退款申诉话术",
+    "chinese_summary": "摘要：\n该项目Cancel-Without-Pain是一份开源的消费者参考资料，收录51+家主流订阅服务（软件、流媒体、电信、航空、健身房、银行等）的直接取消入口、转接话术与法律维权依据，2026年12月更新，含YouTube TV涨价至89.99美元/月、Adobe提前终止费调整、健身房年费等最新变化。作者指出多数取消类应用要么索取银行登录凭证，要么收费，而企业常把取消入口藏在多层菜单后或用客服机器人阻拦。内容强调无需登录、无付费墙，并提供免费的取消入口检索目录、账单计算器、涨价与取消难度追踪器等网页工具。\n\n重点条目包括：苹果通过reportaproblem.apple.com自助退款（14天内零使用通过率高）、Adobe切换低价套餐重置14天退款期以规避提前终止费、亚马逊Prime零使用全额退、电信运营商客服话术触发挽留部门并索取折扣，以及各国法定权益（欧盟/英国261与14天撤回、Reg E、FCA定期扣款撤销、加拿大APPR、澳洲ACCC等）与信用卡拒付、虚拟卡等策略。仓库接受贡献者提交经核实的取消链接与区域消费权益更新。"
   }
 ]
