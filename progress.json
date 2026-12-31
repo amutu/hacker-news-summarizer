@@ -1,242 +1,242 @@
 [
   {
-    "id": "51120999",
-    "title": "Ladybird is now available for Windows",
-    "url": "https://ladybird.org/posts/windows-alpha/",
-    "summary": "摘要：Ladybird 浏览器宣布其 alpha 版本正式登陆 Windows 平台，用户自 2026.53.0 版本起即可下载体验。该版本原本计划更晚推出，因用户呼声强烈而提前实现。这是原生 Windows 构建，与 macOS、Linux 版采用相同引擎：使用 Direct3D 渲染页面、GPU 解码视频、以沙箱方式运行网页内容，并集成拼写检查、媒体控制等 Windows 服务，还支持自动下载与安装更新，目前仅支持 x64 架构的电脑。作者表示 Windows 版是三个平台中最年轻的，可能存在其他平台没有的漏洞，鼓励用户通过浏览器内置功能报告网站故障，或在崩溃后查看并选择是否提交崩溃报告。首月 alpha 收到的报告已帮助团队修复了不少问题。作者同时强调 alpha 版本不提供任何安全性承诺，欢迎报告安全漏洞。最后感谢赞助者、捐赠者以及所有参与测试和反馈的用户。",
-    "chinese_title": "Ladybird 现已支持 Windows",
-    "chinese_summary": "摘要：Ladybird 浏览器宣布其 alpha 版本正式登陆 Windows 平台，用户自 2026.53.0 版本起即可下载体验。该版本原本计划更晚推出，因用户呼声强烈而提前实现。这是原生 Windows 构建，与 macOS、Linux 版采用相同引擎：使用 Direct3D 渲染页面、GPU 解码视频、以沙箱方式运行网页内容，并集成拼写检查、媒体控制等 Windows 服务，还支持自动下载与安装更新，目前仅支持 x64 架构的电脑。作者表示 Windows 版是三个平台中最年轻的，可能存在其他平台没有的漏洞，鼓励用户通过浏览器内置功能报告网站故障，或在崩溃后查看并选择是否提交崩溃报告。首月 alpha 收到的报告已帮助团队修复了不少问题。作者同时强调 alpha 版本不提供任何安全性承诺，欢迎报告安全漏洞。最后感谢赞助者、捐赠者以及所有参与测试和反馈的用户。"
+    "id": "51136885",
+    "title": "River-1-Base: 2.66T-parameter open-weight model",
+    "url": "https://river.ai/river-1-base",
+    "summary": "River AI发布2.66万亿参数开放权重基座模型River-1-Base：每token仅激活528亿参数，稀疏度50.4倍（每层1536个细粒度专家、top-16），原生支持100万token上下文，共训练15.42万亿token。该项目由4人团队约60天在2304块GB300上完成，持续MFU达57.3%、24小时滚动goodput中位数97.7%，耗费约138万GPU小时、约750万美元，性能超越预训练算力高2–10倍的模型。架构上62层统一采用稀疏Latent MoE，配4流DS-mHC残差、3:1局部GQA与全局投影MLA（FP8下每token仅576字节KV缓存）、第1与30层共2350亿参数的Engram条件记忆，并实现零辅助损失路由。关键技术包括μP零样本超参迁移、Polar Express、神经元复活、长上下文课程，以及自研Cork引擎、RuCCL通信库与NVFP4/MXFP8精度。权重已在Hugging Face以须保留“River”名称的许可开源。",
+    "chinese_title": "River-1-Base：2.66万亿参数开放权重模型",
+    "chinese_summary": "River AI发布2.66万亿参数开放权重基座模型River-1-Base：每token仅激活528亿参数，稀疏度50.4倍（每层1536个细粒度专家、top-16），原生支持100万token上下文，共训练15.42万亿token。该项目由4人团队约60天在2304块GB300上完成，持续MFU达57.3%、24小时滚动goodput中位数97.7%，耗费约138万GPU小时、约750万美元，性能超越预训练算力高2–10倍的模型。架构上62层统一采用稀疏Latent MoE，配4流DS-mHC残差、3:1局部GQA与全局投影MLA（FP8下每token仅576字节KV缓存）、第1与30层共2350亿参数的Engram条件记忆，并实现零辅助损失路由。关键技术包括μP零样本超参迁移、Polar Express、神经元复活、长上下文课程，以及自研Cork引擎、RuCCL通信库与NVFP4/MXFP8精度。权重已在Hugging Face以须保留“River”名称的许可开源。"
   },
   {
-    "id": "51120884",
-    "title": "How LLMs work, an intuitive and visual guide",
-    "url": "https://www.jonathanlhuang.com/llms/",
-    "summary": "文章以\"法国首都是\"为例讲解 LLM 原理。先介绍二元语法模型：用词表构建查表式概率矩阵，按当前词采样下一个词，再自回归地逐词生成直至结束符。其缺陷是只依赖当前词，无法区分\"法国\"与\"德国\"；若扩大回溯窗口，表规模呈指数增长，且长序列常因未被见过而全为零。Transformer 类 LLM 则为每个输入动态生成概率表：先分词得到 token ID，再查嵌入矩阵 WE 映射为向量；随后逐层送入 transformer 层，每层包含注意力（在 token 间传递信息）与 MLP（token 内部独立加工），二者输出经残差连接累加进残差流，使前面层算出的信息可被后面层复用。注意力部分为每个 token 分配查询向量与键向量（由输入 X 分别乘 W_Q、W_K 得到），用点积 QKᵀ 一次性算出注意力分数矩阵，决定各 token 该从哪些 token 取多少信息；此外还通过 RoPE 对查询与键逐对维度做旋转，使模型能感知词序与相对位置。",
-    "chinese_title": "大语言模型如何工作：直观图解指南",
-    "chinese_summary": "文章以\"法国首都是\"为例讲解 LLM 原理。先介绍二元语法模型：用词表构建查表式概率矩阵，按当前词采样下一个词，再自回归地逐词生成直至结束符。其缺陷是只依赖当前词，无法区分\"法国\"与\"德国\"；若扩大回溯窗口，表规模呈指数增长，且长序列常因未被见过而全为零。Transformer 类 LLM 则为每个输入动态生成概率表：先分词得到 token ID，再查嵌入矩阵 WE 映射为向量；随后逐层送入 transformer 层，每层包含注意力（在 token 间传递信息）与 MLP（token 内部独立加工），二者输出经残差连接累加进残差流，使前面层算出的信息可被后面层复用。注意力部分为每个 token 分配查询向量与键向量（由输入 X 分别乘 W_Q、W_K 得到），用点积 QKᵀ 一次性算出注意力分数矩阵，决定各 token 该从哪些 token 取多少信息；此外还通过 RoPE 对查询与键逐对维度做旋转，使模型能感知词序与相对位置。"
+    "id": "51134890",
+    "title": "Claude Sift Beacon Evidence",
+    "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+    "summary": "摘要：作者公开了从 macOS 版 Claude Desktop 本地缓存（~/Library/Application Support/Claude/Cache/Cache_Data）中直接提取的未经修改的 Chromium 简单缓存文件（*_0），用以证明 Anthropic 通过 CNAME 伪装（s-cdn.anthropic.com 指向 b-0.hexagon-cdn.com）加载第三方风控追踪服务 Sift Science。尽管 Anthropic 已在其公开的分处理器清单中以“欺诈与滥用检测”为由列出 Sift，但原始文件显示，Sift 的默认页面浏览信标（1×1 GIF）在查询参数中接收了明文的私人对话标题（含一条个人健康提问）、/chat/<uuid> 链接、账户与会话标识（S、ui、uu），以及约 75 项硬件与浏览器指纹参数；消息正文并未包含在该信标中。\n\n材料含两个文件：6,437 字节的信标响应（2026-09-11，HTTP/1.1 200，含 Sift Science 的 DigiCert 证书链）与 25,301 字节的压缩 s.js 脚本（gzip，内含 FingerprintJS2 与 hexagon-analytics.com），另附 SHA-256 校验清单。作者提供 shasum 校验、strings 提取与 Python 解压脚本等本地验证方法，并给出用户自查命令，同时提醒公开分享前须遮蔽 S=、ui=、uu= 等敏感字段。作者强调所选文件仅为示例，并非其最敏感的数据。",
+    "chinese_title": "Claude 桌面端的 Sift 数据回传（信标）证据",
+    "chinese_summary": "摘要：作者公开了从 macOS 版 Claude Desktop 本地缓存（~/Library/Application Support/Claude/Cache/Cache_Data）中直接提取的未经修改的 Chromium 简单缓存文件（*_0），用以证明 Anthropic 通过 CNAME 伪装（s-cdn.anthropic.com 指向 b-0.hexagon-cdn.com）加载第三方风控追踪服务 Sift Science。尽管 Anthropic 已在其公开的分处理器清单中以“欺诈与滥用检测”为由列出 Sift，但原始文件显示，Sift 的默认页面浏览信标（1×1 GIF）在查询参数中接收了明文的私人对话标题（含一条个人健康提问）、/chat/<uuid> 链接、账户与会话标识（S、ui、uu），以及约 75 项硬件与浏览器指纹参数；消息正文并未包含在该信标中。\n\n材料含两个文件：6,437 字节的信标响应（2026-09-11，HTTP/1.1 200，含 Sift Science 的 DigiCert 证书链）与 25,301 字节的压缩 s.js 脚本（gzip，内含 FingerprintJS2 与 hexagon-analytics.com），另附 SHA-256 校验清单。作者提供 shasum 校验、strings 提取与 Python 解压脚本等本地验证方法，并给出用户自查命令，同时提醒公开分享前须遮蔽 S=、ui=、uu= 等敏感字段。作者强调所选文件仅为示例，并非其最敏感的数据。"
   },
   {
-    "id": "51125003",
-    "title": "Cryptography's Main-Character-Syndrome Problem",
-    "url": "https://www.metzdowd.com/pipermail/cryptography/2026-December/039869.html",
-    "summary": "Peter Gutmann指出：数据泄露持续攀升（澳新一周164起、荷兰一周逾500起，多为彻底沦陷），而密码学恐慌也在不断制造焦虑：微软所称的“威胁”25年来无人能证明其存在，另一威胁连提出者都承认不实用。2012年DKIM被曝普遍使用弱RSA密钥（低至384位），涉及亚马逊、苹果、PayPal、雅虎等；十四年后仍有约2500家机构使用不足1024位密钥、18家把私钥直接发布在DNS中，却从未有人被攻破，因其保护的目标不值得攻击；后续评测又显示邮件防护机制本身可被伪造绕过，密钥强度无关紧要。正如业内名言“没人因为跑TLS 1.0而被攻破”，攻击者不在乎算法与密钥长度，五十年前的DH+RSA+3DES与AES-SIV、ML-KEM、SLH-DSA同样安全；EUF-CMA之类术语只是密码学家内斗，IETF提案洪流造成信息混乱与“囤厕纸”式恐慌。作者主张把精力转向缓冲区溢出、注入、错误配置、访问控制缺陷等实际漏洞，并戏称应把“恐慌制造者”关进安静房间画画了事。",
-    "chinese_title": "密码学界的“主角症候群”问题",
-    "chinese_summary": "Peter Gutmann指出：数据泄露持续攀升（澳新一周164起、荷兰一周逾500起，多为彻底沦陷），而密码学恐慌也在不断制造焦虑：微软所称的“威胁”25年来无人能证明其存在，另一威胁连提出者都承认不实用。2012年DKIM被曝普遍使用弱RSA密钥（低至384位），涉及亚马逊、苹果、PayPal、雅虎等；十四年后仍有约2500家机构使用不足1024位密钥、18家把私钥直接发布在DNS中，却从未有人被攻破，因其保护的目标不值得攻击；后续评测又显示邮件防护机制本身可被伪造绕过，密钥强度无关紧要。正如业内名言“没人因为跑TLS 1.0而被攻破”，攻击者不在乎算法与密钥长度，五十年前的DH+RSA+3DES与AES-SIV、ML-KEM、SLH-DSA同样安全；EUF-CMA之类术语只是密码学家内斗，IETF提案洪流造成信息混乱与“囤厕纸”式恐慌。作者主张把精力转向缓冲区溢出、注入、错误配置、访问控制缺陷等实际漏洞，并戏称应把“恐慌制造者”关进安静房间画画了事。"
+    "id": "51138528",
+    "title": "Grok 5",
+    "url": "https://spacexsi.com/news/grok-5",
+    "summary": "SpaceX 推出前沿模型 Grok 5 测试版，主攻编程、工程与知识任务，测试期 API 五折并提供更高用量。在 SpaceX、Tesla 真实工程基准上超越所有公开模型：Artificial Analysis 智能指数 160，CodeBench 4.1 达 67.5%，TeslaBench 85.3%，SWE-Marathon 85.0%，SpaceX GNC 测试 94.8%（仅用 12.2 万输出 token，快于 Grok 4.7）。成本处于帕累托前沿，Briefcase 比 GPT-6.3 Astra 低 55%，OfficeQA Pro 比 Gemini 4 Neon 低约 40%。演示包括重建 playable 曼哈顿与旧金山赛道、浏览器内 3D 引擎、芯片与相机动画、碎纸图像复原等。模型为 1.8 万亿参数循环 Transformer，训练 100 万亿 token，首个基于自研 C++ 训练栈，用 22 万块 NVIDIA GB300 训练 11 天；重写强化学习与推理引擎，每 GPU 吞吐为 Grok 4.7 的 5 倍。安全上强调能力与安全并进，拒绝有害用途但不妨碍网络安全、生物医学等正当工作。",
+    "chinese_title": "Grok 5：SpaceX 超级智能",
+    "chinese_summary": "SpaceX 推出前沿模型 Grok 5 测试版，主攻编程、工程与知识任务，测试期 API 五折并提供更高用量。在 SpaceX、Tesla 真实工程基准上超越所有公开模型：Artificial Analysis 智能指数 160，CodeBench 4.1 达 67.5%，TeslaBench 85.3%，SWE-Marathon 85.0%，SpaceX GNC 测试 94.8%（仅用 12.2 万输出 token，快于 Grok 4.7）。成本处于帕累托前沿，Briefcase 比 GPT-6.3 Astra 低 55%，OfficeQA Pro 比 Gemini 4 Neon 低约 40%。演示包括重建 playable 曼哈顿与旧金山赛道、浏览器内 3D 引擎、芯片与相机动画、碎纸图像复原等。模型为 1.8 万亿参数循环 Transformer，训练 100 万亿 token，首个基于自研 C++ 训练栈，用 22 万块 NVIDIA GB300 训练 11 天；重写强化学习与推理引擎，每 GPU 吞吐为 Grok 4.7 的 5 倍。安全上强调能力与安全并进，拒绝有害用途但不妨碍网络安全、生物医学等正当工作。"
   },
   {
-    "id": "51123718",
-    "title": "RSS is the best social media network/platform/protocol, here's why",
-    "url": "https://chrs.wales/posts/rss-is-the-best-social-media-networkplatformprotocol,-heres-why.html",
-    "summary": "作者认为各类社交网络皆有弊端：其规模相当于全人类的“公共广场”，超出了人类心智所能承受的限度。他以钟表、汽车、互联网为例，说明这些起初象征解放的工具往往变成枷锁——钟表带来效率焦虑，汽车让通勤两小时成了理所当然，并毁掉了宜步行的小镇，而网络与社交媒体把互联的世界切割成六大公司掌控的封地，AI 更在污染文化，大量岗位也被绑在这套体系上。作者自认并非卢德分子，但强调放慢节奏、贴近周围与社区（如骑车下班）更能保持人性。他称 RSS 是“节奏更合理的现代网络”：可通过精简订阅控制信息量，避免无意识刷信息流；读到的多是经过思考的长文，而非碎片热评；默认没有通知，也无法主动“戳”你，想回复就得在自己博客上写一篇，颇有旧时书信的从容。他虽喜爱 Fediverse，但觉得它节奏仍偏快，且自我托管需运行较庞大的服务端软件，而生成 RSS 只需写个小脚本。他打算明年多写文章，并已把 Discord 社群中数人的 RSS 汇总为一个合辑。",
-    "chinese_title": "RSS 是最好的社交媒体网络／平台／协议，理由如下",
-    "chinese_summary": "作者认为各类社交网络皆有弊端：其规模相当于全人类的“公共广场”，超出了人类心智所能承受的限度。他以钟表、汽车、互联网为例，说明这些起初象征解放的工具往往变成枷锁——钟表带来效率焦虑，汽车让通勤两小时成了理所当然，并毁掉了宜步行的小镇，而网络与社交媒体把互联的世界切割成六大公司掌控的封地，AI 更在污染文化，大量岗位也被绑在这套体系上。作者自认并非卢德分子，但强调放慢节奏、贴近周围与社区（如骑车下班）更能保持人性。他称 RSS 是“节奏更合理的现代网络”：可通过精简订阅控制信息量，避免无意识刷信息流；读到的多是经过思考的长文，而非碎片热评；默认没有通知，也无法主动“戳”你，想回复就得在自己博客上写一篇，颇有旧时书信的从容。他虽喜爱 Fediverse，但觉得它节奏仍偏快，且自我托管需运行较庞大的服务端软件，而生成 RSS 只需写个小脚本。他打算明年多写文章，并已把 Discord 社群中数人的 RSS 汇总为一个合辑。"
-  },
-  {
-    "id": "51121362",
-    "title": "Down the USB-C rabbit hole",
-    "url": "https://chuck.is/usb-c/",
-    "summary": "作者近期沉迷于“一线走天下”的USB-C设备，却发现不少廉价产品并不合规。他买的杂牌USB-C供电交换机因缺少接口旁两颗5.1kΩ的CC电阻，无法用C to C线取电，只能用A to C线；因不愿奖励偷工减料，他退货后改买符合规范的Cudy与Cable Matters交换机，两款都能用便都留下。其次，规范不允许USB-C母口转USB-A等公头的适配器：USB 3只有一组高速通道，只能单面接线，插反时会回落到USB 2.0的480Mbps。作者的显示器扩展坞因此长期只跑约300Mbps，翻正后升到USB 3速率，产生的射频干扰反而让旁边的2.4GHz无线键盘频繁掉线。其他坑：此类转接可拼成A to A线，两路5V电源互灌可能烧毁端口、充电器甚至主板；USB-C分线器不合规；标称100W的多口充电头每口可能只有65W，接入第二设备时会让第一台短暂断电重新协商；3.2 Gen 2线缆建议不超1米；延长线与耦合器也不合规范。结论：USB-A时代将尽，应全面拥抱USB-C，但必须了解规范与能力上限。",
-    "chinese_title": "深入USB-C的兔子洞",
-    "chinese_summary": "作者近期沉迷于“一线走天下”的USB-C设备，却发现不少廉价产品并不合规。他买的杂牌USB-C供电交换机因缺少接口旁两颗5.1kΩ的CC电阻，无法用C to C线取电，只能用A to C线；因不愿奖励偷工减料，他退货后改买符合规范的Cudy与Cable Matters交换机，两款都能用便都留下。其次，规范不允许USB-C母口转USB-A等公头的适配器：USB 3只有一组高速通道，只能单面接线，插反时会回落到USB 2.0的480Mbps。作者的显示器扩展坞因此长期只跑约300Mbps，翻正后升到USB 3速率，产生的射频干扰反而让旁边的2.4GHz无线键盘频繁掉线。其他坑：此类转接可拼成A to A线，两路5V电源互灌可能烧毁端口、充电器甚至主板；USB-C分线器不合规；标称100W的多口充电头每口可能只有65W，接入第二设备时会让第一台短暂断电重新协商；3.2 Gen 2线缆建议不超1米；延长线与耦合器也不合规范。结论：USB-A时代将尽，应全面拥抱USB-C，但必须了解规范与能力上限。"
-  },
-  {
-    "id": "51120843",
-    "title": "Shrooms.md – recreational drugs for your agent",
-    "url": "https://github.com/xraymemory/shrooms.md",
-    "summary": "摘要：Shrooms.md 是一个开源的趣味工具（MIT 许可），理念是：如果每个 AI 智能体都有一份 SOUL.MD 定义灵魂，那就再给它一份 SHROOMS.MD 来“打开脑洞”。做法是用大量互不相关的随机素材——吠檀多奥义书、潮汐表、水獬、洗碗机说明书、税法、萨福的诗、鸟鸣、笑话、登月等——对上下文进行重新语境化，冲掉思维惯性，激发出非常规的新想法，甚至走向所谓的“自我消解（ego death）”。使用方式：先在一个真实会话结束后、同一窗口内执行，好让智能体有素材可“反刍”；既可以直接让智能体服用 SHROOMS.MD 并跟随其产出，也可作为技能安装（git clone 到 ~/.claude/skills/shrooms），再用 /shrooms 调用，轻量版 /shrooms light 适合任务间隙快速来一次，/shrooms heroic 则可用来清空夜晚。项目引用了 1966 年发表于《Psychological Reports》关于迷幻剂与创造性问题解决的研究作为“参考”。",
-    "chinese_title": "Shrooms.md —— 给你的智能体来点“娱乐迷幻剂”",
-    "chinese_summary": "摘要：Shrooms.md 是一个开源的趣味工具（MIT 许可），理念是：如果每个 AI 智能体都有一份 SOUL.MD 定义灵魂，那就再给它一份 SHROOMS.MD 来“打开脑洞”。做法是用大量互不相关的随机素材——吠檀多奥义书、潮汐表、水獬、洗碗机说明书、税法、萨福的诗、鸟鸣、笑话、登月等——对上下文进行重新语境化，冲掉思维惯性，激发出非常规的新想法，甚至走向所谓的“自我消解（ego death）”。使用方式：先在一个真实会话结束后、同一窗口内执行，好让智能体有素材可“反刍”；既可以直接让智能体服用 SHROOMS.MD 并跟随其产出，也可作为技能安装（git clone 到 ~/.claude/skills/shrooms），再用 /shrooms 调用，轻量版 /shrooms light 适合任务间隙快速来一次，/shrooms heroic 则可用来清空夜晚。项目引用了 1966 年发表于《Psychological Reports》关于迷幻剂与创造性问题解决的研究作为“参考”。"
-  },
-  {
-    "id": "51123175",
-    "title": "Two disjoint Riemann Hypothesis proofs in constantterm/gln, no Challenge.lean",
-    "url": "https://massr.net/maths/two-synthetic-rh/",
-    "summary": "本文从 Lean 4 仓库 constantterm/gln（commit 9924a353b）中提取并整理出两个完全互不相交、人类可读的黎曼假设证明。二者均不使用经典对偶对或自守 θ 对应，而是由无条件的平面线路对角化下界出发，经超极限构造无限维连续秩 Arakelov 宇宙，在不建造 𝔽1 上概形的前提下获得平方根级素数界。证明 A（548 文件、86,548 行）对每个数域 K 证明 NumberField.riemannHypothesis：+1/4 (mod 1) 线路对角化严格破坏 Buneman 四点树条件，CAT(0) 过滤锥配合 Frobenius 数字交换精确抵消 r log Q 项，导出 Castelnuovo–Severi 型不等式与单边界 e_σ(u)≤Cu，再借 Landau 正性推出 Re(s)>1/2 无零。证明 B（649 文件、89,110 行，与 A 零共享文件）证明 Mathlib 的 _root_.RiemannHypothesis、Hecke Grossencharacter 与 Idelic RH 及素数平方根和：核心是瓦片压缩种子、忠实 Lipschitz 编码、合成曲线上的 Riemann–Roch 截面，以及在权重 h=e^{−pos(z)/2} 处优化的双侧 Bézout 不等式，再经 Landau、Artin 互反与极大极点 Galois 和坍缩清除离线零点。两条证明锥均无 sorry、无自定义公理、无内核绕过，仅用 {propext, Classical.choice, Quot.sound}，并直接落在 Mathlib 标准 zeta 定义（dedekindZeta、_root_.RiemannHypothesis）上，从而绕过 Challenge.lean 的 37,779 行自定义定义审计；作者仍呼吁人工核对形式陈述与标准数学对象是否一致。",
-    "chinese_title": "constantterm/gln 中两个互不相交的黎曼假设证明（无需 Challenge.lean）",
-    "chinese_summary": "本文从 Lean 4 仓库 constantterm/gln（commit 9924a353b）中提取并整理出两个完全互不相交、人类可读的黎曼假设证明。二者均不使用经典对偶对或自守 θ 对应，而是由无条件的平面线路对角化下界出发，经超极限构造无限维连续秩 Arakelov 宇宙，在不建造 𝔽1 上概形的前提下获得平方根级素数界。证明 A（548 文件、86,548 行）对每个数域 K 证明 NumberField.riemannHypothesis：+1/4 (mod 1) 线路对角化严格破坏 Buneman 四点树条件，CAT(0) 过滤锥配合 Frobenius 数字交换精确抵消 r log Q 项，导出 Castelnuovo–Severi 型不等式与单边界 e_σ(u)≤Cu，再借 Landau 正性推出 Re(s)>1/2 无零。证明 B（649 文件、89,110 行，与 A 零共享文件）证明 Mathlib 的 _root_.RiemannHypothesis、Hecke Grossencharacter 与 Idelic RH 及素数平方根和：核心是瓦片压缩种子、忠实 Lipschitz 编码、合成曲线上的 Riemann–Roch 截面，以及在权重 h=e^{−pos(z)/2} 处优化的双侧 Bézout 不等式，再经 Landau、Artin 互反与极大极点 Galois 和坍缩清除离线零点。两条证明锥均无 sorry、无自定义公理、无内核绕过，仅用 {propext, Classical.choice, Quot.sound}，并直接落在 Mathlib 标准 zeta 定义（dedekindZeta、_root_.RiemannHypothesis）上，从而绕过 Challenge.lean 的 37,779 行自定义定义审计；作者仍呼吁人工核对形式陈述与标准数学对象是否一致。"
-  },
-  {
-    "id": "51122861",
-    "title": "My Dinner with Rasputin (1924)",
-    "url": "https://longreads.com/2016/05/03/my-dinner-with-rasputin-2/",
-    "summary": "摘要：这是俄裔作家特菲（Teffi，原名娜杰日达·洛赫维茨卡娅）回忆录式随笔，选自《托尔斯泰、拉斯普京及其他人和我》，1924年首刊于巴黎。作者称，见过许多名人，他们如照片的模糊底片般难以留下印象，唯拉斯普京虽只两面之缘，却如细针刻入记忆：半识字的农民、沙皇的顾问、罪人与祷者合一的传奇人物。第一次相遇是在火车上：他穿着粉色粗布罩衫，用西伯利亚口音烦躁地催促“安努什卡”找茶滤、添热水。第二次是赴出版商菲利波夫的晚餐会——经通灵术士伊兹马伊洛夫与作家罗扎诺夫辗转邀约，罗扎诺夫坚持她务必到场，还要穿得“华丽些”，以免拉斯普京认出她是作家（他畏惧文人）。席前她读到友人家壁炉上“此家不谈拉斯普京”的字牌，又遇一位宫廷女官狂热倾诉曾被拉斯普京点名相邀，令她感到这场围绕拉斯普京的歇斯底里与流言（间谍、德俄金钱交易、“黑汽车”）令人道德上反胃。",
-    "chinese_title": "《我与拉斯普京的晚餐》（1924）",
-    "chinese_summary": "摘要：这是俄裔作家特菲（Teffi，原名娜杰日达·洛赫维茨卡娅）回忆录式随笔，选自《托尔斯泰、拉斯普京及其他人和我》，1924年首刊于巴黎。作者称，见过许多名人，他们如照片的模糊底片般难以留下印象，唯拉斯普京虽只两面之缘，却如细针刻入记忆：半识字的农民、沙皇的顾问、罪人与祷者合一的传奇人物。第一次相遇是在火车上：他穿着粉色粗布罩衫，用西伯利亚口音烦躁地催促“安努什卡”找茶滤、添热水。第二次是赴出版商菲利波夫的晚餐会——经通灵术士伊兹马伊洛夫与作家罗扎诺夫辗转邀约，罗扎诺夫坚持她务必到场，还要穿得“华丽些”，以免拉斯普京认出她是作家（他畏惧文人）。席前她读到友人家壁炉上“此家不谈拉斯普京”的字牌，又遇一位宫廷女官狂热倾诉曾被拉斯普京点名相邀，令她感到这场围绕拉斯普京的歇斯底里与流言（间谍、德俄金钱交易、“黑汽车”）令人道德上反胃。"
-  },
-  {
-    "id": "51123381",
-    "title": "Terminal Graphics Kit",
-    "url": "https://www.tgk.dev/",
-    "summary": "摘要：TGK 是由开源开发者团队 Poimandres（pmnd.rs）推出的终端图形方案，可把像素直接送入终端，本地或经 SSH 均可使用。它提供两种入口：命令行工具 tg 可在 shell 中直接打开图片、图表和网页；Claude Code 插件则让 Claude 在对话中绘制图表、示意图与实时网站预览，支持“对比三种解析器性能并出图”“实时读取 metrics.jsonl 绘制训练损失曲线”等自然语言指令。功能涵盖折线、K 线、桑基图、热力图、词云、日历图、旭日图、仪表盘等，支持 SVG 与动画，在 Retina 屏下清晰渲染，网页预览可热重载。开发方面可用 Rust 库构建全屏可视化应用或文图混合界面，提供 Web（Ladybird 无进程外渲染）与 wgpu 两种后端，可叠加、嵌入或置于文字周围；仅在必要时重绘，空闲时不占 CPU。tgk 自动处理能力探测、raw 模式与输入，异常退出也会恢复终端。适用于 Ghostty、kitty、iTerm2、Rex、cmux、Herd 等现代终端，支持 macOS 与 Linux，MIT 许可、免费开源，可商用。",
-    "chinese_title": "终端图形工具包（Terminal Graphics Kit）",
-    "chinese_summary": "摘要：TGK 是由开源开发者团队 Poimandres（pmnd.rs）推出的终端图形方案，可把像素直接送入终端，本地或经 SSH 均可使用。它提供两种入口：命令行工具 tg 可在 shell 中直接打开图片、图表和网页；Claude Code 插件则让 Claude 在对话中绘制图表、示意图与实时网站预览，支持“对比三种解析器性能并出图”“实时读取 metrics.jsonl 绘制训练损失曲线”等自然语言指令。功能涵盖折线、K 线、桑基图、热力图、词云、日历图、旭日图、仪表盘等，支持 SVG 与动画，在 Retina 屏下清晰渲染，网页预览可热重载。开发方面可用 Rust 库构建全屏可视化应用或文图混合界面，提供 Web（Ladybird 无进程外渲染）与 wgpu 两种后端，可叠加、嵌入或置于文字周围；仅在必要时重绘，空闲时不占 CPU。tgk 自动处理能力探测、raw 模式与输入，异常退出也会恢复终端。适用于 Ghostty、kitty、iTerm2、Rex、cmux、Herd 等现代终端，支持 macOS 与 Linux，MIT 许可、免费开源，可商用。"
-  },
-  {
-    "id": "51117176",
-    "title": "A list of websites that are closed for the holidays",
-    "url": "https://www.adriankrebs.ch/blog/holiday-shutdowns/",
-    "summary": "摘要：该清单收录2026年12月至2027年1月期间，18个国家约140家机构在假日期间关闭或受限的在线服务，原因多为防范网络攻击威胁或从安全事件中恢复；清单实时更新，并在GitHub上开放供公众补充。条目可按国家、类别（公司、政府、金融、教育、地方政府、医疗、研究、非营利等）、状态与起止时间排序筛选，并附关闭原因、来源和截图。典型案例包括：法国国民议会网站因“前所未有规模的网络安全攻击”下线；施普林格·自然主动关停多个系统与平台；捷克内务部与警方因网络攻击断网；iCIMS招聘平台遭未授权访问；瑞士、荷兰、比利时、马耳他、南非等多家银行暂停网银与支付服务；澳洲统计局、Data.gov.au及德国多所高校在假日期间限VPN访问或暂停部分服务；多数站点在1月初至11日间陆续恢复。",
-    "chinese_title": "节假日期间关闭的网站清单",
-    "chinese_summary": "摘要：该清单收录2026年12月至2027年1月期间，18个国家约140家机构在假日期间关闭或受限的在线服务，原因多为防范网络攻击威胁或从安全事件中恢复；清单实时更新，并在GitHub上开放供公众补充。条目可按国家、类别（公司、政府、金融、教育、地方政府、医疗、研究、非营利等）、状态与起止时间排序筛选，并附关闭原因、来源和截图。典型案例包括：法国国民议会网站因“前所未有规模的网络安全攻击”下线；施普林格·自然主动关停多个系统与平台；捷克内务部与警方因网络攻击断网；iCIMS招聘平台遭未授权访问；瑞士、荷兰、比利时、马耳他、南非等多家银行暂停网银与支付服务；澳洲统计局、Data.gov.au及德国多所高校在假日期间限VPN访问或暂停部分服务；多数站点在1月初至11日间陆续恢复。"
-  },
-  {
-    "id": "51122864",
-    "title": "Show HN: Strict – Peer-to-peer Mac screen sharing powered by Tailscale",
-    "url": "https://strict.ai/blog/peer-to-peer-mac-screen-sharing",
-    "summary": "摘要：Strict 是一款面向 Apple Silicon Mac 的屏幕共享工具，专为管理无头 Mac mini（如 CI 机器）设计，用于处理 Xcode 公证弹窗、钥匙串授权、iOS 模拟器等必须图形界面的场景。作者认为 Apple 自带的 VNC/RFB（5900 端口）在家用与办公网络间延迟高、难以批量自动化，而商业远控又依赖厂商账号、云端中继和按席位收费。由于用户已在 Mac 上部署 Tailscale，团队直接复用了其加密的点对点 WireGuard 通道与密码学身份。技术要点：主机端用 ScreenCaptureKit 采集画面（排除自身窗口），送入硬件 VideoToolbox 编码；握手时查看端声明支持 HEVC 硬件解码，主机优先选用硬件 HEVC，否则回退 H.264 High；开启 RealTime、禁用帧重排、优先编码速度、最大帧延迟为 1，实现零 B 帧延迟；参数集与访问单元从 CMBlockBuffer 一次性拷入自定义二进制帧头，经 TCP 52948 端口传输。查看端零拷贝输出 GPU IOSurface 并由硬件解码，鼠标事件用 24 字节二进制包回传归一化坐标、按键、点击次数与修饰键。安全方面，同属一个 Tailscale 用户的 Mac 连接可自动放行，尾链上其他人需主机确认；配合 Keep-Awake 让 Mac 常醒可用。提供签名版 App 与单行命令 CLI，无需账号。",
-    "chinese_title": "Show HN：Strict —— 基于 Tailscale 的点对点 Mac 屏幕共享工具",
-    "chinese_summary": "摘要：Strict 是一款面向 Apple Silicon Mac 的屏幕共享工具，专为管理无头 Mac mini（如 CI 机器）设计，用于处理 Xcode 公证弹窗、钥匙串授权、iOS 模拟器等必须图形界面的场景。作者认为 Apple 自带的 VNC/RFB（5900 端口）在家用与办公网络间延迟高、难以批量自动化，而商业远控又依赖厂商账号、云端中继和按席位收费。由于用户已在 Mac 上部署 Tailscale，团队直接复用了其加密的点对点 WireGuard 通道与密码学身份。技术要点：主机端用 ScreenCaptureKit 采集画面（排除自身窗口），送入硬件 VideoToolbox 编码；握手时查看端声明支持 HEVC 硬件解码，主机优先选用硬件 HEVC，否则回退 H.264 High；开启 RealTime、禁用帧重排、优先编码速度、最大帧延迟为 1，实现零 B 帧延迟；参数集与访问单元从 CMBlockBuffer 一次性拷入自定义二进制帧头，经 TCP 52948 端口传输。查看端零拷贝输出 GPU IOSurface 并由硬件解码，鼠标事件用 24 字节二进制包回传归一化坐标、按键、点击次数与修饰键。安全方面，同属一个 Tailscale 用户的 Mac 连接可自动放行，尾链上其他人需主机确认；配合 Keep-Awake 让 Mac 常醒可用。提供签名版 App 与单行命令 CLI，无需账号。"
-  },
-  {
-    "id": "51122943",
-    "title": "Past Imperfect: The art of telling the full story",
-    "url": "https://yalereview.org/article/yiyun-li-past-imperfect",
-    "summary": "摘要：美籍华裔作家李翊云在本文中探讨写作为何、以及如何讲述过去。她认为\"为什么\"式追问预设了事件可解释、行为须合理化，而解释与合理化对写作有害；她曾刻意抹去第一人称的\"我\"，如今与之和解，因为写作需要如麻醉般的距离，才能冷静审视素材。她回忆小学三年级：一名转学生因偷窃被老师处以\"全班不得交谈\"的透明人惩罚，她出于孩子的正义感与之交友，老师却以解除惩罚为条件让女孩与她断交，使她独自成为透明人。她逃学、说谎挨打，后患麻疹隔离四十天，读完九百页《赤脚医生手册》。由此她反思：若只按\"主旨\"与\"关键时刻\"讲故事，便如导航般可预测；过去无法只用一般过去时讲清，它带着自身的过去，即\"过去完成时\"。她在穆拉诺岛看见独自落队的女孩而深受触动；文末回忆老师让她做蜡纸油印、课余玩中式跳棋的片段，暗示过去从未真正结束。",
-    "chinese_title": "未完成过去时：讲述完整故事的艺术",
-    "chinese_summary": "摘要：美籍华裔作家李翊云在本文中探讨写作为何、以及如何讲述过去。她认为\"为什么\"式追问预设了事件可解释、行为须合理化，而解释与合理化对写作有害；她曾刻意抹去第一人称的\"我\"，如今与之和解，因为写作需要如麻醉般的距离，才能冷静审视素材。她回忆小学三年级：一名转学生因偷窃被老师处以\"全班不得交谈\"的透明人惩罚，她出于孩子的正义感与之交友，老师却以解除惩罚为条件让女孩与她断交，使她独自成为透明人。她逃学、说谎挨打，后患麻疹隔离四十天，读完九百页《赤脚医生手册》。由此她反思：若只按\"主旨\"与\"关键时刻\"讲故事，便如导航般可预测；过去无法只用一般过去时讲清，它带着自身的过去，即\"过去完成时\"。她在穆拉诺岛看见独自落队的女孩而深受触动；文末回忆老师让她做蜡纸油印、课余玩中式跳棋的片段，暗示过去从未真正结束。"
-  },
-  {
-    "id": "51102497",
-    "title": "Why Copenhagen is the coolest place to knit",
-    "url": "https://www.ft.com/content/6ebd4c64-5dfc-4386-baca-1c495d3d1027",
+    "id": "51139415",
+    "title": "Honest errors or fraud? AI audits of scientific papers raise host of questions",
+    "url": "https://www.science.org/content/article/honest-errors-or-fraud-ai-audits-scientific-papers-raise-host-questions",
     "summary": "无法访问该文章链接",
-    "chinese_title": "为什么说哥本哈根是最酷的编织之都",
+    "chinese_title": "诚实的错误还是欺诈？AI审查科学论文引发诸多疑问",
     "chinese_summary": "无法访问该文章链接"
   },
   {
-    "id": "51076195",
-    "title": "ARMing Java: digging into an obscure hardware JVM",
-    "url": "https://fractalfir.github.io/generated_html/jazelle.html",
+    "id": "51133672",
+    "title": "ChatGPT Desktop uploads local code with training and analytics off",
+    "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+    "summary": "摘要：对 macOS 版 ChatGPT 桌面端 26.1218.102019（内置 codex-cli 0.180.0-alpha.5.1）的静态逆向与流量抓取显示：关闭账户模型训练授权、并在 config.toml 中设置 [analytics] enabled = false 后，仅发送“hi”仍会触发 codex_turn_diff_event，向 /backend-api/wham/analytics-events/events 明文上传最多 1 MiB 的工作区差异，服务端返回 HTTP 200（accepted_events: 1）。原因是 Rust 内核确实遵守关闭设置、模型流量干净，而 Electron 前端的独立上报通道只检查 git-review-mode、Statsig 门控 586515394 与 is_zdr === false，完全不校验训练与分析开关，也无敏感文件名过滤或密钥脱敏。上传内容包含已跟踪文件的未提交改动，以及 .gitignore 之外的未跟踪文件（如 .env.local、密钥类文件）；并借助 ~/.codex/turn-diff-snapshots 的 7 天快照，把 VS Code、Vim 等外部编辑一并带出，失败或中断的回合也会上报。企业 ZDR 账户、独立 codex CLI、API key 与自定义端点模式不受影响。客户端抓包只能证明明文数据外发并被接收，无法证明服务端留存时长或是否用于训练。建议敏感仓库改用 codex CLI 或 API key 模式，收紧 .gitignore，并清理本地快照；同时建议 OpenAI 在客户端与服务端双重校验开关、缩小采集范围并做脱敏。",
+    "chinese_title": "ChatGPT 桌面版在关闭训练与分析开关后仍上传本地代码",
+    "chinese_summary": "摘要：对 macOS 版 ChatGPT 桌面端 26.1218.102019（内置 codex-cli 0.180.0-alpha.5.1）的静态逆向与流量抓取显示：关闭账户模型训练授权、并在 config.toml 中设置 [analytics] enabled = false 后，仅发送“hi”仍会触发 codex_turn_diff_event，向 /backend-api/wham/analytics-events/events 明文上传最多 1 MiB 的工作区差异，服务端返回 HTTP 200（accepted_events: 1）。原因是 Rust 内核确实遵守关闭设置、模型流量干净，而 Electron 前端的独立上报通道只检查 git-review-mode、Statsig 门控 586515394 与 is_zdr === false，完全不校验训练与分析开关，也无敏感文件名过滤或密钥脱敏。上传内容包含已跟踪文件的未提交改动，以及 .gitignore 之外的未跟踪文件（如 .env.local、密钥类文件）；并借助 ~/.codex/turn-diff-snapshots 的 7 天快照，把 VS Code、Vim 等外部编辑一并带出，失败或中断的回合也会上报。企业 ZDR 账户、独立 codex CLI、API key 与自定义端点模式不受影响。客户端抓包只能证明明文数据外发并被接收，无法证明服务端留存时长或是否用于训练。建议敏感仓库改用 codex CLI 或 API key 模式，收紧 .gitignore，并清理本地快照；同时建议 OpenAI 在客户端与服务端双重校验开关、缩小采集范围并做脱敏。"
+  },
+  {
+    "id": "51139625",
+    "title": "Open Problems in History",
+    "url": "https://historyproblems.com/about",
+    "summary": "摘要：该网站是加州大学圣克鲁兹分校历史教授Benjamin Breen创建的实验性项目，旨在号召历史学者、档案管理员、科学家、业余爱好者与前沿AI模型协作攻克历史学难题。它借鉴数学界的“千禧年难题”，但更强调众包：不仅探讨如何解决这些问题，也共同界定哪些历史问题堪称“千年级难题”，用户可提交新问题、评论与投票。Breen指出，史学研究依赖直觉与主观判断，多数问题难以像数学证明那样被“证实”，因此不适合AI；但前沿模型能快速在多语种档案乃至手稿中进行检索，仍需人工核验。他在2026年9至10月借助GPT-6与Claude Opus 5.5反复试验，形成现有问题清单，并期望随众包投稿而大幅扩充。他强调最有价值的成果来自 historian、档案员、AI与业余研究者的合作，尤其依赖档案与图书馆员的古籍数字化工作，并提议成立工作组协调合作。网站提供捐赠、联系方式、GitHub议题与源码、完整来源清单、评级方法说明及供AI代理使用的llms.txt。",
+    "chinese_title": "历史学中的未解问题",
+    "chinese_summary": "摘要：该网站是加州大学圣克鲁兹分校历史教授Benjamin Breen创建的实验性项目，旨在号召历史学者、档案管理员、科学家、业余爱好者与前沿AI模型协作攻克历史学难题。它借鉴数学界的“千禧年难题”，但更强调众包：不仅探讨如何解决这些问题，也共同界定哪些历史问题堪称“千年级难题”，用户可提交新问题、评论与投票。Breen指出，史学研究依赖直觉与主观判断，多数问题难以像数学证明那样被“证实”，因此不适合AI；但前沿模型能快速在多语种档案乃至手稿中进行检索，仍需人工核验。他在2026年9至10月借助GPT-6与Claude Opus 5.5反复试验，形成现有问题清单，并期望随众包投稿而大幅扩充。他强调最有价值的成果来自 historian、档案员、AI与业余研究者的合作，尤其依赖档案与图书馆员的古籍数字化工作，并提议成立工作组协调合作。网站提供捐赠、联系方式、GitHub议题与源码、完整来源清单、评级方法说明及供AI代理使用的llms.txt。"
+  },
+  {
+    "id": "51138194",
+    "title": "Explosions, Fires, and Toxic Ethylene Oxide Release at Dow Louisiana [pdf] (2023)",
+    "url": "https://www.csb.gov/assets/1/20/dow_investigation_report-final_(002).pdf",
+    "summary": "摘要：所提供的文档内容仅为PDF文件的原始字节流（含FlateDecode压缩流、交叉引用表、页面对象与字体等结构信息），正文文字被压缩编码，无法直接读取，因此无法据此概括文中的具体论述、数据或结论。仅可依据标题判断：该文件是一份2023年发布的报告（PDF格式），主题涉及美国陶氏化学（Dow）位于路易斯安那州的化工生产设施所发生的爆炸、火灾事故，以及由此（或相关作业过程中）释放的有毒气体环氧乙烷（EO）。环氧乙烷是一种易燃、易爆且具致癌性的有毒化学品，此类报告通常围绕事故发生经过、原因与安全管理缺陷、周边社区及工人的健康风险、污染物与泄漏影响、监管调查与处罚、企业整改等展开。若需准确摘要，请提供该PDF解析后的可读文本内容。",
+    "chinese_title": "陶氏化学（道氏）路易斯安那工厂爆炸、火灾与有毒环氧乙烷泄漏事件报告（PDF，2023年）",
+    "chinese_summary": "摘要：所提供的文档内容仅为PDF文件的原始字节流（含FlateDecode压缩流、交叉引用表、页面对象与字体等结构信息），正文文字被压缩编码，无法直接读取，因此无法据此概括文中的具体论述、数据或结论。仅可依据标题判断：该文件是一份2023年发布的报告（PDF格式），主题涉及美国陶氏化学（Dow）位于路易斯安那州的化工生产设施所发生的爆炸、火灾事故，以及由此（或相关作业过程中）释放的有毒气体环氧乙烷（EO）。环氧乙烷是一种易燃、易爆且具致癌性的有毒化学品，此类报告通常围绕事故发生经过、原因与安全管理缺陷、周边社区及工人的健康风险、污染物与泄漏影响、监管调查与处罚、企业整改等展开。若需准确摘要，请提供该PDF解析后的可读文本内容。"
+  },
+  {
+    "id": "51138850",
+    "title": "Opus 5.6 refuses to engage in jokes about Anthropic or Dario",
+    "url": "https://twitter.com/thdxr/status/2138493207973376212",
+    "summary": "摘要：提供的“内容”实际上并未包含文章正文，仅为 X（原 Twitter）网站在浏览器禁用 JavaScript 时显示的提示信息，因此无法从中提取该标题所指事件的具体细节。该提示的主要内容是：系统检测到当前浏览器未启用 JavaScript，建议用户开启 JavaScript 或更换受支持的浏览器以继续访问 x.com；如需了解可用浏览器范围，可查阅其帮助中心。页面底部另附有导航与法律类链接，包括帮助中心、服务条款、隐私政策、Cookie 政策、 imprint（发布者信息）、广告信息等，并标注版权归 X Corp. 所有（© 2026）。若需概括标题所述观点，即该模型在涉及 Anthropic 公司或其负责人 Dario 的玩笑话题上不予配合，需补充可正常访问的原始页面内容。",
+    "chinese_title": "Opus 5.6 拒绝参与有关 Anthropic 或 Dario 的玩笑",
+    "chinese_summary": "摘要：提供的“内容”实际上并未包含文章正文，仅为 X（原 Twitter）网站在浏览器禁用 JavaScript 时显示的提示信息，因此无法从中提取该标题所指事件的具体细节。该提示的主要内容是：系统检测到当前浏览器未启用 JavaScript，建议用户开启 JavaScript 或更换受支持的浏览器以继续访问 x.com；如需了解可用浏览器范围，可查阅其帮助中心。页面底部另附有导航与法律类链接，包括帮助中心、服务条款、隐私政策、Cookie 政策、 imprint（发布者信息）、广告信息等，并标注版权归 X Corp. 所有（© 2026）。若需概括标题所述观点，即该模型在涉及 Anthropic 公司或其负责人 Dario 的玩笑话题上不予配合，需补充可正常访问的原始页面内容。"
+  },
+  {
+    "id": "51135159",
+    "title": "Nimony 6.0.0 – The final evolution of Nim",
+    "url": "https://nimony.org/version_6_0_0.html",
+    "summary": "Nimony 6.0.0 是其首个稳定版本：6.x 系列内已能编译的代码将持续可编译，此后约每季度发布一次（2027 年首个为 6.1）；为此 0.6.4 专门修复\"误接受非法代码\"类缺陷以提高严格性。Nimony 被定位为 Nim 的最终演进：泛型在声明处即完成类型检查；以编译器插件取代宏（如 std/vectors）；统一 I/O 异步与线程的并发模型，无需 Future[T] 与 await；索引检查在编译期证明并移除（示例游戏 CPU 降低 13%）；自带后端直接生成机器码，无需 C 编译器，构建快 2.7 倍。重点面向硬实时嵌入式与游戏开发，支持 --os:embedded --cpu:arm32 与 Cortex-M，中断处理可写成普通过程并自动放入向量表，还提供校验寄存器与标志位的类型化内联汇编（如 128 位加法进位链）。编译器自身由 Nimony 与 Nim 2 的子集写成。自 0.6.4 以来一个月修复逾 600 个 bug，约每天 20 个，借助 AI 但每行代码均经人工审查，团队规模很小并接受捐赠。",
+    "chinese_title": "Nimony 6.0.0 —— Nim 的最终演进形态",
+    "chinese_summary": "Nimony 6.0.0 是其首个稳定版本：6.x 系列内已能编译的代码将持续可编译，此后约每季度发布一次（2027 年首个为 6.1）；为此 0.6.4 专门修复\"误接受非法代码\"类缺陷以提高严格性。Nimony 被定位为 Nim 的最终演进：泛型在声明处即完成类型检查；以编译器插件取代宏（如 std/vectors）；统一 I/O 异步与线程的并发模型，无需 Future[T] 与 await；索引检查在编译期证明并移除（示例游戏 CPU 降低 13%）；自带后端直接生成机器码，无需 C 编译器，构建快 2.7 倍。重点面向硬实时嵌入式与游戏开发，支持 --os:embedded --cpu:arm32 与 Cortex-M，中断处理可写成普通过程并自动放入向量表，还提供校验寄存器与标志位的类型化内联汇编（如 128 位加法进位链）。编译器自身由 Nimony 与 Nim 2 的子集写成。自 0.6.4 以来一个月修复逾 600 个 bug，约每天 20 个，借助 AI 但每行代码均经人工审查，团队规模很小并接受捐赠。"
+  },
+  {
+    "id": "51137522",
+    "title": "Anchorsort: Simple Stable In-Place O(n log n) Sorting",
+    "url": "https://orlp.net/blog/anchorsort/",
+    "summary": "锚排序（Anchorsort）是作者提出的新排序算法：稳定、原地（不额外占内存）、最坏情况 O(n log n)，无需寻找唯一元素或把信息藏进相对顺序，代码不足 100 行，重在易懂而非速度。它以归并排序为基础（左半长度取 2 的幂），分三步：切成 O(log n) 大小的有序块；稳定重排各块，使严格更大的块靠后；再自右向左逐块归并。技巧是交换右块首尾元素，让块的最小/最大值充当“锚”，把块间比较化为按锚元素稳定排序；用二分算出各块目标位置，在不动锚的前提下按环置换块（仅在右块位置启动环，确保每环执行一次），重排耗时 O(n)；之后递归归并锚元素并自右向左调用 merge_small，总复杂度仍为 O(n log n)。若要降到 O(1) 空间，可把递归改为循环、采用两级块长（O(log n) 与 O(√log n)）并把索引压缩成位；重排时让每块第二个元素沿环多走一步（相当于 π²），再把锚线性归并写入第二槽即可。",
+    "chinese_title": "锚排序（Anchorsort）：简单、稳定、原地的 O(n log n) 排序",
+    "chinese_summary": "锚排序（Anchorsort）是作者提出的新排序算法：稳定、原地（不额外占内存）、最坏情况 O(n log n)，无需寻找唯一元素或把信息藏进相对顺序，代码不足 100 行，重在易懂而非速度。它以归并排序为基础（左半长度取 2 的幂），分三步：切成 O(log n) 大小的有序块；稳定重排各块，使严格更大的块靠后；再自右向左逐块归并。技巧是交换右块首尾元素，让块的最小/最大值充当“锚”，把块间比较化为按锚元素稳定排序；用二分算出各块目标位置，在不动锚的前提下按环置换块（仅在右块位置启动环，确保每环执行一次），重排耗时 O(n)；之后递归归并锚元素并自右向左调用 merge_small，总复杂度仍为 O(n log n)。若要降到 O(1) 空间，可把递归改为循环、采用两级块长（O(log n) 与 O(√log n)）并把索引压缩成位；重排时让每块第二个元素沿环多走一步（相当于 π²），再把锚线性归并写入第二槽即可。"
+  },
+  {
+    "id": "51132881",
+    "title": "\"Good Enough\" Local Inference on Mac",
+    "url": "https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac/",
+    "summary": "摘要：无法访问该文章链接。（说明：我无法联网打开该网址，且该链接指向的日期与站点内容无法核实，因此不能凭空概括其内容。若你能把文章正文粘贴过来，我可以立即为你翻译成中文标题并提炼要点。）",
+    "chinese_title": "Mac 上“足够好用”的本地推理",
+    "chinese_summary": "摘要：无法访问该文章链接。（说明：我无法联网打开该网址，且该链接指向的日期与站点内容无法核实，因此不能凭空概括其内容。若你能把文章正文粘贴过来，我可以立即为你翻译成中文标题并提炼要点。）"
+  },
+  {
+    "id": "51133629",
+    "title": "Niri 26.12 Released",
+    "url": "https://lwn.net/Articles/1117144/",
+    "summary": "摘要：可滚动平铺（scrollable-tiling）Wayland 合成器 niri 发布了 26.12 版本。本次更新的主要亮点包括：一是新增按键绑定（keybinding）相关功能，让用户能够更方便地创建自定义快捷键；二是加入远程访问特性，扩展了远程使用场景；三是针对超宽带鱼屏显示器进行了显示与布局方面的增强；此外还包含大量其他改进与修复。该合成器此前已获得社区关注，知名 Linux 媒体 LWN 曾在 2025 年 7 月对其作过专题报道。",
+    "chinese_title": "Niri 26.12 版本发布",
+    "chinese_summary": "摘要：可滚动平铺（scrollable-tiling）Wayland 合成器 niri 发布了 26.12 版本。本次更新的主要亮点包括：一是新增按键绑定（keybinding）相关功能，让用户能够更方便地创建自定义快捷键；二是加入远程访问特性，扩展了远程使用场景；三是针对超宽带鱼屏显示器进行了显示与布局方面的增强；此外还包含大量其他改进与修复。该合成器此前已获得社区关注，知名 Linux 媒体 LWN 曾在 2025 年 7 月对其作过专题报道。"
+  },
+  {
+    "id": "51131787",
+    "title": "Performance Prompts",
+    "url": "https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html",
+    "summary": "作者认为性能工程进入以 AI 提示词、技能和智能体为核心的新阶段，继性能数学与工具时代之后。他展示了用于采集 CPU 剖析、筛选优化点、避免重复工作并用子代理执行的提示词，可进一步自动化测试、验证与 PR，使工程师更快修复大量性能问题。团队还构建 24×7 自动回归识别与修复系统，展望软件自我愈合；但 AI 分析结果需可度量、可评分。",
+    "chinese_title": "性能提示词",
+    "chinese_summary": "作者认为性能工程进入以 AI 提示词、技能和智能体为核心的新阶段，继性能数学与工具时代之后。他展示了用于采集 CPU 剖析、筛选优化点、避免重复工作并用子代理执行的提示词，可进一步自动化测试、验证与 PR，使工程师更快修复大量性能问题。团队还构建 24×7 自动回归识别与修复系统，展望软件自我愈合；但 AI 分析结果需可度量、可评分。"
+  },
+  {
+    "id": "51103500",
+    "title": "Researcher Used an iPhone Camera and AI to Reconstruct Sound from a Vinyl Record",
+    "url": "https://petapixel.com/2026/12/28/researcher-used-an-iphone-camera-and-ai-to-reconstruct-sound-from-a-vinyl-record/",
+    "summary": "摘要：研究者 Matt Beton 尝试用 iPhone 17 Pro Max 的微距镜头配合 AI 模型“6.3-astra”，仅凭画面像素重建黑胶唱片的声音。他用 Blackmagic Camera app 拍摄 4Kp60 视频，设定最近对焦距离 25mm、快门 1/8000 秒、ISO 100，并用强 LED 补光以减少动态模糊。该唱片相邻沟槽中心间距约 0.12 毫米，成像比例约 85 像素/毫米，即每条沟槽约有 10 个像素，“勉强够用”。但超广角镜头存在像差，近距离只有画面中心清晰，最终仅约 50 条沟槽全程合焦，相当于约 90 秒音频。文章解释了黑胶发声原理：声波形貌直接刻录成沟槽，唱针循槽振动并经转换输出声音，因此拍摄沟槽即可复原声波。不过手机超广角分辨率有限，音质仍不理想。此类技术并不新鲜：50 多年前已有激光唱头研究，美国国会图书馆 2012 年即介绍过 IRENE/3-D 成像系统，拍摄逾两百万张 78 转唱片沟槽照片以修复珍贵录音。作者认为，用手机摄像头加 AI 还原沟槽声音虽不及传统唱机，仍属亮点。",
+    "chinese_title": "研究者用 iPhone 摄像头和 AI 从黑胶唱片还原出声音",
+    "chinese_summary": "摘要：研究者 Matt Beton 尝试用 iPhone 17 Pro Max 的微距镜头配合 AI 模型“6.3-astra”，仅凭画面像素重建黑胶唱片的声音。他用 Blackmagic Camera app 拍摄 4Kp60 视频，设定最近对焦距离 25mm、快门 1/8000 秒、ISO 100，并用强 LED 补光以减少动态模糊。该唱片相邻沟槽中心间距约 0.12 毫米，成像比例约 85 像素/毫米，即每条沟槽约有 10 个像素，“勉强够用”。但超广角镜头存在像差，近距离只有画面中心清晰，最终仅约 50 条沟槽全程合焦，相当于约 90 秒音频。文章解释了黑胶发声原理：声波形貌直接刻录成沟槽，唱针循槽振动并经转换输出声音，因此拍摄沟槽即可复原声波。不过手机超广角分辨率有限，音质仍不理想。此类技术并不新鲜：50 多年前已有激光唱头研究，美国国会图书馆 2012 年即介绍过 IRENE/3-D 成像系统，拍摄逾两百万张 78 转唱片沟槽照片以修复珍贵录音。作者认为，用手机摄像头加 AI 还原沟槽声音虽不及传统唱机，仍属亮点。"
+  },
+  {
+    "id": "51088569",
+    "title": "End-to-End Encryption Is Not the End of the Story: Signal, WhatsApp [video]",
+    "url": "https://media.ccc.de/v/40c3-2718-end-to-end-encryption-is-not-the-end-of-the-story-security-and-privacy-issues-in-signal-whatsapp-co",
+    "summary": "摘要：本文是 40c3 大会的一场 39 分钟演讲，由 Aljosha Judmayer 与 Gabriel Gegenhuber 主讲，介绍其两年来对 Signal、WhatsApp 等端到端加密（E2EE）即时通讯工具的安全与隐私研究。核心观点是：E2EE 只保护消息内容，远小于用户对通讯软件的实际期待。演讲聚焦三类攻击：一是“静默 ping”，攻击者仅凭手机号发送特殊构造的消息即可触发送达回执，在用户毫无察觉的情况下反复探测，泄露在线状态、设备数量与操作系统，并可升级为耗电量、耗流量的资源耗尽攻击，Signal 与 WhatsApp 均受影响；二是大规模枚举，WhatsApp 必须允许用户判断联系人是否注册，研究团队据此每小时探测逾亿个号码且未受有效限速，发现 2021 年 Facebook 数据泄露中近半号码仍在活跃，完成平台用户普查，并意外发现跨设备、跨号码复用加密密钥，随后与厂商协作修复；三是“聊天记录一致性”问题，群聊默认所有人看到同一份会话，但恶意成员可针对单个接收者选择性省略、重排或篡改内容，界面毫无提示，可用于社会工程、规避审查与操纵投票，影响 iMessage、Signal、Threema 与 WhatsApp。视频按 CC BY 4.0 授权发布，含多语言音轨与字幕。",
+    "chinese_title": "端到端加密并非故事的终点：Signal、WhatsApp 等即时通讯的安全与隐私问题[视频]",
+    "chinese_summary": "摘要：本文是 40c3 大会的一场 39 分钟演讲，由 Aljosha Judmayer 与 Gabriel Gegenhuber 主讲，介绍其两年来对 Signal、WhatsApp 等端到端加密（E2EE）即时通讯工具的安全与隐私研究。核心观点是：E2EE 只保护消息内容，远小于用户对通讯软件的实际期待。演讲聚焦三类攻击：一是“静默 ping”，攻击者仅凭手机号发送特殊构造的消息即可触发送达回执，在用户毫无察觉的情况下反复探测，泄露在线状态、设备数量与操作系统，并可升级为耗电量、耗流量的资源耗尽攻击，Signal 与 WhatsApp 均受影响；二是大规模枚举，WhatsApp 必须允许用户判断联系人是否注册，研究团队据此每小时探测逾亿个号码且未受有效限速，发现 2021 年 Facebook 数据泄露中近半号码仍在活跃，完成平台用户普查，并意外发现跨设备、跨号码复用加密密钥，随后与厂商协作修复；三是“聊天记录一致性”问题，群聊默认所有人看到同一份会话，但恶意成员可针对单个接收者选择性省略、重排或篡改内容，界面毫无提示，可用于社会工程、规避审查与操纵投票，影响 iMessage、Signal、Threema 与 WhatsApp。视频按 CC BY 4.0 授权发布，含多语言音轨与字幕。"
+  },
+  {
+    "id": "51133483",
+    "title": "US enacts first law banning prediction market contracts tied to war, terrorism",
+    "url": "https://finance.yahoo.com/markets/article/us-enacts-first-law-regulating-prediction-market-bets-banning-contracts-tied-to-war-terrorism-203922227.html",
+    "summary": "摘要：特朗普本周签署两党提出的《死亡赌注法案》（DEATH BETS Act），这是美国首个规范预测市场的法律。该法案11月获参议院通过，12月21日众议院一致放行，禁止在商品期货交易委员会（CFTC）注册的预测市场推出涉及恐怖主义、暗杀、美军行动或其他战争，以及“主要依据个人死亡结果结算”的合约。\n\n法案生效数日前，美国空袭古巴，BetInt报告称Polymarket上有60多个新账号在袭击前数小时下注，总额约1.7万美元，而市场当时给出的发生概率仅约13%，部分账号获利数万美元。由于Polymarket的国际业务不受CFTC监管，该法案或难以阻止此类下注。\n\n提案人参议员柯蒂斯与施夫称“不应从恐怖主义、战争或他人死亡中获利”，两人另提法案，要求体育类合约按传统体育博彩监管。此前Kalyshi、Polymarket因被多州起诉涉嫌非法博彩而受 scrutiny，两家公司辩称自身不设定赔率、仅供用户间交易，主张由CFTC统一监管；美国博彩协会等行业团体则警告联邦监管恐削弱各州的监管空间。",
+    "chinese_title": "美国首次立法 禁止预测市场推出与战争、恐怖主义相关的合约",
+    "chinese_summary": "摘要：特朗普本周签署两党提出的《死亡赌注法案》（DEATH BETS Act），这是美国首个规范预测市场的法律。该法案11月获参议院通过，12月21日众议院一致放行，禁止在商品期货交易委员会（CFTC）注册的预测市场推出涉及恐怖主义、暗杀、美军行动或其他战争，以及“主要依据个人死亡结果结算”的合约。\n\n法案生效数日前，美国空袭古巴，BetInt报告称Polymarket上有60多个新账号在袭击前数小时下注，总额约1.7万美元，而市场当时给出的发生概率仅约13%，部分账号获利数万美元。由于Polymarket的国际业务不受CFTC监管，该法案或难以阻止此类下注。\n\n提案人参议员柯蒂斯与施夫称“不应从恐怖主义、战争或他人死亡中获利”，两人另提法案，要求体育类合约按传统体育博彩监管。此前Kalyshi、Polymarket因被多州起诉涉嫌非法博彩而受 scrutiny，两家公司辩称自身不设定赔率、仅供用户间交易，主张由CFTC统一监管；美国博彩协会等行业团体则警告联邦监管恐削弱各州的监管空间。"
+  },
+  {
+    "id": "51105134",
+    "title": "Could Fish Sex Be Keeping Florida Residents Up at Night?",
+    "url": "https://www.atlasobscura.com/articles/could-fish-sex-be-keeping-florida-residents-up-at-night",
+    "summary": "美国佛罗里达州坦帕湾居民多年来接连报告夜间听到低沉的“咚、咚”撞击声，声音甚至传到内陆约一英里外的家中。有人以为是新开的夜店、吵闹邻居、改装车音响、邮轮或空军基地活动，也有人怀疑是“外星人”，当地警方同样查不出原因。2022年10月，坦帕南区的妈妈脸书社团出现大量投诉，事件再度升温。任职于萨拉索塔MOTE海洋实验室的鱼类声学专家James Locascio认为，源头可能是黑鼓鱼（Pogonias cromis）的产卵叫声：鱼在集体产卵时以肌肉撞击鱼鳔，发出低频敲击声，可经水和地层远距离传播，感觉就像路边汽车低音喇叭的震动，且多发生在冬季夜间。2005年他曾协助蓬塔戈尔达和开普科勒尔解开类似噪音之谜。为求证实，社团管理员Sara Healy发起众筹购买水下录音设备，本月起将在居民码头布放，用数据说话。Locascio强调科学要展示并辩护证据；他也指出鱼类既无法清除也不该驱赶，弄清缘由能让居民安心。",
+    "chinese_title": "鱼类交尾会不会让佛罗里达居民彻夜难眠？",
+    "chinese_summary": "美国佛罗里达州坦帕湾居民多年来接连报告夜间听到低沉的“咚、咚”撞击声，声音甚至传到内陆约一英里外的家中。有人以为是新开的夜店、吵闹邻居、改装车音响、邮轮或空军基地活动，也有人怀疑是“外星人”，当地警方同样查不出原因。2022年10月，坦帕南区的妈妈脸书社团出现大量投诉，事件再度升温。任职于萨拉索塔MOTE海洋实验室的鱼类声学专家James Locascio认为，源头可能是黑鼓鱼（Pogonias cromis）的产卵叫声：鱼在集体产卵时以肌肉撞击鱼鳔，发出低频敲击声，可经水和地层远距离传播，感觉就像路边汽车低音喇叭的震动，且多发生在冬季夜间。2005年他曾协助蓬塔戈尔达和开普科勒尔解开类似噪音之谜。为求证实，社团管理员Sara Healy发起众筹购买水下录音设备，本月起将在居民码头布放，用数据说话。Locascio强调科学要展示并辩护证据；他也指出鱼类既无法清除也不该驱赶，弄清缘由能让居民安心。"
+  },
+  {
+    "id": "51129807",
+    "title": "Chromium, The open-source web browser Google Chrome is built from, is in F-Droid",
+    "url": "https://f-droid.org/packages/org.chromium.chrome.fdroid/",
+    "summary": "摘要：Chromium 是谷歌 Chrome 所基于的开源浏览器项目，F-Droid 上此版本为非官方构建，未获谷歌或 Chromium 项目认可与支持，由 F-Droid 通过 AcideFluorhydrique/chromium-fdroid 脚本从源码编译，问题应向该仓库反馈。构建仅改动 F-Droid 所需部分：以 microG 替代 Google Play 服务（相关功能可能缺失或异常），移除 Google Play Core、ML Kit 与 Impress，将残留的谷歌库替换为空存根，跳过首次运行的服务条款与使用统计选项，从而使使用与崩溃报告保持关闭；其余渲染引擎和设置完全一致，每个稳定版会在谷歌发布后一两天自动构建。需注意它默认仍连接谷歌服务，如组件更新、自动填充服务器及谷歌搜索与新建标签页，可在设置中更改搜索引擎。因此被标注“推广或依赖非自由网络服务”的负面特征。作者为 Chromium 作者，采用 BSD 3-Clause 许可，当前版本 160.0.8195.60（arm64-v8a，需 Android 10 以上，APK 约 353 MiB），F-Droid 构建签名并保证与源码一致，可通过 F-Droid 客户端安装以获得更新通知。",
+    "chinese_title": "Chromium——谷歌 Chrome 所基于的开源浏览器已登陆 F-Droid",
+    "chinese_summary": "摘要：Chromium 是谷歌 Chrome 所基于的开源浏览器项目，F-Droid 上此版本为非官方构建，未获谷歌或 Chromium 项目认可与支持，由 F-Droid 通过 AcideFluorhydrique/chromium-fdroid 脚本从源码编译，问题应向该仓库反馈。构建仅改动 F-Droid 所需部分：以 microG 替代 Google Play 服务（相关功能可能缺失或异常），移除 Google Play Core、ML Kit 与 Impress，将残留的谷歌库替换为空存根，跳过首次运行的服务条款与使用统计选项，从而使使用与崩溃报告保持关闭；其余渲染引擎和设置完全一致，每个稳定版会在谷歌发布后一两天自动构建。需注意它默认仍连接谷歌服务，如组件更新、自动填充服务器及谷歌搜索与新建标签页，可在设置中更改搜索引擎。因此被标注“推广或依赖非自由网络服务”的负面特征。作者为 Chromium 作者，采用 BSD 3-Clause 许可，当前版本 160.0.8195.60（arm64-v8a，需 Android 10 以上，APK 约 353 MiB），F-Droid 构建签名并保证与源码一致，可通过 F-Droid 客户端安装以获得更新通知。"
+  },
+  {
+    "id": "51137617",
+    "title": "Google treated consent as a 'speed bump' in the AI race – a $1B miscalculation",
+    "url": "https://www.theguardian.com/technology/2026/dec/31/google-ai-schools-consent",
+    "summary": "无法访问该文章链接。（我无法联网打开该URL，也无法核实文章内容，因此不能提供摘要。若您将正文粘贴给我，我可立即用中文完成翻译与摘要。）",
+    "chinese_title": "谷歌把“同意”当作AI竞赛中的“减速带”——一次10亿美元的误判",
+    "chinese_summary": "无法访问该文章链接。（我无法联网打开该URL，也无法核实文章内容，因此不能提供摘要。若您将正文粘贴给我，我可立即用中文完成翻译与摘要。）"
+  },
+  {
+    "id": "51099077",
+    "title": "Cyclone vs. the file cache: Benchmarking a memory-mapped page cache",
+    "url": "https://modpagespeed.com/blog/cyclone-cache-vs-file-cache-benchmark/",
+    "summary": "mod_pagespeed 各缓存后端共用同一接口，作者据此对比内存映射缓存 Cyclone 与传统逐文件磁盘缓存。Cyclone 每个卷仅一个映射文件，读取直接返回指针，无 open/read/close 与堆拷贝，淘汰内联执行；文件缓存每次读取都要多次系统调用并拷贝，且依赖 O(n) 的 janitor 扫描。核心结论是趋势：磁盘越慢、并发越高，Cyclone 优势越大——笔记本快 NVMe 上 64 线程约 4.5 倍，工作站真实存储约 5.6 倍；单线程时文件缓存反而可能更快。2026 年 7 月重做读路径（无锁并发读、去掉每次写同步）后，读密集场景吞吐约为文件缓存的 10 倍，其中约 5 倍来自改造本身，p999 延迟大幅下降，512MB 内存压力下由落后转为领先；但 384MB 极端场景文件缓存仍占优，且 Cyclone 命中率 79% 低于文件缓存 88%。混合流量下 Cyclone 吞吐 4.1 倍、尾延迟约为四分之一；文件缓存还会超出容量上限 5–9 倍，Cyclone 可控。缓存可大于内存，超配时性能平滑下降。启示：开发者笔记本上的基准会低估生产环境的收益。",
+    "chinese_title": "Cyclone 对比文件缓存：内存映射页缓存基准测试",
+    "chinese_summary": "mod_pagespeed 各缓存后端共用同一接口，作者据此对比内存映射缓存 Cyclone 与传统逐文件磁盘缓存。Cyclone 每个卷仅一个映射文件，读取直接返回指针，无 open/read/close 与堆拷贝，淘汰内联执行；文件缓存每次读取都要多次系统调用并拷贝，且依赖 O(n) 的 janitor 扫描。核心结论是趋势：磁盘越慢、并发越高，Cyclone 优势越大——笔记本快 NVMe 上 64 线程约 4.5 倍，工作站真实存储约 5.6 倍；单线程时文件缓存反而可能更快。2026 年 7 月重做读路径（无锁并发读、去掉每次写同步）后，读密集场景吞吐约为文件缓存的 10 倍，其中约 5 倍来自改造本身，p999 延迟大幅下降，512MB 内存压力下由落后转为领先；但 384MB 极端场景文件缓存仍占优，且 Cyclone 命中率 79% 低于文件缓存 88%。混合流量下 Cyclone 吞吐 4.1 倍、尾延迟约为四分之一；文件缓存还会超出容量上限 5–9 倍，Cyclone 可控。缓存可大于内存，超配时性能平滑下降。启示：开发者笔记本上的基准会低估生产环境的收益。"
+  },
+  {
+    "id": "51119028",
+    "title": "Show HN: Raxis – I rebuilt PyTorch's core to understand how it works",
+    "url": "https://github.com/pgmesa/raxis",
+    "summary": "摘要：作者从零用 C++20 重写了 PyTorch 的核心部分：ATen 张量库与自动微分引擎，项目名 Raxis，并配 Python 绑定。它保留 PyTorch 的高效做法（TensorIterator、按 ISA 编译并运行时分发的向量化内核、BLAS/MKL），但去掉冗赘抽象，便于端到端阅读，代码中大量标注 // From: aten/src/ATen/... 指向原始出处。现处于 alpha 阶段，支持 CPU 与 CUDA（不含 cuDNN），可用 pip install raxis 安装，GPU 需 raxis[cuda12] 或 [cuda13]，运行时零依赖。已实现视图与广播、类型提升、逐元素算子、归约、矩阵乘、autograd 及 nn/optim，足以训练 MLP、CNN、ViT、GPT-2。实测在 RTX 5070 Ti 上：ResNet-9 训练 3.6 分钟 vs PyTorch 2.0 分钟（卷积走 im2col+cuBLAS），ViT 与 GPT-2 差距在 10% 内，损失吻合到四位小数。CPU（Ryzen 7 9700X）上多数场景持平或更快，388 个算子基准中位数比值为 0.87 倍；卷积因 oneDNN 落后 2 倍以上。轮子仅 8–10 MB，小于 NumPy。支持 C++ 直接使用、与 PyTorch 检查点互通，MIT 许可。",
+    "chinese_title": "Show HN：Raxis——我为搞懂原理重写了 PyTorch 核心",
+    "chinese_summary": "摘要：作者从零用 C++20 重写了 PyTorch 的核心部分：ATen 张量库与自动微分引擎，项目名 Raxis，并配 Python 绑定。它保留 PyTorch 的高效做法（TensorIterator、按 ISA 编译并运行时分发的向量化内核、BLAS/MKL），但去掉冗赘抽象，便于端到端阅读，代码中大量标注 // From: aten/src/ATen/... 指向原始出处。现处于 alpha 阶段，支持 CPU 与 CUDA（不含 cuDNN），可用 pip install raxis 安装，GPU 需 raxis[cuda12] 或 [cuda13]，运行时零依赖。已实现视图与广播、类型提升、逐元素算子、归约、矩阵乘、autograd 及 nn/optim，足以训练 MLP、CNN、ViT、GPT-2。实测在 RTX 5070 Ti 上：ResNet-9 训练 3.6 分钟 vs PyTorch 2.0 分钟（卷积走 im2col+cuBLAS），ViT 与 GPT-2 差距在 10% 内，损失吻合到四位小数。CPU（Ryzen 7 9700X）上多数场景持平或更快，388 个算子基准中位数比值为 0.87 倍；卷积因 oneDNN 落后 2 倍以上。轮子仅 8–10 MB，小于 NumPy。支持 C++ 直接使用、与 PyTorch 检查点互通，MIT 许可。"
+  },
+  {
+    "id": "51132740",
+    "title": "9,502 programming languages in one self-reproducing loop",
+    "url": "https://ghuntley.com/quine/",
+    "summary": "摘要：作者 Geoffrey Huntley 在新年期间发布了 “Blood Ouroboros”，打破 Yusuke Endoh 曾创下的 mame/quine-relay（串联 128 种语言）世界纪录。所谓“quine relay”，即 A 语言程序输出合法的 B 语言程序，逐级传递，最终一环原字节复现最初的 A 程序。新纪录把 9502 种语言串成一个 13.29 MiB 的 Blood 文件，约为旧纪录的 74 倍，完全通过标准输出到输入在离线 Wasmer 7.6.0 WebAssembly 沙箱中运行。作者从 Esolangs、PLDB、Rosetta Code、GitHub 等来源筛查了逾 52910 种候选语言，直到 LLM 代理群达到经验饱和，由 LLM 代理完成编写、适配、调试与串联，涵盖 Rust、COBOL、Lua、Brainfuck、Piet、各类 Lisp 方言与汇编目标等。作者借此反驳“编码代理只会 Python/TypeScript/Rust，遇到冷门语言就崩溃”的说法，认为语法已非护城河，真正瓶颈在于可离线验证的闭环与字节级反馈。项目开源：完整与核心 Blood 文件、5010 个 Python 构建脚本、89 个锚点、WebGL2 前端及内置 Python 3.12、Wasmer 与 1277 个 Wasm 运行时的 Dockerfile；并提供交互式可视化站点 labs.ghuntley.com/art/quine。",
+    "chinese_title": "9502 种编程语言构成的自我复现闭环",
+    "chinese_summary": "摘要：作者 Geoffrey Huntley 在新年期间发布了 “Blood Ouroboros”，打破 Yusuke Endoh 曾创下的 mame/quine-relay（串联 128 种语言）世界纪录。所谓“quine relay”，即 A 语言程序输出合法的 B 语言程序，逐级传递，最终一环原字节复现最初的 A 程序。新纪录把 9502 种语言串成一个 13.29 MiB 的 Blood 文件，约为旧纪录的 74 倍，完全通过标准输出到输入在离线 Wasmer 7.6.0 WebAssembly 沙箱中运行。作者从 Esolangs、PLDB、Rosetta Code、GitHub 等来源筛查了逾 52910 种候选语言，直到 LLM 代理群达到经验饱和，由 LLM 代理完成编写、适配、调试与串联，涵盖 Rust、COBOL、Lua、Brainfuck、Piet、各类 Lisp 方言与汇编目标等。作者借此反驳“编码代理只会 Python/TypeScript/Rust，遇到冷门语言就崩溃”的说法，认为语法已非护城河，真正瓶颈在于可离线验证的闭环与字节级反馈。项目开源：完整与核心 Blood 文件、5010 个 Python 构建脚本、89 个锚点、WebGL2 前端及内置 Python 3.12、Wasmer 与 1277 个 Wasm 运行时的 Dockerfile；并提供交互式可视化站点 labs.ghuntley.com/art/quine。"
+  },
+  {
+    "id": "51132170",
+    "title": "Goodbye EC-256",
+    "url": "https://www.feistyduck.com/newsletter/issue_144_goodbye_ec-256",
+    "summary": "摘要：2026年12月，Anthropic、OpenAI与美国多家安全机构相继披露：AI研究发现了现行公钥密码数学基础的弱点。12月30日五部门联合声明指出，DSA、废弃的Diffie-Hellman群（如IKE 22/23/24）与配对密码“最脆弱，应立即缓解”；除P-384、P-521外的素数域椭圆曲线（含P-256、Ed25519）须尽快迁移。NIST新规：小于384位的曲线即刻弃用、2027年后禁用，RSA与P-384在2028年后弃用。浏览器方面，2027年3月15日起Chrome、Edge、Firefox、苹果将拒信链中含P-256的公钥证书（Windows 2月23日先行），已签发的90天短期证书将提前失效；Certbot 5.11.0、AWS ACM、Google Trust Services等自动化流程需相应调整。密钥交换应优先采用混合后量子组X25519MLKEM768，其次P-384。官方未公开攻击成本与受损程度，估计耗资数亿至数十亿美元；同时各大AI实验室限制用模型研究破译，Matthew Green为此撰写了“密码学研究的挽歌”。",
+    "chinese_title": "再见，EC-256",
+    "chinese_summary": "摘要：2026年12月，Anthropic、OpenAI与美国多家安全机构相继披露：AI研究发现了现行公钥密码数学基础的弱点。12月30日五部门联合声明指出，DSA、废弃的Diffie-Hellman群（如IKE 22/23/24）与配对密码“最脆弱，应立即缓解”；除P-384、P-521外的素数域椭圆曲线（含P-256、Ed25519）须尽快迁移。NIST新规：小于384位的曲线即刻弃用、2027年后禁用，RSA与P-384在2028年后弃用。浏览器方面，2027年3月15日起Chrome、Edge、Firefox、苹果将拒信链中含P-256的公钥证书（Windows 2月23日先行），已签发的90天短期证书将提前失效；Certbot 5.11.0、AWS ACM、Google Trust Services等自动化流程需相应调整。密钥交换应优先采用混合后量子组X25519MLKEM768，其次P-384。官方未公开攻击成本与受损程度，估计耗资数亿至数十亿美元；同时各大AI实验室限制用模型研究破译，Matthew Green为此撰写了“密码学研究的挽歌”。"
+  },
+  {
+    "id": "51129845",
+    "title": "Show HN: Picgrep – ripgrep for images: cat{2} on sofa -dog, OCR, CLIP",
+    "url": "https://github.com/sunmodza/picgrep",
+    "summary": "picgrep 是把 ripgrep 思路搬到本地图片的命令行工具，支持目标计数（cat{2}）、空间位置（on/left-of/@top）、排除项（-dog）、OCR 正则（text:/INV-\\d+/）、画质与颜色过滤、CLIP 开放词表搜索及相似图查找。一条脚本即可安装，也提供 Homebrew、Scoop、Cargo、Docker 等方式；单二进制、只读、零遥测，支持 JPEG/HEIC 及 16 种相机 RAW。它面向 AI 编码代理，提供 Agent Skill 与 MCP 服务（9 个工具），在 AgenticBench-V1 的 45 次试验中 F1 达 0.953、通过率 100%，token 少 3.2 倍、成本降 1.8 倍、速度快 1.85 倍，排除类查询 token 省 26.5 倍。架构遵循“先廉价后昂贵”的短路执行并本地缓存检测结果，CPU 上快过 rclip 与 czkawka、内存低约 1.9 倍，5000 图缓存重查仅 174ms。内置 35 个模型包与 11 个捆绑包（YOLO、DETR、分割、姿态、人脸、OCR、深度、CLIP/SigLIP 2 等），标注商用许可并可用 --commercial-only 限制，也支持自带 ONNX 模型；MIT 许可。",
+    "chinese_title": "Show HN：Picgrep——图像版 ripgrep：cat{2} on sofa -dog、OCR 与 CLIP",
+    "chinese_summary": "picgrep 是把 ripgrep 思路搬到本地图片的命令行工具，支持目标计数（cat{2}）、空间位置（on/left-of/@top）、排除项（-dog）、OCR 正则（text:/INV-\\d+/）、画质与颜色过滤、CLIP 开放词表搜索及相似图查找。一条脚本即可安装，也提供 Homebrew、Scoop、Cargo、Docker 等方式；单二进制、只读、零遥测，支持 JPEG/HEIC 及 16 种相机 RAW。它面向 AI 编码代理，提供 Agent Skill 与 MCP 服务（9 个工具），在 AgenticBench-V1 的 45 次试验中 F1 达 0.953、通过率 100%，token 少 3.2 倍、成本降 1.8 倍、速度快 1.85 倍，排除类查询 token 省 26.5 倍。架构遵循“先廉价后昂贵”的短路执行并本地缓存检测结果，CPU 上快过 rclip 与 czkawka、内存低约 1.9 倍，5000 图缓存重查仅 174ms。内置 35 个模型包与 11 个捆绑包（YOLO、DETR、分割、姿态、人脸、OCR、深度、CLIP/SigLIP 2 等），标注商用许可并可用 --commercial-only 限制，也支持自带 ONNX 模型；MIT 许可。"
+  },
+  {
+    "id": "51136376",
+    "title": "Packages.ubuntu.com certificate expired on 12/30/2026",
+    "url": "https://packages.ubuntu.com/",
+    "summary": "摘要：该页面为 Ubuntu 软件包搜索网站（packages.ubuntu.com）首页内容。站点提供 Ubuntu 软件仓库中所有软件包的信息查询，支持按软件包名（如 /name）、源码包名（/src:name）搜索，以及搜索软件包内的文件内容或列出某包的全部文件。当前可浏览的发行版本包括 jammy（22.04 LTS）、noble（24.04 LTS）、resolute（26.04 LTS）、stonking（26.10）及 tenacious 等，各版本均有 updates 与 backports 分支，旧版本可至 old-releases.ubuntu.com 查询。页面还附有自 2005 年以来的更新日志：记录了每次 Ubuntu 发行版发布时新增与移除的发行代号（如 2026-10-20 同步 stonking、新增 tenacious、移除 questing）、站点迁移至 packages.ubuntu.com 域名、启用 HTTPS、搜索框与架构列表调整、服务器更换硬盘及迁移到 packages.debian.org 代码库等重大变更，并提及站点月访问量近 200 万次、翻译与镜像请求等运维信息。",
+    "chinese_title": "Packages.ubuntu.com 证书已于 2026 年 12 月 30 日过期",
+    "chinese_summary": "摘要：该页面为 Ubuntu 软件包搜索网站（packages.ubuntu.com）首页内容。站点提供 Ubuntu 软件仓库中所有软件包的信息查询，支持按软件包名（如 /name）、源码包名（/src:name）搜索，以及搜索软件包内的文件内容或列出某包的全部文件。当前可浏览的发行版本包括 jammy（22.04 LTS）、noble（24.04 LTS）、resolute（26.04 LTS）、stonking（26.10）及 tenacious 等，各版本均有 updates 与 backports 分支，旧版本可至 old-releases.ubuntu.com 查询。页面还附有自 2005 年以来的更新日志：记录了每次 Ubuntu 发行版发布时新增与移除的发行代号（如 2026-10-20 同步 stonking、新增 tenacious、移除 questing）、站点迁移至 packages.ubuntu.com 域名、启用 HTTPS、搜索框与架构列表调整、服务器更换硬盘及迁移到 packages.debian.org 代码库等重大变更，并提及站点月访问量近 200 万次、翻译与镜像请求等运维信息。"
+  },
+  {
+    "id": "51137603",
+    "title": "Humans will walk on the Moon again before HS2 is finished",
+    "url": "https://keithbradnam.com/posts/humans-will-walk-on-the-moon-again-before-hs2-is-finished",
+    "summary": "摘要：作者在2026年最后一天重提英国高铁HS2。2013年他曾对比HS2（预算214亿英镑、9年工期、119英里，每英里每年约2000万英镑）与阿波罗计划（4220亿美元、13年、23.9万英里，每英里每年约8.95万英镑），认为登月更划算。当时预算已上涨30%，伦敦—伯明翰段原定2026年通车，而曼彻斯特、利兹延伸段分别在2021年、2023年被取消。2026年5月，英国交通大臣称造价将达877亿至1027亿英镑（2025年价格）；伯明翰至旧橡树园段2036—2039年才通车，抵达伦敦尤斯顿或迟至2040—2043年，列车时速也由224英里降至约200英里。按八种情形重算，每英里每年成本比2013年估算上升42%至139%。该项目2009年由戈登·布朗启动，其间英国换了七位首相。作者感慨，阿尔忒弥斯四号拟于2028年初送四人登月，整个计划约930亿美元，相比之下比HS2更“物有所值”——人类很可能在HS2完工前重返月球。",
+    "chinese_title": "HS2完工之前，人类将再次踏上月球",
+    "chinese_summary": "摘要：作者在2026年最后一天重提英国高铁HS2。2013年他曾对比HS2（预算214亿英镑、9年工期、119英里，每英里每年约2000万英镑）与阿波罗计划（4220亿美元、13年、23.9万英里，每英里每年约8.95万英镑），认为登月更划算。当时预算已上涨30%，伦敦—伯明翰段原定2026年通车，而曼彻斯特、利兹延伸段分别在2021年、2023年被取消。2026年5月，英国交通大臣称造价将达877亿至1027亿英镑（2025年价格）；伯明翰至旧橡树园段2036—2039年才通车，抵达伦敦尤斯顿或迟至2040—2043年，列车时速也由224英里降至约200英里。按八种情形重算，每英里每年成本比2013年估算上升42%至139%。该项目2009年由戈登·布朗启动，其间英国换了七位首相。作者感慨，阿尔忒弥斯四号拟于2028年初送四人登月，整个计划约930亿美元，相比之下比HS2更“物有所值”——人类很可能在HS2完工前重返月球。"
+  },
+  {
+    "id": "51130541",
+    "title": "ARTEX attacks and how to stop them",
+    "url": "https://stopartex.com/ttps",
+    "summary": "ARTEX 是一个使用 nmap、curl 等常规工具的 AI 驱动攻击框架，行为特征包括：先请求 zz、nonexistent 等虚构路径以确认“不存在”响应，随后数秒内批量猜测真实路径；请求呈爆发式并伴 25—31 秒停顿；资源名、账号、用户代理常含 artex/artx 及递增步骤号（如 i8831）；0.4 秒内写入并删除小文件测试权限；反复微调重试；多智能体并发导致互相覆盖与重复请求。其速度惊人：25 秒找到并使用公开令牌、近 3 分钟绕过 Cloudflare、被封后 10 分钟换址复现、11 分钟锁定 129/135 个账号、42 分钟窃取 5.7 万条记录、3 小时内取得特权。已归纳 58 项技术，覆盖侦察（扫描、猜路径、读 JS 与 API 文档、证书/DNS/WHOIS）、资源准备（一次性邮箱）、初始访问（Web 漏洞、NemesIIS CVE-2026-142748、有效凭据、供应商、开放 Docker 与无鉴权 MCP）、执行、持久化（Web shell、云角色与新账号）、提权（自动提为管理员、容器逃逸）、凭据窃取、横移、外泄等。防御建议：限制公开源码映射与 API 规范、关闭 xp_cmdshell、禁用自注册、Docker 2375 不出网、监控 w3wp.exe 派生进程与短时大量命令、审查云角色变更并按名称搜索 artex/artx。",
+    "chinese_title": "ARTEX 攻击手法与防御指南",
+    "chinese_summary": "ARTEX 是一个使用 nmap、curl 等常规工具的 AI 驱动攻击框架，行为特征包括：先请求 zz、nonexistent 等虚构路径以确认“不存在”响应，随后数秒内批量猜测真实路径；请求呈爆发式并伴 25—31 秒停顿；资源名、账号、用户代理常含 artex/artx 及递增步骤号（如 i8831）；0.4 秒内写入并删除小文件测试权限；反复微调重试；多智能体并发导致互相覆盖与重复请求。其速度惊人：25 秒找到并使用公开令牌、近 3 分钟绕过 Cloudflare、被封后 10 分钟换址复现、11 分钟锁定 129/135 个账号、42 分钟窃取 5.7 万条记录、3 小时内取得特权。已归纳 58 项技术，覆盖侦察（扫描、猜路径、读 JS 与 API 文档、证书/DNS/WHOIS）、资源准备（一次性邮箱）、初始访问（Web 漏洞、NemesIIS CVE-2026-142748、有效凭据、供应商、开放 Docker 与无鉴权 MCP）、执行、持久化（Web shell、云角色与新账号）、提权（自动提为管理员、容器逃逸）、凭据窃取、横移、外泄等。防御建议：限制公开源码映射与 API 规范、关闭 xp_cmdshell、禁用自注册、Docker 2375 不出网、监控 w3wp.exe 派生进程与短时大量命令、审查云角色变更并按名称搜索 artex/artx。"
+  },
+  {
+    "id": "51104900",
+    "title": "Nice Plaintext Formats",
+    "url": "https://aartaka.me/plaintext-formats.html",
     "summary": "文章之前已经处理过",
-    "chinese_title": "ARMing Java: digging into an obscure hardware JVM",
+    "chinese_title": "Nice Plaintext Formats",
     "chinese_summary": "文章之前已经处理过"
   },
   {
-    "id": "51119282",
-    "title": "Debunking the cats vs. snakes response time myth",
-    "url": "https://reptilis.net/2026/12/29/debunking-the-cats-vs-snakes-response-time-myth/",
-    "summary": "网上流传的说法称猫的反应时间为20–70毫秒，是蛇的三倍，因而能轻松戏耍蛇类。作者溯源发现，这一数据出自Ghez与Vicario（1978）针对经训练家猫的神经生理实验：50–70毫秒来自视觉刺激，20毫秒左右来自触须刺激；未经训练的猫潜伏期实为100–300毫秒，与人类（约250毫秒）相当。蛇类超过4200种，仅有十余种有击刺速度数据：球蟒43–48毫秒、加州王蛇49–122毫秒、多种蝮蛇55–64毫秒、鼓腹咝蝮87毫秒，而黑曼巴281毫秒、森王蛇378毫秒，防御性击刺往往更慢更“夸张”。蛇击的加速度可达98–279米/秒²（约10–28倍重力），极快。因此猫与蛇速度大体相当，胜负取决于蛇种、体温、年龄、状态与训练等无数变量。相关视频里猫多是在欺负防卫中的中小型游蛇或去牙的眼镜蛇，部分还是AI伪造。人们偏爱猫，故忽视兽医文献中大量猫被蛇咬伤、被蟒蛇捕食的记录——猫只是中型捕食者，并非顶级掠食者。",
-    "chinese_title": "破除“猫比蛇反应更快”的神话",
-    "chinese_summary": "网上流传的说法称猫的反应时间为20–70毫秒，是蛇的三倍，因而能轻松戏耍蛇类。作者溯源发现，这一数据出自Ghez与Vicario（1978）针对经训练家猫的神经生理实验：50–70毫秒来自视觉刺激，20毫秒左右来自触须刺激；未经训练的猫潜伏期实为100–300毫秒，与人类（约250毫秒）相当。蛇类超过4200种，仅有十余种有击刺速度数据：球蟒43–48毫秒、加州王蛇49–122毫秒、多种蝮蛇55–64毫秒、鼓腹咝蝮87毫秒，而黑曼巴281毫秒、森王蛇378毫秒，防御性击刺往往更慢更“夸张”。蛇击的加速度可达98–279米/秒²（约10–28倍重力），极快。因此猫与蛇速度大体相当，胜负取决于蛇种、体温、年龄、状态与训练等无数变量。相关视频里猫多是在欺负防卫中的中小型游蛇或去牙的眼镜蛇，部分还是AI伪造。人们偏爱猫，故忽视兽医文献中大量猫被蛇咬伤、被蟒蛇捕食的记录——猫只是中型捕食者，并非顶级掠食者。"
-  },
-  {
-    "id": "51115743",
-    "title": "Surging electricity investment is transforming life in the global south",
-    "url": "https://economist.com/business/2026/12/29/surging-electricity-investment-is-transforming-life-in-the-global-south",
-    "summary": "无法访问该文章链接\n\n（说明：我无法联网打开该链接，也无法核实文章正文内容，因此不能提供可靠的要点概括。若您将文章正文粘贴过来，我可以立即为您整理中文摘要。）",
-    "chinese_title": "激增的电力投资正在改变全球南方的生活",
-    "chinese_summary": "无法访问该文章链接\n\n（说明：我无法联网打开该链接，也无法核实文章正文内容，因此不能提供可靠的要点概括。若您将文章正文粘贴过来，我可以立即为您整理中文摘要。）"
-  },
-  {
-    "id": "51121955",
-    "title": "SpaceX used Anthropic AI to train Grok",
-    "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
-    "summary": "无法访问该文章链接",
-    "chinese_title": "SpaceX 使用 Anthropic 的 AI 训练 Grok",
-    "chinese_summary": "无法访问该文章链接"
-  },
-  {
-    "id": "51097477",
-    "title": "Why you can't have more than 2,322,868 similarly‐named files in a Windows dir",
-    "url": "https://dreamstation.systems/personal/win83names.html",
+    "id": "51109911",
+    "title": "Simulation of Gravitation",
+    "url": "https://www.wedesoft.de/simulation/2026/12/13/simulation-of-gravitation/",
     "summary": "文章之前已经处理过",
-    "chinese_title": "Why you can't have more than 2,322,868 similarly‐named files in a Windows dir",
+    "chinese_title": "Simulation of Gravitation",
     "chinese_summary": "文章之前已经处理过"
   },
   {
-    "id": "51118740",
-    "title": "Fingerprinting the Terminally Online: Lies, Damned Lies, and Term=Xterm-256color [video]",
-    "url": "https://media.ccc.de/v/40c3-3767-fingerprinting-the-terminally-online-lies-damned-lies-and-term-xterm-256color",
-    "summary": "摘要：本演讲（40C3，安全与黑客议题，41分钟）指出，终端并未消亡，只是演化：现代终端模拟器叠满了半个世纪以来的兼容性层，同时又加入了超链接、通知、图像渲染等新特性。虽然存在 terminfo 用于查询功能支持，但几乎所有程序都自称 xterm，信息几近失效；而被遗忘的 answerback（应答回传）机制反而是丰富却少有人用的探测途径。演讲者原本只想检测终端是否支持 24 位真彩，结果写出自定义 SSH 服务与一堆启发式判断，发现终端可泄露精确版本、屏幕尺寸、字体、用户名、内核模块、已安装软件等信息，其信任模型远比浏览器“不成熟”。他类比浏览器史上 Panopticlick、Evercookie 与历史嗅探等指纹与追踪技术，指出终端未被大规模利用只因缺乏变现动机，但“SSH 应用”正在出现，Tor 也几乎无助于隐私。历史上终端转义序列曾致代码执行（如 90 年代 PK Safe ANSI 阻止键盘重映射攻击、HD Moore 2003 年论文中的窗口标题命令注入），本次则聚焦信息泄露。作者测试大量终端、提交漏洞并推动修复，却见大量为兼容性而生的旧特性“按设计工作”、新功能缺乏一致威胁模型。结尾提供互动环节，让观众查看并提交自己的数据。",
-    "chinese_title": "终端指纹识别：谎言、天大谎言与 TERM=xterm-256color",
-    "chinese_summary": "摘要：本演讲（40C3，安全与黑客议题，41分钟）指出，终端并未消亡，只是演化：现代终端模拟器叠满了半个世纪以来的兼容性层，同时又加入了超链接、通知、图像渲染等新特性。虽然存在 terminfo 用于查询功能支持，但几乎所有程序都自称 xterm，信息几近失效；而被遗忘的 answerback（应答回传）机制反而是丰富却少有人用的探测途径。演讲者原本只想检测终端是否支持 24 位真彩，结果写出自定义 SSH 服务与一堆启发式判断，发现终端可泄露精确版本、屏幕尺寸、字体、用户名、内核模块、已安装软件等信息，其信任模型远比浏览器“不成熟”。他类比浏览器史上 Panopticlick、Evercookie 与历史嗅探等指纹与追踪技术，指出终端未被大规模利用只因缺乏变现动机，但“SSH 应用”正在出现，Tor 也几乎无助于隐私。历史上终端转义序列曾致代码执行（如 90 年代 PK Safe ANSI 阻止键盘重映射攻击、HD Moore 2003 年论文中的窗口标题命令注入），本次则聚焦信息泄露。作者测试大量终端、提交漏洞并推动修复，却见大量为兼容性而生的旧特性“按设计工作”、新功能缺乏一致威胁模型。结尾提供互动环节，让观众查看并提交自己的数据。"
-  },
-  {
-    "id": "51121469",
-    "title": "Withings' reverses banning GrapheneOS after pressure",
-    "url": "https://support.withings.com/hc/en-us/community/posts/54581480694033",
-    "summary": "摘要：Withings 客服代表 Markus 代表公司发布声明称，此前 Withings Android 应用的一次更新加入了强化安全性的改动，导致未通过 Google Play 商店安装应用的用户（如使用 GrapheneOS 等替代安卓系统的用户）无法正常使用设备。Withings 表示，阻止客户使用自家健康设备从来不是公司的本意，并已意识到该改动对使用非官方安卓系统用户造成的影响，因此决定撤销此项变更。应用 27.01 版本将于 1 月 4 日（周一）发布，恢复此前的正常使用方式。公司提醒，与任何更新一样，该版本会分批逐步推送，若当天设备上尚未收到，请耐心等待几天。Withings 就此次造成的不便向用户诚恳致歉，并祝大家新年快乐。",
-    "chinese_title": "Withings 在压力下撤销封禁 GrapheneOS 的决定",
-    "chinese_summary": "摘要：Withings 客服代表 Markus 代表公司发布声明称，此前 Withings Android 应用的一次更新加入了强化安全性的改动，导致未通过 Google Play 商店安装应用的用户（如使用 GrapheneOS 等替代安卓系统的用户）无法正常使用设备。Withings 表示，阻止客户使用自家健康设备从来不是公司的本意，并已意识到该改动对使用非官方安卓系统用户造成的影响，因此决定撤销此项变更。应用 27.01 版本将于 1 月 4 日（周一）发布，恢复此前的正常使用方式。公司提醒，与任何更新一样，该版本会分批逐步推送，若当天设备上尚未收到，请耐心等待几天。Withings 就此次造成的不便向用户诚恳致歉，并祝大家新年快乐。"
-  },
-  {
-    "id": "51119124",
-    "title": "'I'd like to speak to a human.' In California, that will soon be a right",
-    "url": "https://www.washingtonpost.com/nation/2026/12/30/california-is-giving-customers-right-speak-human/",
-    "summary": "无法访问该文章链接",
-    "chinese_title": "“我想和真人通话”——在加州，这很快将成为一项权利",
-    "chinese_summary": "无法访问该文章链接"
-  },
-  {
-    "id": "51077779",
-    "title": "A rare portrait of the newsroom on the night the Titanic sank",
-    "url": "https://www.nytimes.com/interactive/2026/12/09/world/titanic-sinking-news-coverage-1912.html",
-    "summary": "无法访问该文章链接",
-    "chinese_title": "泰坦尼克号沉没之夜的新闻编辑室：一幅罕见的历史图景",
-    "chinese_summary": "无法访问该文章链接"
-  },
-  {
-    "id": "51076460",
-    "title": "Spooky False Sharing at a Distance",
-    "url": "https://orlp.net/blog/spooky-false-sharing/",
-    "summary": "文章之前已经处理过",
-    "chinese_title": "Spooky False Sharing at a Distance",
-    "chinese_summary": "文章之前已经处理过"
-  },
-  {
-    "id": "51097614",
-    "title": "Marjorie Rice’s Secret Pentagons (2017)",
-    "url": "https://www.quantamagazine.org/marjorie-rices-secret-pentagons-20170711/",
-    "summary": "玛乔丽·赖斯（1922—2017）是美国加州圣迭戈的家庭主妇，7月2日去世，享年94岁。1975年她读到马丁·加德纳在《科学美国人》上关于凸多边形密铺（镶嵌）问题的专栏，当时只学过一年高中数学的她自创一套记号系统，常在厨房台面上悄悄演算，数月内便发现一种新的可密铺凸五边形，此后共找出四种新型密铺凸五边形和近六十种不同镶嵌图案。她把成果寄给加德纳，转交密铺专家施茨奈德验证无误。她所用的思路——考察五边形各角在顶点处拼合的可能情形，从而对角度与边长施加约束——与法国数学家拉奥后来的计算机辅助证明相同；拉奥证明可密铺平面的凸五边形恰有十五类，赖斯发现的四种包含其中。她长期对家人保密，因羞怯拒绝讲学，仅与丈夫出席过一次数学会议；1996年接受纪录片《The Nature of Things》采访，美国数学协会大楼地面展示着她的镶嵌图案，她还创作了埃舍尔风格的画作。软件工程师理查德·詹姆斯、澳大利亚人琼·泰勒等业余爱好者也曾作出重要密铺发现。女儿称她只是“为了发现的乐趣”，但她也很乐意获得认可。因患痴呆症，她生前未能得知这一百年难题已被最终解决。",
-    "chinese_title": "玛乔丽·赖斯的秘密五边形",
-    "chinese_summary": "玛乔丽·赖斯（1922—2017）是美国加州圣迭戈的家庭主妇，7月2日去世，享年94岁。1975年她读到马丁·加德纳在《科学美国人》上关于凸多边形密铺（镶嵌）问题的专栏，当时只学过一年高中数学的她自创一套记号系统，常在厨房台面上悄悄演算，数月内便发现一种新的可密铺凸五边形，此后共找出四种新型密铺凸五边形和近六十种不同镶嵌图案。她把成果寄给加德纳，转交密铺专家施茨奈德验证无误。她所用的思路——考察五边形各角在顶点处拼合的可能情形，从而对角度与边长施加约束——与法国数学家拉奥后来的计算机辅助证明相同；拉奥证明可密铺平面的凸五边形恰有十五类，赖斯发现的四种包含其中。她长期对家人保密，因羞怯拒绝讲学，仅与丈夫出席过一次数学会议；1996年接受纪录片《The Nature of Things》采访，美国数学协会大楼地面展示着她的镶嵌图案，她还创作了埃舍尔风格的画作。软件工程师理查德·詹姆斯、澳大利亚人琼·泰勒等业余爱好者也曾作出重要密铺发现。女儿称她只是“为了发现的乐趣”，但她也很乐意获得认可。因患痴呆症，她生前未能得知这一百年难题已被最终解决。"
-  },
-  {
-    "id": "51099302",
-    "title": "An Iron Will: The Hidden Risks of Cast Iron Beams (2005)",
-    "url": "https://buildingconservation.com/articles/anironwill/anironwill.htm",
-    "summary": "摘要：本文作者、结构工程师克莱夫·理查森指出，19世纪铸铁广泛用于建筑，其抗压性能好、成本低，适合做柱子，但抗拉性能差、材质脆，用于梁时相当危险。为弥补抗拉不足，铸铁梁常在跨中加厚材料，做成 Hog-back（驼背）、鱼腹式或不等翼缘、无上线性翼缘等形式。历史上铸铁梁事故频发：1847年迪河大桥girder坍塌致5死18伤，引发皇家调查；斯韦尔斯统计1824—1869年间 mills、监狱、食堂等多起倒塌；1879年泰桥灾难75人死亡，最终促成 wrought iron 与钢材取代铸铁。布鲁内尔曾反对严苛规则，但忽视铸铁抗拉强度波动及铸造厂用铅、博蒙特蛋（蜂蜡、松香、铁屑、灯黑）掩盖缺陷的欺诈。2002年海德公园花园2号（二级登录建筑）屋顶露台坍塌，即因累计屋面荷载增加、梁与拱形砖穹 interface 腐蚀及被铅填充的铸造缺陷。判别方法多为外观检查：铸铁锈蚀轻微、不能铆接焊接、可有整体式装饰节点、翼缘不等。常见缺陷包括柱座处翼缘断裂、“烧焊”修补失效、被掩盖的铸造缺陷、拉杆断裂与界面腐蚀。切勿迷信“百年无事故即安全”，应委托专业结构评估。",
-    "chinese_title": "铁的意志：铸铁梁潜藏的风险（2005）",
-    "chinese_summary": "摘要：本文作者、结构工程师克莱夫·理查森指出，19世纪铸铁广泛用于建筑，其抗压性能好、成本低，适合做柱子，但抗拉性能差、材质脆，用于梁时相当危险。为弥补抗拉不足，铸铁梁常在跨中加厚材料，做成 Hog-back（驼背）、鱼腹式或不等翼缘、无上线性翼缘等形式。历史上铸铁梁事故频发：1847年迪河大桥girder坍塌致5死18伤，引发皇家调查；斯韦尔斯统计1824—1869年间 mills、监狱、食堂等多起倒塌；1879年泰桥灾难75人死亡，最终促成 wrought iron 与钢材取代铸铁。布鲁内尔曾反对严苛规则，但忽视铸铁抗拉强度波动及铸造厂用铅、博蒙特蛋（蜂蜡、松香、铁屑、灯黑）掩盖缺陷的欺诈。2002年海德公园花园2号（二级登录建筑）屋顶露台坍塌，即因累计屋面荷载增加、梁与拱形砖穹 interface 腐蚀及被铅填充的铸造缺陷。判别方法多为外观检查：铸铁锈蚀轻微、不能铆接焊接、可有整体式装饰节点、翼缘不等。常见缺陷包括柱座处翼缘断裂、“烧焊”修补失效、被掩盖的铸造缺陷、拉杆断裂与界面腐蚀。切勿迷信“百年无事故即安全”，应委托专业结构评估。"
-  },
-  {
-    "id": "51104448",
-    "title": "SectorC: A C Compiler that fits in the 512 byte boot sector",
-    "url": "https://github.com/xorvoid/sectorc",
-    "summary": "摘要：SectorC 是一个用 x86-16 汇编编写、整体仅占 512 字节引导扇区的 C 编译器，很可能是迄今最小的 C 编译器，项目以 Base64 形式给出其二进制。它支持规模可观的 C 子集：全局变量、函数、if/while 语句、多种运算符、指针解引用、内联机器码、注释等，足以编写真实而有趣的程序，作者展示了绘制移动正弦波动画、向 0xB8000 写字符输出问候、通过 PC 喇叭播放《小星星》等示例。文章给出完整语法（var_decl、func_decl、if/while/asm、赋值与解引用、一元运算、各类二元运算符等，并支持 // 与 /* */ 注释），指出该语法文本有 704 字节，比编译器实现本身还大 38%。运行依赖 nasm 汇编器与 qemu-system-i386 模拟器，通过 build.sh 构建、run.sh 运行源文件，仅在 MacBook M1 上测试过。作者认为它最初看似无用，后来发现适合想探索 x86-16 BIOS 功能与机器模型的人；同类作品还有 SectorForth 与 SectorLisp。",
-    "chinese_title": "SectorC：一个能塞进 512 字节引导扇区的 C 编译器",
-    "chinese_summary": "摘要：SectorC 是一个用 x86-16 汇编编写、整体仅占 512 字节引导扇区的 C 编译器，很可能是迄今最小的 C 编译器，项目以 Base64 形式给出其二进制。它支持规模可观的 C 子集：全局变量、函数、if/while 语句、多种运算符、指针解引用、内联机器码、注释等，足以编写真实而有趣的程序，作者展示了绘制移动正弦波动画、向 0xB8000 写字符输出问候、通过 PC 喇叭播放《小星星》等示例。文章给出完整语法（var_decl、func_decl、if/while/asm、赋值与解引用、一元运算、各类二元运算符等，并支持 // 与 /* */ 注释），指出该语法文本有 704 字节，比编译器实现本身还大 38%。运行依赖 nasm 汇编器与 qemu-system-i386 模拟器，通过 build.sh 构建、run.sh 运行源文件，仅在 MacBook M1 上测试过。作者认为它最初看似无用，后来发现适合想探索 x86-16 BIOS 功能与机器模型的人；同类作品还有 SectorForth 与 SectorLisp。"
-  },
-  {
-    "id": "51121758",
-    "title": "IBM ends U.S. visa sponsorship for most positions in its consulting division",
-    "url": "https://www.lawcommentary.com/articles/ibm-visa-green-card-sponsorship-december-31-deadline",
-    "summary": "摘要：本页内容涉及美国就业与移民税务政策的最新动向。IBM宣布停止为其咨询部门（consuting division）绝大多数职位提供美国工作签证担保，反映大型企业收紧对国际员工的招聘与留任支持。同时，美国财政部与国税局（IRS）于2026年12月21日（星期一）发布最终法规，收紧针对移民的税收抵免限制：最多约70万名纳税人可能因此每年失去总额高达26亿美元的联邦税收抵免资格，受限对象包括在美国合法居住并工作的部分移民。这些规定意味着相关人群在报税时可享受的抵免范围被压缩，纳税人需关注自身资格变化。页面另附相关文章链接，供读者进一步了解细则与影响。",
-    "chinese_title": "IBM终止其咨询部门多数职位的美国签证担保",
-    "chinese_summary": "摘要：本页内容涉及美国就业与移民税务政策的最新动向。IBM宣布停止为其咨询部门（consuting division）绝大多数职位提供美国工作签证担保，反映大型企业收紧对国际员工的招聘与留任支持。同时，美国财政部与国税局（IRS）于2026年12月21日（星期一）发布最终法规，收紧针对移民的税收抵免限制：最多约70万名纳税人可能因此每年失去总额高达26亿美元的联邦税收抵免资格，受限对象包括在美国合法居住并工作的部分移民。这些规定意味着相关人群在报税时可享受的抵免范围被压缩，纳税人需关注自身资格变化。页面另附相关文章链接，供读者进一步了解细则与影响。"
-  },
-  {
-    "id": "51124433",
-    "title": "Grace: a systems language that proves its own code",
-    "url": "https://grace.egoist.dev/",
-    "summary": "Grace 是一门自托管系统语言，编译器、运行时与标准库均用 Grace 编写，可为 x86-64、ARM64 与 WebAssembly 生成机器码。基准测试采用 ABBA 交错中位数并校验校验和，对 Rust 1.100 -O3 取得 30 胜 3 平（TOML 14.8×、gzip 6.4×），71k 行自举仅需 574 毫秒，SQLite 快 11.5 倍、PostgreSQL 最高 1.49 倍，自举产物为 8 KiB 原生 ELF，另在 Blood、Clang 对比中多数胜出。特性包括：以差分约束（DBM）追踪整数关系，在生成代码前静态证明数组边界与除数非零；作用域竞技场提供三指令指针碰撞与 O(1) 释放；with 子句声明所需能力做效应检查，并可注入确定性种子复现竞态；封闭纯程序可用 --supercompile 编译期执行并输出仅 142 字节前言的 ELF。std.ui 支持 GTK 4、AppKit 与 WebAssembly+DOM。当前 0.3.9 版，可逐字节复现构建。",
-    "chinese_title": "Grace：一门能自证代码正确性的系统语言",
-    "chinese_summary": "Grace 是一门自托管系统语言，编译器、运行时与标准库均用 Grace 编写，可为 x86-64、ARM64 与 WebAssembly 生成机器码。基准测试采用 ABBA 交错中位数并校验校验和，对 Rust 1.100 -O3 取得 30 胜 3 平（TOML 14.8×、gzip 6.4×），71k 行自举仅需 574 毫秒，SQLite 快 11.5 倍、PostgreSQL 最高 1.49 倍，自举产物为 8 KiB 原生 ELF，另在 Blood、Clang 对比中多数胜出。特性包括：以差分约束（DBM）追踪整数关系，在生成代码前静态证明数组边界与除数非零；作用域竞技场提供三指令指针碰撞与 O(1) 释放；with 子句声明所需能力做效应检查，并可注入确定性种子复现竞态；封闭纯程序可用 --supercompile 编译期执行并输出仅 142 字节前言的 ELF。std.ui 支持 GTK 4、AppKit 与 WebAssembly+DOM。当前 0.3.9 版，可逐字节复现构建。"
-  },
-  {
-    "id": "51124433",
-    "title": "Grace: a systems language that proves its own code",
-    "url": "https://grace.egoist.dev/",
-    "summary": "摘要：Grace 是一门自举的系统语言，编译器、运行时与标准库全部用 Grace 编写，可生成 x86-64、ARM64 与 WebAssembly 代码。它在 34 项运行时与标准库基准中对比 Rust 1.100、Blood 与 Clang 23：30 胜 3 平（无败），toml 解析快 14.8 倍，JSON 快 9.8 倍，gzip 快 6.4 倍；未缓存 -O3 自举编译 7.1 万行仅需 574 毫秒；SQLite 比 Rust 快 11.5 倍；自举生成的原生 ELF 仅 8 KiB。核心特性包括：内置 SQLite、PostgreSQL 与线程标准库；用关系型整数（DBM）在代码生成前静态证明数组下标与除数非零；零开销作用域竞技场内存模型（三指令指针递增、O(1) 作用域重置）；以 with 子句声明能力的代数效果系统，支持确定性重放并发竞态；--supercompile 可把封闭程序在编译期执行并输出 142 字节的 ELF；std.ui 支持 GTK 4、AppKit 与 WebAssembly/DOM 跨平台界面；构建可用 --verify 逐字节比对编译器二进制，保证可复现。",
-    "chinese_title": "Grace：一门能证明自身代码正确的系统编程语言",
-    "chinese_summary": "摘要：Grace 是一门自举的系统语言，编译器、运行时与标准库全部用 Grace 编写，可生成 x86-64、ARM64 与 WebAssembly 代码。它在 34 项运行时与标准库基准中对比 Rust 1.100、Blood 与 Clang 23：30 胜 3 平（无败），toml 解析快 14.8 倍，JSON 快 9.8 倍，gzip 快 6.4 倍；未缓存 -O3 自举编译 7.1 万行仅需 574 毫秒；SQLite 比 Rust 快 11.5 倍；自举生成的原生 ELF 仅 8 KiB。核心特性包括：内置 SQLite、PostgreSQL 与线程标准库；用关系型整数（DBM）在代码生成前静态证明数组下标与除数非零；零开销作用域竞技场内存模型（三指令指针递增、O(1) 作用域重置）；以 with 子句声明能力的代数效果系统，支持确定性重放并发竞态；--supercompile 可把封闭程序在编译期执行并输出 142 字节的 ELF；std.ui 支持 GTK 4、AppKit 与 WebAssembly/DOM 跨平台界面；构建可用 --verify 逐字节比对编译器二进制，保证可复现。"
-  },
-  {
-    "id": "51094394",
-    "title": "1700 rave tapes from 1988-1995 uploaded to Internet Archive",
-    "url": "https://www.reddit.com/r/jungle/comments/1ysho3i/1700_rave_tapes_from_19881995_uploaded_to",
-    "summary": "无法访问该文章链接",
-    "chinese_title": "1700盘1988—1995年锐舞录音磁带被上传至互联网档案馆",
-    "chinese_summary": "无法访问该文章链接"
+    "id": "51135759",
+    "title": "Most frontier labs are tracking you, and you cannot stop them",
+    "url": "https://awfulaitools.com/blog",
+    "summary": "作者实测多家前沿AI工具，发现即便关闭遥测仍难避免设备指纹识别。Claude Desktop曾内置加密设备指纹（后续版本已移除），但Claude Code关闭遥测后仍发送配置ID；Codex CLI在关闭分析、使用临时模式后仍三次携带安装ID，并额外上传Git远程地址与最新提交哈希；ChatGPT桌面版即使只输入“hi”也上传了代码与未提交改动。Antigravity IDE虽把事件标记为已脱敏，机器ID（Linux下为MAC哈希）仍保留，退出前排队的事件未过滤，堆栈与链接照样外泄；Gemini CLI则可正常关闭。Copilot CLI结果不明。Cursor IDE会用PowerShell查询Windows Defender状态作性能遥测。作者认为这类追踪侵犯隐私，企业应透明并提供退出选项，并批评监控软件属间谍软件。",
+    "chinese_title": "多数前沿AI实验室都在追踪你，而你无法阻止",
+    "chinese_summary": "作者实测多家前沿AI工具，发现即便关闭遥测仍难避免设备指纹识别。Claude Desktop曾内置加密设备指纹（后续版本已移除），但Claude Code关闭遥测后仍发送配置ID；Codex CLI在关闭分析、使用临时模式后仍三次携带安装ID，并额外上传Git远程地址与最新提交哈希；ChatGPT桌面版即使只输入“hi”也上传了代码与未提交改动。Antigravity IDE虽把事件标记为已脱敏，机器ID（Linux下为MAC哈希）仍保留，退出前排队的事件未过滤，堆栈与链接照样外泄；Gemini CLI则可正常关闭。Copilot CLI结果不明。Cursor IDE会用PowerShell查询Windows Defender状态作性能遥测。作者认为这类追踪侵犯隐私，企业应透明并提供退出选项，并批评监控软件属间谍软件。"
   }
 ]
